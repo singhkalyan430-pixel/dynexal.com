@@ -907,3 +907,44 @@ button,input,textarea,select{max-width:100%;box-sizing:border-box}
     overflow-wrap: anywhere;
   }
 }
+
+
+/* Mobile section seam + Core Topics theme correction. */
+@media (max-width: 560px) {
+  main { background: #0b0b0c !important; }
+  .hero-showcase {
+    margin-bottom: 0 !important;
+    border-bottom: 0 !important;
+  }
+  .hero-showcase + .dynexal-insights {
+    margin-top: 0 !important;
+    border-top: 0 !important;
+    background: #0b0b0c !important;
+  }
+  .dynexal-insights {
+    margin-top: 0 !important;
+    border-top: 0 !important;
+  }
+  /* Core Topics was explicitly using a light background; match the dark homepage flow. */
+  .topics.section {
+    background: #0b0b0c !important;
+    color: #f5f5f5 !important;
+    border-top: 0 !important;
+    border-bottom: 0 !important;
+  }
+  .topics .section-label { color: #aaa !important; }
+  .topics .section-heading h2 { color: #fff !important; }
+  .topics .section-heading p { color: #aaa !important; }
+  .topics .topic {
+    background: #151515 !important;
+    border-color: #303030 !important;
+    color: #f5f5f5 !important;
+  }
+  .topics .topic h3 { color: #fff !important; }
+  .topics .topic p { color: #aaa !important; }
+  .topics .topic-icon {
+    background: #242424 !important;
+    color: #fff !important;
+  }
+  .topics .topic b { color: #aaa !important; }
+}
