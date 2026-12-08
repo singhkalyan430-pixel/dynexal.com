@@ -97,7 +97,7 @@ if not sitemap.exists() or sitemap.stat().st_size == 0:
     errors.append("SEO: sitemap.xml is missing or empty")
 else:
     sitemap_text = sitemap.read_text(encoding="utf-8", errors="replace")
-    sitemap_urls = set(re.findall(r"<loc>(https://dynexal\\.com/[^<]*)</loc>", sitemap_text))
+    sitemap_urls = set(re.findall(r"<loc>(https://dynexal\.com/[^<]*)</loc>", sitemap_text))
     expected = set()
     for page in html_files:
         parser = Collector()
@@ -112,7 +112,7 @@ else:
 
 print(f"Static audit: {len(html_files)} HTML pages, {checked_links} links inspected.")
 if errors:
-    print("\\nFAILURES:")
-    print("\\n".join(f"- {e}" for e in errors))
+    print("\nFAILURES:")
+    print("\n".join(f"- {e}" for e in errors))
     raise SystemExit(1)
 print("Static audit PASSED: no broken local links, duplicate IDs, or basic SEO omissions detected.")
