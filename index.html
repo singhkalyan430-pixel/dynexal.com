@@ -736,3 +736,76 @@ html[data-theme="dark"] .interview-promo p{color:#aebdd0}
 })();
 </script>
 </body></html>
+
+
+/* Premium Dynexal community review card finish — keeps compact card dimensions. */
+.testimonial-card{
+  position:relative !important;
+  isolation:isolate;
+  border:1px solid rgba(73,169,235,.34) !important;
+  border-radius:15px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(0,160,255,.14),transparent 48%),
+    linear-gradient(145deg,#102b46 0%,#091d32 58%,#071728 100%) !important;
+  box-shadow:0 9px 24px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.055) !important;
+  transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+.testimonial-card::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:0;left:16px;right:16px;
+  height:2px;
+  border-radius:0 0 4px 4px;
+  background:linear-gradient(90deg,#16a5ff,#38dfd0);
+  opacity:.9;
+}
+.testimonial-card:hover{
+  border-color:rgba(69,190,255,.7) !important;
+  box-shadow:0 13px 30px rgba(0,0,0,.32),0 0 0 1px rgba(22,165,255,.08) !important;
+  transform:translateY(-2px);
+}
+.testimonial-rating{
+  width:max-content;
+  max-width:100%;
+  padding:3px 8px;
+  border:1px solid rgba(255,200,87,.18);
+  border-radius:999px;
+  background:rgba(255,200,87,.07);
+}
+.testimonial-stars{color:#ffc857 !important;letter-spacing:1px}
+.testimonial-rating strong{color:#f2f7ff !important;font-size:10px !important}
+.testimonial-comment{
+  position:relative;
+  border:1px solid rgba(91,157,208,.28) !important;
+  border-radius:9px !important;
+  background:linear-gradient(135deg,rgba(4,16,30,.78),rgba(10,31,51,.82)) !important;
+  box-shadow:inset 0 1px 5px rgba(0,0,0,.16);
+  color:#e4effb !important;
+  padding:7px 9px 7px 24px !important;
+}
+.testimonial-comment::before{
+  content:"“";
+  position:absolute;
+  left:8px;
+  top:3px;
+  color:#39b8ff;
+  font-family:Georgia,serif;
+  font-size:22px;
+  line-height:1;
+  opacity:.9;
+}
+.testimonial-comment::-webkit-scrollbar{width:4px}
+.testimonial-comment::-webkit-scrollbar-thumb{background:rgba(82,174,226,.45);border-radius:8px}
+.testimonial-name{
+  color:#fff !important;
+  font-weight:800;
+  letter-spacing:.1px;
+}
+.testimonial-date{
+  color:#8daecb !important;
+}
+@media(max-width:560px){
+  .testimonial-card:hover{transform:none}
+}
+
