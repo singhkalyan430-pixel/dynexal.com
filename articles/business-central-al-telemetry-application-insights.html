@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Business Central AL telemetry guide: configure Azure Application Insights, enable environment and extension telemetry, log custom AL events, query KQL, and troubleshoot performance safely.">
+<meta name="author" content="Dynexal Technologies"><link rel="icon" type="image/svg+xml" href="../assets/dynexal-mark.svg">
+<link rel="canonical" href="https://dynexal.com/articles/business-central-al-telemetry-application-insights.html">
+<meta property="og:type" content="article"><meta property="og:url" content="https://dynexal.com/articles/business-central-al-telemetry-application-insights.html">
+<meta property="og:title" content="Business Central AL Telemetry &amp; Application Insights"><meta property="og:description" content="A practical developer guide to Business Central telemetry, custom AL events, KQL, and production troubleshooting."><meta property="og:site_name" content="Dynexal Technologies">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Business Central AL Telemetry &amp; Application Insights"><meta name="twitter:description" content="Monitor Business Central environments and extensions with telemetry and Application Insights.">
+<title>Business Central AL Telemetry &amp; Application Insights: Developer Guide | Dynexal</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Business Central AL Telemetry & Application Insights: A Practical Developer Guide","description":"Configure Application Insights, add custom AL telemetry, query KQL, and troubleshoot Business Central.","datePublished":"2026-12-08","dateModified":"2026-12-08","author":{"@type":"Organization","name":"Dynexal Technologies"},"publisher":{"@type":"Organization","name":"Dynexal Technologies","url":"https://dynexal.com/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://dynexal.com/articles/business-central-al-telemetry-application-insights.html"}}</script>
+<link rel="stylesheet" href="../styles.css?v=20260927-mobileqa2"><link rel="stylesheet" href="../nav-plain.css?v=20260927-mobileqa5">
+<style>
+.article-page{background:#f7faff;padding:60px 0 100px}.article-wrap{max-width:900px;margin:auto;background:#fff;border:1px solid #dce6f0;border-radius:22px;padding:42px;box-shadow:0 18px 45px rgba(18,43,70,.08)}.kicker{color:#087fe9;font-size:12px;font-weight:800;letter-spacing:.08em}.article-wrap h1{font-size:clamp(34px,5vw,52px);line-height:1.08;color:#10233d;margin:14px 0 16px}.meta{color:#708198;font-size:14px;margin-bottom:30px}.article-wrap h2{color:#142238;font-size:28px;margin:40px 0 14px}.article-wrap h3{color:#142238;font-size:21px;margin:28px 0 10px}.article-wrap p,.article-wrap li{color:#4e6075;line-height:1.8;font-size:16px}.article-wrap ul,.article-wrap ol{padding-left:24px}.article-wrap li{margin:7px 0}.article-wrap pre{background:#0b1220;color:#dbe6f5;padding:20px;border-radius:12px;overflow:auto;margin:22px 0}.article-wrap code{font-family:Consolas,Monaco,monospace}.callout{background:#eef7ff;border-left:4px solid #087fe9;padding:18px 20px;border-radius:10px;margin:24px 0;color:#31475f}.warn{background:#fff7e8;border-left:4px solid #e39b2e;padding:18px 20px;border-radius:10px;margin:24px 0;color:#31475f}.source-list a{color:#087fe9}.footer-note{border-top:1px solid #e2e9f1;margin-top:40px;padding-top:22px;color:#718095;font-size:13px}@media(max-width:600px){.article-page{padding:35px 0 70px}.article-wrap{padding:25px 20px;border-radius:16px}.article-wrap h2{font-size:24px}.article-wrap p,.article-wrap li{font-size:15px}.article-wrap pre{padding:16px}.article-wrap pre code{font-size:12px}}
+</style></head><body>
+<header class="site-header"><div class="container nav-wrap"><a class="logo" href="../index.html" aria-label="Dynexal Technologies home"><span class="logo-copy"><strong>Dynexal Technologies</strong><small>Learn | Build | Integrate | Grow</small></span></a><nav class="nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../tutorials.html">Tutorials</a><a href="../services.html">Services</a><a href="../portfolio.html">Portfolio</a><a href="../index.html#topics">Topics</a><a href="../about.html">About</a></nav><button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button></div></header>
+<main class="article-page"><article class="article-wrap">
+<span class="kicker">DYNEXAL TECHNICAL GUIDE • AL DEVELOPMENT &amp; MONITORING</span>
+<h1>Business Central AL Telemetry &amp; Application Insights: A Practical Developer Guide</h1>
+<div class="meta">Article #45 · Published: December 8, 2026 · AL Development · Monitoring · 15–18 min read</div>
+<p>A Business Central extension may work perfectly in a developer sandbox and still fail in a customer's production environment. A user may report slow posting, an intermittent API failure, or an unexpected page error. Without telemetry, developers often depend on screenshots and incomplete descriptions after the event has already happened.</p>
+<p><strong>Telemetry</strong> is diagnostic data emitted by an application about its operations and behavior. In Business Central, telemetry helps administrators and developers investigate errors, performance patterns, usage, integrations, and environment health. Azure Application Insights is a common destination for collecting and querying this information.</p>
+<div class="callout"><strong>What you will learn:</strong> environment vs. extension telemetry, Application Insights setup, custom AL events, KQL queries, production troubleshooting, and privacy-aware monitoring.</div>
+
+<h2>1. What is telemetry in Business Central?</h2>
+<p>Telemetry is a stream of diagnostic events. Depending on the event and Business Central version, data can include timestamps, event identifiers, severity, environment information, extension/object context, duration, and custom dimensions.</p>
+<p>Business Central telemetry is commonly stored in the Application Insights <code>traces</code> and <code>pageViews</code> tables. Page-view events help explain which pages users open and how long page handling takes. Trace events cover many other platform and extension signals.</p>
+<ul><li><strong>Errors:</strong> investigate failures and recurring exceptions.</li><li><strong>Performance:</strong> identify slow operations and patterns across sessions.</li><li><strong>Usage:</strong> understand which features and pages are being used.</li><li><strong>Integrations:</strong> record safe milestones and outcomes for external service calls.</li><li><strong>Operations:</strong> monitor environment and extension behavior over time.</li></ul>
+<div class="warn"><strong>Important:</strong> telemetry is not a recording of every AL statement or every SQL call. It is an event-based diagnostic stream. Use the AL Profiler and focused performance tools when you need deeper live code-level investigation.</div>
+
+<h2>2. Environment telemetry vs. extension telemetry</h2>
+<h3>Environment-level telemetry</h3><p>Environment telemetry is configured for a Business Central environment or server instance. It provides signals about operations taking place in that environment and is useful for administrators, support teams, and partners who need a broad view of tenant or on-premises health.</p>
+<h3>Extension-level telemetry</h3><p>Extension telemetry is configured for an individual app and is useful to an extension publisher who wants insight into that app across installations. Developers can also emit custom events from AL. Telemetry scope determines which configured Application Insights destination receives an event.</p>
+<p>These approaches can coexist. Choose the destination based on ownership, access, data-governance, and customer requirements.</p>
+
+<h2>3. Set up Azure Application Insights</h2>
+<ol><li>Sign in to the Azure portal with an account that can create or manage monitoring resources.</li><li>Create an Application Insights resource. Use a supported workspace-based resource and a region that meets your organization's data residency requirements.</li><li>Open the resource configuration and copy its <strong>Connection String</strong>.</li><li>Store the connection string securely. Do not commit production connection strings to a public repository.</li><li>Enable telemetry for the required Business Central environment or extension using the method for your deployment type and version.</li></ol>
+<div class="callout"><strong>Connection string recommendation:</strong> for supported Business Central versions, use the Application Insights connection string rather than relying on the legacy instrumentation-key-only approach. Microsoft notes that support for instrumentation-key-based global ingestion ended on March 31, 2025. Existing ingestion may continue, but connection strings are recommended for supported versions.</div>
+
+<h2>4. Enable telemetry for Business Central online</h2>
+<ol><li>Open the Business Central administration center.</li><li>Choose the relevant environment.</li><li>Locate the Application Insights configuration field or action.</li><li>Enable Application Insights and provide the connection string as required by the current admin-center experience.</li><li>Save the change and allow the environment operation to complete. Review Microsoft's current instructions because configuration changes can trigger an environment restart.</li><li>Open the Application Insights resource and verify that new telemetry is arriving.</li></ol>
+<p>The administration center also provides a Telemetry view for top-level AL events and errors. It is useful for a quick investigation, while Application Insights provides richer querying and retention options.</p>
+
+<h2>5. Enable telemetry for Business Central on-premises</h2>
+<p>For a single-tenant on-premises server instance, telemetry is configured on the Business Central Server service instance. Run PowerShell as an administrator on a machine with the Business Central administration shell and required permissions.</p>
+<pre><code>$connectionString = "InstrumentationKey=YOUR-KEY;IngestionEndpoint=https://YOUR-REGION.in.applicationinsights.azure.com/"
+Set-NAVServerConfiguration -ServerInstance BC270 -KeyName ApplicationInsightsConnectionString -KeyValue $connectionString
+Restart-NAVServerInstance -ServerInstance BC270</code></pre>
+<p>Replace <code>BC270</code> with your actual server instance name and use the exact connection string copied from your Application Insights resource. Confirm supported configuration keys and restart requirements for your installed Business Central version.</p>
+<div class="warn"><strong>Production caution:</strong> restarting a Business Central Server instance interrupts active sessions. Schedule the change in an approved maintenance window, notify users, and confirm service health afterward. Multitenant deployments and older versions can require additional tenant-level configuration.</div>
+
+<h2>6. Configure extension telemetry in app.json</h2>
+<p>For supported runtime versions, Microsoft documents the <code>applicationInsightsConnectionString</code> manifest property for extension telemetry. This is an illustrative fragment. Merge it into your existing app.json rather than replacing your app identity, dependencies, runtime, or ID ranges.</p>
+<pre><code>{
+  "id": "00000000-0000-0000-0000-000000000000",
+  "name": "Contoso Operations",
+  "publisher": "Contoso",
+  "version": "1.0.0.0",
+  "runtime": "14.0",
+  "applicationInsightsConnectionString": "InstrumentationKey=YOUR-KEY;IngestionEndpoint=https://YOUR-REGION.in.applicationinsights.azure.com/"
+}</code></pre>
+<p>Use the runtime and manifest properties supported by the Business Central version you target. Do not paste a real production connection string into a public source repository. Decide whether the destination belongs to the publisher or customer and manage configuration accordingly.</p>
+
+<h2>7. Send a custom telemetry event from AL</h2>
+<p>Built-in telemetry covers many platform operations, but developers often need to record business milestones specific to an extension. For example, an integration might record that a synchronization started, completed, or failed.</p>
+<p>The <code>Session.LogMessage</code> method can emit a custom trace event. Use a stable event ID, concise message, appropriate verbosity, data classification, telemetry scope, and a dictionary of custom dimensions.</p>
+<pre><code>codeunit 50120 "DX Integration Telemetry"
+{
+    procedure LogSyncCompleted(CustomerNo: Code[20]; RecordsProcessed: Integer)
+    var
+        Dimensions: Dictionary of [Text, Text];
+    begin
+        Dimensions.Add('Feature', 'CustomerSync');
+        Dimensions.Add('Outcome', 'Success');
+        Dimensions.Add('RecordsProcessed', Format(RecordsProcessed));
+        Dimensions.Add('CustomerNo', CustomerNo);
+
+        Session.LogMessage(
+            'DXSYNC001',
+            'Customer synchronization completed.',
+            Verbosity::Normal,
+            DataClassification::SystemMetadata,
+            TelemetryScope::ExtensionPublisher,
+            Dimensions);
+    end;
+}</code></pre>
+<p>This example uses an illustrative publisher event ID. Use a unique, stable event-ID convention for your extension. Choose the narrowest suitable data classification and telemetry scope. Validate method signatures and enum availability against symbols for your target runtime.</p>
+<div class="warn"><strong>Privacy and data minimization:</strong> do not add customer names, email addresses, phone numbers, access tokens, passwords, authorization headers, payment details, or other personal/sensitive data to custom dimensions. Prefer aggregate counts, feature names, safe result codes, and non-sensitive correlation values.</div>
+
+<h2>8. Prefer Feature Telemetry for feature-usage events</h2>
+<p>For feature-usage measurement, Microsoft recommends considering the Feature Telemetry module from the System Application instead of using raw <code>Session.LogMessage</code> calls for every scenario. Register a telemetry logger for your publisher and follow the documented Feature Telemetry pattern for the target application version.</p>
+<p>Use custom trace events when you need a diagnostic signal that is not better represented by feature-usage telemetry. Avoid logging every low-level step: high-volume, low-value events make investigations harder and can increase monitoring costs.</p>
+
+<h2>9. Query telemetry with KQL</h2><p>Open your Application Insights resource in Azure and go to Logs. These examples are starting points. Exact event names and dimensions depend on the signal, Business Central version, and extension implementation.</p>
+<h3>Recent trace events</h3><pre><code>traces
+| where timestamp &gt; ago(24h)
+| project timestamp, severityLevel, message, operation_Id, customDimensions
+| order by timestamp desc</code></pre>
+<h3>Find custom synchronization events</h3><pre><code>traces
+| where timestamp &gt; ago(7d)
+| where message == "Customer synchronization completed."
+| extend Feature = tostring(customDimensions.Feature)
+| extend Outcome = tostring(customDimensions.Outcome)
+| extend RecordsProcessed = toint(customDimensions.RecordsProcessed)
+| project timestamp, Feature, Outcome, RecordsProcessed, operation_Id
+| order by timestamp desc</code></pre>
+<h3>Count events by outcome</h3><pre><code>traces
+| where timestamp &gt; ago(7d)
+| where tostring(customDimensions.Feature) == "CustomerSync"
+| summarize EventCount = count() by tostring(customDimensions.Outcome)
+| order by EventCount desc</code></pre>
+<h3>Review page-view duration</h3><pre><code>pageViews
+| where timestamp &gt; ago(7d)
+| project timestamp, name, duration, url, session_Id, user_Id
+| order by duration desc
+| take 50</code></pre>
+<p>Business Central page-view telemetry can include dimensions such as environment, company, app, AL object, browser, and duration. Inspect the available schema and custom dimensions in your resource before building dashboards around a field.</p>
+
+<h2>10. Troubleshoot when telemetry is missing</h2>
+<ol><li><strong>Connection string:</strong> verify that it belongs to the intended resource and has not been truncated.</li><li><strong>Correct scope:</strong> confirm whether environment-level telemetry, extension-level telemetry, or both were enabled.</li><li><strong>Correct environment:</strong> make sure configuration was applied where you reproduced the issue.</li><li><strong>On-premises network:</strong> verify outbound connectivity and DNS resolution to the Azure ingestion endpoint. Check firewalls, proxies, and security software.</li><li><strong>Restart requirement:</strong> confirm that the relevant Business Central Server instance was restarted after configuration changes.</li><li><strong>Time range:</strong> widen the query window and check that you are viewing the correct resource and workspace.</li><li><strong>Event conditions:</strong> reproduce the action and confirm that the code path actually calls the logging method.</li><li><strong>Manifest/runtime:</strong> verify that the property and AL API are supported by your target runtime and that the extension was published as intended.</li></ol>
+
+<h2>11. Telemetry, AL Profiler, and performance tools</h2>
+<ul><li><strong>Telemetry:</strong> best for historical investigation, recurring patterns, and cross-session monitoring. It must be enabled before the event occurs.</li><li><strong>AL Profiler:</strong> best for detailed investigation of where time is spent in AL code during a captured scenario.</li><li><strong>In-client Performance Profiler:</strong> useful for investigating a slow user interaction in the client.</li><li><strong>Verbose telemetry:</strong> can provide deeper diagnostics for a reproduced session, but may create substantial data and performance overhead. Enable it selectively and temporarily.</li><li><strong>Database performance tools:</strong> useful when investigating waits, locks, and missing indexes.</li></ul>
+<p>Start with the least intrusive tool that can answer the question. Use telemetry to identify the time window and affected operation, then capture a focused profile if line-level AL details are required.</p>
+
+<h2>12. Production telemetry design checklist</h2>
+<ul><li>Define a stable event-ID naming convention.</li><li>Log business milestones and meaningful failures, not every line of code.</li><li>Use consistent dimension names and predictable outcome values.</li><li>Include a safe correlation identifier when it helps connect related operations.</li><li>Never log credentials, secrets, personal data, or complete request/response payloads by default.</li><li>Choose the correct telemetry scope and data classification.</li><li>Set retention, access, and cost controls for the Application Insights resource.</li><li>Build alerts around actionable conditions and avoid noisy thresholds.</li><li>Test telemetry in a non-production environment before enabling it broadly.</li><li>Document resource ownership, dashboards, and incident-response responsibilities.</li></ul>
+
+<h2>13. Real-world example: monitoring an API integration</h2>
+<p>Imagine a Business Central extension that synchronizes customers with an external CRM. A useful telemetry design could emit three events: <strong>SyncStarted</strong> with a safe correlation ID; <strong>SyncCompleted</strong> with outcome and record count; and <strong>SyncFailed</strong> with a safe error category and provider status code where appropriate.</p>
+<p>Support engineers can query failure frequency, compare successful and failed runs, identify whether a problem started after a deployment, and correlate extension events with platform signals. They should not need an API secret or full customer payload to understand the operational trend.</p>
+
+<h2>14. Interview questions and answers</h2>
+<h3>Q1. What is telemetry in Business Central?</h3><p><strong>Answer:</strong> Telemetry is diagnostic event data about environment, platform, and extension operations. It helps monitor usage, errors, and performance patterns and supports investigation after an issue occurs.</p>
+<h3>Q2. What is Azure Application Insights used for?</h3><p><strong>Answer:</strong> It collects and stores telemetry and provides querying, visualization, and alerting capabilities. Business Central telemetry can be analyzed with KQL in the traces and pageViews tables.</p>
+<h3>Q3. What is the difference between environment and extension telemetry?</h3><p><strong>Answer:</strong> Environment telemetry is configured for an environment or server instance and captures broader environment signals. Extension telemetry is configured for an app and helps its publisher observe app-related events across installations.</p>
+<h3>Q4. How can an AL developer create a custom telemetry event?</h3><p><strong>Answer:</strong> Use Session.LogMessage with an event ID, message, verbosity, data classification, telemetry scope, and custom dimensions. Consider Feature Telemetry for feature-usage scenarios.</p>
+<h3>Q5. Where is Business Central telemetry stored in Application Insights?</h3><p><strong>Answer:</strong> Commonly in traces and pageViews. Page-view telemetry is stored in pageViews, while many other diagnostic events are stored in traces.</p>
+<h3>Q6. Does telemetry capture every AL statement?</h3><p><strong>Answer:</strong> No. Telemetry is event-based and does not record every AL call. Use the AL Profiler or other performance tools when detailed code-level profiling is required.</p>
+<h3>Q7. What should never be included in custom telemetry?</h3><p><strong>Answer:</strong> Passwords, access tokens, authorization headers, payment information, and unnecessary personal or sensitive data. Log only the minimum safe diagnostic information.</p>
+<h3>Q8. What should you check if on-premises telemetry is not arriving?</h3><p><strong>Answer:</strong> Check the connection string, configured server instance, outbound network and DNS access, firewall/proxy rules, restart requirements, and whether the event was generated.</p>
+
+<h2>Conclusion</h2><p>Telemetry turns production troubleshooting from guesswork into evidence-based investigation. For Business Central developers, a strong approach combines platform telemetry, carefully designed custom AL events, KQL queries, and focused profiling. Start with a small set of useful events, protect customer data, monitor ingestion and cost, and expand only when the signals help teams make better operational decisions.</p>
+<div class="callout"><strong>Dynexal takeaway:</strong> Instrument the business process, not every line of code. Good telemetry is secure, consistent, actionable, and designed around the questions your support and development teams need to answer.</div>
+<h2>Official Microsoft references</h2>
+<ul class="source-list"><li><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/administration/telemetry-overview" target="_blank" rel="noopener">Monitoring and analyzing telemetry</a></li><li><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/administration/telemetry-enable-application-insights" target="_blank" rel="noopener">Enable sending telemetry to Application Insights</a></li><li><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-application-insights-for-extensions" target="_blank" rel="noopener">Set up extension telemetry</a></li><li><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-instrument-application-for-telemetry-app-insights" target="_blank" rel="noopener">Create custom telemetry events</a></li><li><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/administration/telemetry-area-overview" target="_blank" rel="noopener">Business Central telemetry areas</a></li><li><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/performance/performance-work-perf-problem" target="_blank" rel="noopener">Work with a performance problem</a></li></ul>
+<div class="footer-note">© 2026 Dynexal Technologies. Educational content only. Validate configuration and AL examples against the Microsoft documentation and symbols for your Business Central version before production use.</div>
+</article></main>
+<footer class="footer"><div class="container footer-wrap"><a class="logo" href="../index.html"><span class="logo-copy"><strong>Dynexal Technologies</strong><small>Learn | Build | Integrate | Grow</small></span></a><p>Learn. Build. Integrate.</p><span><a href="../about.html">About</a> · <a href="../services.html">Services</a> · <a href="../contact.html">Contact</a> · <a href="../privacy-policy.html">Privacy</a> · <a href="../terms.html">Terms</a></span><span>© 2026 Dynexal</span></div></footer>
+<script src="../script.js?v=20260927-mobileqa5"></script></body></html>
