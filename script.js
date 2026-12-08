@@ -1,3 +1,20 @@
+// Global header social links: keep the same follow icons across all public pages.
+(function(){
+  const navWrap=document.querySelector('header.site-header .nav-wrap');
+  if(!navWrap || navWrap.querySelector('.header-social')) return;
+  const social=document.createElement('nav');
+  social.className='header-social';
+  social.setAttribute('aria-label','Follow Dynexal Technologies');
+  social.innerHTML='<span class="header-social-label">Follow us for the latest updates</span><a href="https://www.linkedin.com/search/results/companies/?keywords=Dynexal%20Technologies" target="_blank" rel="noopener noreferrer" aria-label="Find Dynexal Technologies on LinkedIn"><span aria-hidden="true">in</span></a><a href="https://www.facebook.com/share/1FVCP2i81Y/" target="_blank" rel="noopener noreferrer" aria-label="Dynexal Technologies on Facebook"><span aria-hidden="true">f</span></a>';
+  const menuButton=navWrap.querySelector('.menu-btn');
+  navWrap.insertBefore(social,menuButton||null);
+  if(!document.getElementById('dynexal-global-social-style')){
+    const style=document.createElement('style');
+    style.id='dynexal-global-social-style';
+    style.textContent='.header-social{display:flex;align-items:center;gap:8px;margin-left:12px;flex-shrink:0}.header-social-label{font-size:11px;font-weight:700;letter-spacing:.2px;color:#9fb5cc;white-space:nowrap}.header-social a{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;color:#fff!important;text-decoration:none!important;font-weight:800;font-size:14px;box-shadow:0 2px 7px rgba(0,0,0,.16);transition:transform .2s,filter .2s}.header-social a:first-of-type{background:#0A66C2}.header-social a:last-of-type{background:#1877F2}.header-social a:hover{transform:translateY(-2px);filter:brightness(1.08)}@media(max-width:900px){.header-social{gap:5px;margin-left:auto}.header-social-label{font-size:10px}.header-social a{width:27px;height:27px}}@media(max-width:520px){.header-social-label{display:none}.header-social{margin-left:auto;margin-right:8px}}';
+    document.head.appendChild(style);
+  }
+})();
 // Dynexal global branding — consistent D mark + wordmark
 (function(){
   document.querySelectorAll('header .logo, footer .logo').forEach(logo=>{
