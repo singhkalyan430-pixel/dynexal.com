@@ -1,3 +1,19 @@
+// Shared site shell: use the homepage header and footer consistently across every page.
+(function(){
+  const path=window.location.pathname.toLowerCase();
+  const segments=path.split('/').filter(Boolean);
+  const depth=segments.length && !path.endsWith('/') ? Math.max(0,segments.length-1) : 0;
+  const root='../'.repeat(depth);
+  const header=document.querySelector('header.site-header');
+  if(header){
+    header.innerHTML='<div class="container nav-wrap"><a class="logo" href="'+root+'index.html" aria-label="Dynexal Technologies home"><span class="logo-copy"><strong>Dynexal Technologies</strong><small>Learn | Build | Integrate | Grow</small></span></a><nav class="nav" aria-label="Main navigation"></nav><nav class="header-social" aria-label="Follow Dynexal Technologies"><span class="header-social-label">Follow us for updates</span><a href="https://www.linkedin.com/search/results/companies/?keywords=Dynexal%20Technologies" target="_blank" rel="noopener noreferrer" aria-label="Find Dynexal Technologies on LinkedIn"><span aria-hidden="true">in</span></a><a href="https://www.facebook.com/share/1FVCP2i81Y/" target="_blank" rel="noopener noreferrer" aria-label="Dynexal Technologies on Facebook"><span aria-hidden="true">f</span></a></nav><button class="menu-btn" type="button" aria-label="Open menu" aria-controls="primary-navigation" aria-expanded="false">☰</button></div>';
+  }
+  const footer=document.querySelector('footer.footer');
+  if(footer){
+    footer.innerHTML='<div class="container footer-wrap"><a class="logo" href="'+root+'index.html"><span class="logo-copy"><strong>Dynexal Technologies</strong><small>Learn | Build | Integrate | Grow</small></span></a><span><a href="'+root+'about.html">About</a> · <a href="'+root+'services.html">Services</a> · <a href="'+root+'portfolio.html">Portfolio</a> · <a href="'+root+'contact.html">Contact</a> · <a href="'+root+'privacy-policy.html">Privacy</a> · <a href="'+root+'terms.html">Terms</a> · <a href="'+root+'disclaimer.html">Disclaimer</a> · <a href="'+root+'cookie-policy.html">Cookie Policy</a></span><nav class="footer-social" aria-label="Official social media"><a href="https://www.linkedin.com/search/results/companies/?keywords=Dynexal%20Technologies" target="_blank" rel="noopener noreferrer" aria-label="Find Dynexal Technologies on LinkedIn"><span aria-hidden="true">in</span> LinkedIn</a><a href="https://www.facebook.com/share/1FVCP2i81Y/" target="_blank" rel="noopener noreferrer" aria-label="Dynexal Technologies on Facebook"><span aria-hidden="true">f</span> Facebook</a></nav><span>© 2026 Dynexal Technologies. All rights reserved. · Founded and operated by Zatin Singh · Noida, Uttar Pradesh, India · Online / Remote Services</span></div>';
+  }
+})();
+
 // Global header social links: keep the same follow icons across all public pages.
 (function(){
   const navWrap=document.querySelector('header.site-header .nav-wrap');
