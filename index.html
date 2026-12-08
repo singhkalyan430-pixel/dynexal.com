@@ -515,6 +515,73 @@ html[data-theme="dark"] .interview-promo p{color:#aebdd0}
 .testimonial-loading,.testimonial-empty{width:100%;text-align:center;color:#8da7c1;padding:28px}
 
 
+
+/* Premium visual polish for compact community review cards. */
+.testimonial-card{
+  position:relative !important;
+  isolation:isolate;
+  border:1px solid rgba(74,174,255,.38) !important;
+  border-radius:16px !important;
+  background:
+    radial-gradient(ellipse at 92% 0%,rgba(0,174,255,.16),transparent 46%),
+    linear-gradient(145deg,#102b47 0%,#0a1c31 58%,#09182a 100%) !important;
+  box-shadow:0 10px 24px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.06) !important;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.testimonial-card::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:14px;right:14px;top:0;
+  height:2px;
+  border-radius:0 0 4px 4px;
+  background:linear-gradient(90deg,#18b9ff,#5de0d0,transparent);
+  opacity:.9;
+}
+.testimonial-card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(74,195,255,.7) !important;
+  box-shadow:0 14px 28px rgba(0,0,0,.3),0 0 0 1px rgba(40,170,255,.08) !important;
+}
+.testimonial-rating{
+  justify-content:space-between;
+  gap:8px !important;
+}
+.testimonial-stars{
+  letter-spacing:1px !important;
+  text-shadow:0 0 10px rgba(255,190,70,.18);
+}
+.testimonial-rating strong{
+  padding:3px 7px;
+  border:1px solid rgba(255,200,87,.24);
+  border-radius:999px;
+  background:rgba(255,190,65,.09);
+  color:#ffd477 !important;
+  font-size:10px !important;
+}
+.testimonial-comment{
+  border:1px solid rgba(111,183,235,.25) !important;
+  border-radius:9px !important;
+  background:linear-gradient(135deg,rgba(4,17,32,.78),rgba(8,30,50,.72)) !important;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.18);
+  scrollbar-color:#397ca8 transparent;
+}
+.testimonial-comment:focus-visible{
+  outline:2px solid #36baff;
+  outline-offset:2px;
+}
+.testimonial-name{
+  color:#fff !important;
+  letter-spacing:.1px;
+}
+.testimonial-date{
+  color:#91abc4 !important;
+}
+@media(prefers-reduced-motion:reduce){
+  .testimonial-card{transition:none}
+  .testimonial-card:hover{transform:none}
+}
+
 /* Half-height review cards with a consistent feedback text box on every card. */
 .testimonial-card{
   flex:0 0 300px !important;
