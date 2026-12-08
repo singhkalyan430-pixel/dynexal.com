@@ -633,3 +633,26 @@
   init();
 })();
 
+
+
+// Shared social links — render consistently on every page that loads the global script.
+(function(){
+  const header=document.querySelector('.site-header, header.site-header, header');
+  if(!header)return;
+  const wrap=header.querySelector('.nav-wrap, .container')||header;
+  if(wrap.querySelector('.header-social'))return;
+
+  const social=document.createElement('nav');
+  social.className='header-social';
+  social.setAttribute('aria-label','Follow Dynexal Technologies');
+  social.innerHTML='<span class="header-social-label">Follow us for updates</span><a href="https://www.linkedin.com/search/results/companies/?keywords=Dynexal%20Technologies" target="_blank" rel="noopener noreferrer" aria-label="Find Dynexal Technologies on LinkedIn"><span aria-hidden="true">in</span></a><a href="https://www.facebook.com/share/1FVCP2i81Y/" target="_blank" rel="noopener noreferrer" aria-label="Dynexal Technologies on Facebook"><span aria-hidden="true">f</span></a>';
+  const menuButton=wrap.querySelector('.menu-btn, .menu-toggle, button[aria-label*="menu" i]');
+  if(menuButton)wrap.insertBefore(social,menuButton); else wrap.appendChild(social);
+
+  if(!document.getElementById('dynexal-global-social-style')){
+    const style=document.createElement('style');
+    style.id='dynexal-global-social-style';
+    style.textContent='.header-social{display:flex;align-items:center;gap:8px;margin-left:12px;white-space:nowrap}.header-social-label{font-size:11px;font-weight:700;letter-spacing:.2px;color:#9fb5cc}.header-social a{display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;border-radius:8px;color:#fff!important;text-decoration:none!important;font-weight:800;font-size:14px;box-shadow:0 2px 7px rgba(0,0,0,.14);transition:transform .18s ease,filter .18s ease}.header-social a:first-of-type{background:#0A66C2}.header-social a:last-of-type{background:#1877F2}.header-social a:hover{transform:translateY(-2px);filter:brightness(1.08)}@media(max-width:900px){.header-social{gap:5px;margin-left:auto}.header-social-label{font-size:10px}.header-social a{width:26px;height:26px;font-size:13px}}@media(max-width:520px){.header-social{gap:4px;margin-left:auto}.header-social-label{display:none}.header-social a{width:25px;height:25px}}';
+    document.head.appendChild(style);
+  }
+})();
