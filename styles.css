@@ -802,3 +802,108 @@ button,input,textarea,select{max-width:100%;box-sizing:border-box}
   .hero-bottom-strip > a { min-width: 0 !important; justify-self: stretch !important; text-align: center !important; }
   .compact-intel .trend-list { max-width: 100%; }
 }
+
+
+/* Homepage mobile polish: make insight tickers swipeable instead of clipped/auto-running. */
+@media (max-width: 560px) {
+  .dynexal-insights { padding: 52px 0 54px !important; }
+  .dynexal-insights .container { width: 92% !important; }
+  .dynexal-insights .section-heading {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 0 22px !important;
+    text-align: left !important;
+  }
+  .dynexal-insights .section-heading > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+  .dynexal-insights .section-heading h2,
+  .dynexal-insights .section-heading p {
+    max-width: 100% !important;
+    overflow-wrap: anywhere;
+  }
+
+  /* Latest Updates: swipe card-by-card; do not run cards outside the viewport. */
+  .compact-intel .intel-panel { width: 100%; min-width: 0; }
+  .compact-intel .trend-list {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    animation: none !important;
+    transform: none !important;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 2px;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding-bottom: 5px;
+  }
+  .compact-intel .trend-list::-webkit-scrollbar { display: none; }
+  .compact-intel .trend-list a {
+    flex: 0 0 min(78vw, 270px) !important;
+    width: min(78vw, 270px) !important;
+    min-width: 0 !important;
+    scroll-snap-align: start;
+    white-space: normal;
+  }
+  .compact-intel .trend-list a[aria-hidden="true"] { display: none !important; }
+
+  /* Running Latest: readable swipeable news items on touch screens. */
+  .insights-live-wrap { width: 100%; min-width: 0; }
+  .insights-live-head { min-width: 0; }
+  .insights-live-head strong { white-space: nowrap; }
+  .insights-marquee {
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .insights-marquee::-webkit-scrollbar { display: none; }
+  .insights-marquee:before, .insights-marquee:after { display: none !important; }
+  .insights-marquee-track {
+    display: flex !important;
+    width: max-content !important;
+    animation: none !important;
+    transform: none !important;
+  }
+  .insight-live-item {
+    flex: 0 0 min(82vw, 320px) !important;
+    width: min(82vw, 320px) !important;
+    min-height: 96px !important;
+    padding: 14px 16px !important;
+    box-sizing: border-box !important;
+    white-space: normal !important;
+    display: grid !important;
+    grid-template-columns: 1fr auto;
+    align-content: center;
+    gap: 7px 12px !important;
+    scroll-snap-align: start;
+  }
+  .insight-live-item b { grid-column: 1 / -1; }
+  .insight-live-item span { min-width: 0; overflow-wrap: anywhere; }
+  .insight-live-item em { align-self: end; }
+  .topics.section { padding-top: 48px !important; }
+  .topics .section-heading {
+    display: block !important;
+    text-align: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .topics .section-heading > div { max-width: 100% !important; }
+  .topics .section-heading h2,
+  .topics .section-heading p {
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+    overflow-wrap: anywhere;
+  }
+}
