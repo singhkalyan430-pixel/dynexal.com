@@ -513,6 +513,45 @@ html[data-theme="dark"] .interview-promo p{color:#aebdd0}
 .testimonial-read-more:hover{text-decoration:underline}
 .testimonial-name{font-weight:800;color:#fff;font-size:14px}.testimonial-date{display:block;margin-top:3px;color:#7692ad;font-size:10px}
 .testimonial-loading,.testimonial-empty{width:100%;text-align:center;color:#8da7c1;padding:28px}
+
+/* Compact full-text community review cards. */
+.dynexal-testimonials{padding-top:22px;padding-bottom:24px}
+.review-results-heading{margin-bottom:8px}
+.testimonial-grid{height:auto;max-height:none;overflow:hidden}
+.testimonial-track{align-items:stretch}
+.testimonial-card{
+  flex:0 0 300px;
+  width:300px;
+  height:auto;
+  min-height:0;
+  max-height:none;
+  padding:13px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:0;
+}
+.testimonial-rating{margin-bottom:7px}
+.testimonial-stars{font-size:15px}
+.testimonial-comment{
+  display:block;
+  margin:0 0 10px;
+  font-size:12px;
+  line-height:1.42;
+  overflow:visible;
+  overflow-wrap:anywhere;
+  white-space:normal;
+}
+.testimonial-name{margin-top:auto;font-size:12px}
+.testimonial-date{font-size:9px}
+@media(max-width:850px){
+  .testimonial-card{flex-basis:280px;width:280px}
+}
+@media(max-width:560px){
+  .dynexal-testimonials{padding-top:20px;padding-bottom:22px}
+  .testimonial-card{flex-basis:calc(100vw - 64px);width:calc(100vw - 64px);padding:12px}
+  .testimonial-comment{font-size:12px;line-height:1.4}
+}
+
 @keyframes dynexalReviewRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:850px){.testimonial-card{flex-basis:280px}.testimonial-track{animation-duration:28s}}
 @media(max-width:560px){.dynexal-testimonials{padding:38px 0 44px}.public-review-box{padding:15px 16px}.testimonial-card{flex-basis:calc(100vw - 56px);padding:16px}.testimonial-track{gap:12px;animation-duration:24s}.review-submit{width:100%}}
@@ -605,10 +644,8 @@ html[data-theme="dark"] .interview-promo p{color:#aebdd0}
         const rating=Math.max(1,Math.min(5,Number(r.rating)||0));
         const date=r.created_at?new Date(r.created_at).toLocaleDateString(undefined,{month:'short',year:'numeric'}):'';
         const full=String(r.comment||'');
-        const short=full.length>150?full.slice(0,150).trim()+'…':full;
         const stars='★'.repeat(rating)+'<span style="color:#50677f">'+('★'.repeat(5-rating))+'</span>';
-        const more=full.length>150?'<button class="testimonial-read-more" type="button" data-full="'+esc(full)+'" aria-expanded="false">Read more</button>':'';
-        return '<article class="testimonial-card"><div class="testimonial-rating"><span class="testimonial-stars" aria-label="'+rating+' out of 5 stars">'+stars+'</span><strong>'+rating+'/5</strong></div><p class="testimonial-comment" data-short="'+esc(short)+'" data-expanded="false">“'+esc(short)+'”</p>'+more+'<div class="testimonial-name">'+esc(r.reviewer_name)+'</div><span class="testimonial-date">Community review · '+date+'</span></article>';
+        return '<article class="testimonial-card"><div class="testimonial-rating"><span class="testimonial-stars" aria-label="'+rating+' out of 5 stars">'+stars+'</span><strong>'+rating+'/5</strong></div><p class="testimonial-comment">'+esc(full)+'</p><div class="testimonial-name">'+esc(r.reviewer_name)+'</div><span class="testimonial-date">Community review · '+date+'</span></article>';
       }).join('');
       list.innerHTML='<div class="testimonial-track">'+cardHtml+cardHtml+'</div>';
       list.querySelectorAll('.testimonial-read-more').forEach(button=>{
