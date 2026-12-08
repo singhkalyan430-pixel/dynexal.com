@@ -948,3 +948,19 @@ button,input,textarea,select{max-width:100%;box-sizing:border-box}
   }
   .topics .topic b { color: #aaa !important; }
 }
+
+
+/* Fix live ticker heading: avoid white text element receiving a white background. */
+.insights-live-head strong {
+  color: #62e3d2 !important;
+  background: transparent !important;
+}
+.insights-live-head .live-dot {
+  background: #52e0cf !important;
+  color: transparent !important;
+  flex: 0 0 7px;
+}
+@media (max-width: 560px) {
+  .topics.section { padding-top: 30px !important; padding-bottom: 100px !important; }
+  .topics .section-heading { margin-bottom: 24px !important; }
+}
