@@ -766,3 +766,39 @@ button,input,textarea,select{max-width:100%;box-sizing:border-box}
   .dynexal-insights .section-heading,.dynexal-why .why-intro,.project-section .project-grid>div:first-child{max-width:100%;box-sizing:border-box}
   .dynexal-insights .section-heading h2,.why-intro h2,.project-grid h2{ text-wrap:balance }
 }
+
+
+/* Mobile layout repair — keep homepage sections inside the viewport. */
+@media (max-width: 900px) {
+  html, body { width: 100%; max-width: 100%; overflow-x: clip !important; }
+  body, main, main > section { min-width: 0; }
+  .container { width: min(92%, 100% - 24px) !important; max-width: 100% !important; }
+  .dynexal-insights, .topics, .project-section, .dynexal-why { width: 100%; max-width: 100%; min-width: 0; }
+  .dynexal-insights .container, .topics .container, .project-section .container,
+  .dynexal-why .container { min-width: 0; max-width: 100%; }
+  .insights-grid, .topic-grid, .project-grid, .why-grid { min-width: 0; }
+  .insight-feature, .insight-card, .intel-panel, .topic, .project-item,
+  .why-grid > article { min-width: 0; max-width: 100%; }
+  .topic { grid-template-columns: 36px minmax(0, 1fr) 14px; }
+  .topic > div { min-width: 0; }
+  .topic h3, .topic p { overflow-wrap: anywhere; }
+  .section-heading, .section-heading > div { min-width: 0; max-width: 100%; }
+  .section-heading h2 { max-width: 100%; overflow-wrap: break-word; }
+  .hero-bottom-strip { box-sizing: border-box; max-width: 100%; overflow: hidden; }
+  .hero-bottom-strip > * { min-width: 0; }
+}
+@media (max-width: 560px) {
+  .topics.section { padding: 48px 0 56px !important; }
+  .topics .section-heading { width: 100%; padding: 0 !important; margin: 0 0 22px !important; }
+  .topics .section-heading > div { width: 100%; max-width: 100% !important; margin: 0; }
+  .topics .section-heading h2 { font-size: clamp(27px, 7vw, 32px) !important; line-height: 1.16 !important; letter-spacing: -0.8px !important; text-wrap: balance; }
+  .topics .section-heading p { font-size: 14px !important; line-height: 1.55 !important; }
+  .topic-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important; }
+  .topic { width: 100%; padding: 15px !important; grid-template-columns: 34px minmax(0, 1fr) 12px !important; gap: 11px !important; }
+  .topic h3 { font-size: 15px !important; }
+  .topic p { font-size: 12px !important; }
+  .hero-bottom-strip { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0 !important; padding: 6px !important; }
+  .hero-bottom-strip > div { min-width: 0 !important; padding: 10px 7px !important; overflow-wrap: anywhere; }
+  .hero-bottom-strip > a { min-width: 0 !important; justify-self: stretch !important; text-align: center !important; }
+  .compact-intel .trend-list { max-width: 100%; }
+}
