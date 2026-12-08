@@ -514,6 +514,58 @@ html[data-theme="dark"] .interview-promo p{color:#aebdd0}
 .testimonial-name{font-weight:800;color:#fff;font-size:14px}.testimonial-date{display:block;margin-top:3px;color:#7692ad;font-size:10px}
 .testimonial-loading,.testimonial-empty{width:100%;text-align:center;color:#8da7c1;padding:28px}
 
+
+/* Half-height review cards with a consistent feedback text box on every card. */
+.testimonial-card{
+  flex:0 0 300px !important;
+  width:300px !important;
+  height:160px !important;
+  min-height:160px !important;
+  max-height:160px !important;
+  padding:10px 12px !important;
+  box-sizing:border-box !important;
+  display:flex !important;
+  flex-direction:column !important;
+  gap:0 !important;
+  overflow:hidden !important;
+}
+.testimonial-rating{flex:0 0 auto;margin:0 0 5px !important}
+.testimonial-stars{font-size:14px !important}
+.testimonial-comment{
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  max-height:66px !important;
+  margin:0 0 6px !important;
+  padding:6px 8px !important;
+  border:1px solid rgba(91,157,208,.24) !important;
+  border-radius:7px !important;
+  background:rgba(3,15,29,.42) !important;
+  color:#dce9f6 !important;
+  font-size:11px !important;
+  line-height:1.35 !important;
+  overflow-y:auto !important;
+  overflow-x:hidden !important;
+  overflow-wrap:anywhere !important;
+  white-space:normal !important;
+  scrollbar-width:thin;
+}
+.testimonial-name{flex:0 0 auto;margin-top:0 !important;font-size:11px !important;line-height:1.2}
+.testimonial-date{flex:0 0 auto;font-size:8px !important;line-height:1.2}
+@media(max-width:850px){
+  .testimonial-card{flex-basis:280px !important;width:280px !important}
+}
+@media(max-width:560px){
+  .testimonial-card{
+    flex-basis:calc(100vw - 64px) !important;
+    width:calc(100vw - 64px) !important;
+    height:150px !important;
+    min-height:150px !important;
+    max-height:150px !important;
+    padding:9px 10px !important;
+  }
+  .testimonial-comment{max-height:62px !important;font-size:10px !important;line-height:1.3 !important}
+}
+
 /* Compact full-text community review cards. */
 .dynexal-testimonials{padding-top:22px;padding-bottom:24px}
 .review-results-heading{margin-bottom:8px}
