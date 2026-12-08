@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A practical Business Central AL guide to upgrade codeunits, upgrade triggers, upgrade tags, schema changes, data migration, testing and safe release planning.">
+<meta name="author" content="Dynexal Technologies"><link rel="icon" type="image/svg+xml" href="../assets/dynexal-mark.svg">
+<link rel="canonical" href="https://dynexal.com/articles/business-central-al-upgrade-codeunits-data-upgrade.html">
+<meta property="og:type" content="article"><meta property="og:url" content="https://dynexal.com/articles/business-central-al-upgrade-codeunits-data-upgrade.html">
+<meta property="og:title" content="Business Central AL Upgrade Codeunits &amp; Data Upgrade Strategy"><meta property="og:description" content="Plan safe extension upgrades with AL upgrade codeunits, upgrade tags, migration examples and validation."><meta property="og:site_name" content="Dynexal Technologies">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Business Central AL Upgrade Codeunits &amp; Data Upgrade Strategy"><meta name="twitter:description" content="A practical guide to extension data migration and safe Business Central upgrades.">
+<title>Business Central AL Upgrade Codeunits &amp; Data Upgrade Strategy | Dynexal</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Business Central AL Upgrade Codeunits & Data Upgrade Strategy","description":"A practical guide to upgrade triggers, upgrade tags, schema changes, data migration and testing in Business Central AL.","datePublished":"2026-12-08","dateModified":"2026-12-08","author":{"@type":"Organization","name":"Dynexal Technologies"},"publisher":{"@type":"Organization","name":"Dynexal Technologies","url":"https://dynexal.com/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://dynexal.com/articles/business-central-al-upgrade-codeunits-data-upgrade.html"}}</script>
+<link rel="stylesheet" href="../styles.css?v=20260927-mobileqa2"><link rel="stylesheet" href="../nav-plain.css?v=20260927-mobileqa5">
+<style>
+.article-page{background:#f7faff;padding:60px 0 100px}.article-wrap{max-width:900px;margin:auto;background:#fff;border:1px solid #dce6f0;border-radius:22px;padding:42px;box-shadow:0 18px 45px rgba(18,43,70,.08)}.kicker{color:#087fe9;font-size:12px;font-weight:800;letter-spacing:.08em}.article-wrap h1{font-size:clamp(34px,5vw,52px);line-height:1.08;color:#10233d;margin:14px 0 16px}.meta{color:#708198;font-size:14px;margin-bottom:30px}.article-wrap h2{color:#142238;font-size:28px;margin:40px 0 14px}.article-wrap h3{color:#142238;font-size:21px;margin:28px 0 10px}.article-wrap p,.article-wrap li{color:#4e6075;line-height:1.8;font-size:16px}.article-wrap ul,.article-wrap ol{padding-left:24px}.article-wrap li{margin:7px 0}.article-wrap pre{background:#0b1220;color:#dbe6f5;padding:20px;border-radius:12px;overflow:auto;margin:22px 0}.article-wrap code{font-family:Consolas,Monaco,monospace}.callout{background:#eef7ff;border-left:4px solid #087fe9;padding:18px 20px;border-radius:10px;margin:24px 0;color:#31475f}.warn{background:#fff7e8;border-left:4px solid #e39b2e;padding:18px 20px;border-radius:10px;margin:24px 0;color:#31475f}.source-list a{color:#087fe9}.footer-note{border-top:1px solid #e2e9f1;margin-top:40px;padding-top:22px;color:#718095;font-size:13px}@media(max-width:600px){.article-page{padding:35px 0 70px}.article-wrap{padding:25px 20px;border-radius:16px}.article-wrap h2{font-size:24px}.article-wrap p,.article-wrap li{font-size:15px}.article-wrap pre{padding:16px}.article-wrap pre code{font-size:12px}}
+</style></head><body>
+<header class="site-header"><div class="container nav-wrap"><a class="logo" href="../index.html" aria-label="Dynexal Technologies home"><span class="logo-copy"><strong>Dynexal Technologies</strong><small>Learn | Build | Integrate | Grow</small></span></a><nav class="nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../tutorials.html">Tutorials</a><a href="../services.html">Services</a><a href="../portfolio.html">Portfolio</a><a href="../index.html#topics">Topics</a><a href="../about.html">About</a></nav><button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button></div></header>
+<main class="article-page"><article class="article-wrap">
+<span class="kicker">DYNEXAL TECHNICAL GUIDE • AL DEVELOPMENT &amp; DATA MIGRATION</span>
+<h1>Business Central AL Upgrade Codeunits &amp; Data Upgrade Strategy</h1>
+<div class="meta">Article #46 · Published: December 8, 2026 · AL Development · Upgrade Strategy · 16–20 min read</div>
+<p>Changing an AL table is easy when you are developing a new app. Changing a table that already contains years of customer data is a different responsibility. A field may be renamed, a code value may be replaced by an enum, or two old fields may be consolidated into one new field. The extension must move existing data safely while preserving business meaning.</p>
+<p>Business Central upgrade codeunits provide a controlled place to run data-conversion logic when an extension is upgraded. This guide explains the upgrade lifecycle, company and database scope, upgrade tags, migration patterns, validation, and a release checklist.</p>
+<div class="callout"><strong>In this guide:</strong> Upgrade codeunit structure, preconditions, upgrade and validation triggers, upgrade tags, data migration examples, schema synchronization, failure handling, test strategy, and interview questions.</div>
+
+<h2>1. What is an upgrade codeunit?</h2>
+<p>An upgrade codeunit is an AL codeunit whose <code>Subtype</code> property is set to <code>Upgrade</code>. It contains logic that Business Central executes as part of an extension data-upgrade process. It is not a substitute for ordinary application code: its purpose is to transform or validate existing data as the extension's schema and behavior evolve.</p>
+<pre><code>codeunit 50120 "Customer Data Upgrade"
+{
+    Subtype = Upgrade;
+
+    trigger OnCheckPreconditionsPerCompany()
+    begin
+        // Confirm this company is ready for the migration.
+    end;
+
+    trigger OnUpgradePerCompany()
+    begin
+        // Convert company-specific data.
+    end;
+
+    trigger OnValidateUpgradePerCompany()
+    begin
+        // Verify the converted data.
+    end;
+}</code></pre>
+<p>You can have more than one upgrade codeunit. Microsoft documents a defined sequence of trigger phases, but the execution order between separate upgrade codeunits is not guaranteed. Design separate codeunits so they can run independently; do not rely on one codeunit always running before another.</p>
+
+<h2>2. Understand the upgrade lifecycle</h2>
+<p>The main trigger phases are designed to separate readiness checks, conversion work, and post-conversion validation:</p>
+<ol>
+<li><strong>Precondition phase:</strong> check that required data, setup, and compatibility conditions are satisfied.</li>
+<li><strong>Upgrade phase:</strong> perform the actual data transformation.</li>
+<li><strong>Validation phase:</strong> confirm that the migration produced valid results.</li>
+</ol>
+<table style="width:100%;border-collapse:collapse;margin:22px 0;color:#40546a"><thead><tr style="background:#eef5fc"><th style="text-align:left;padding:10px;border:1px solid #dce6f0">Trigger</th><th style="text-align:left;padding:10px;border:1px solid #dce6f0">Purpose</th></tr></thead><tbody>
+<tr><td style="padding:10px;border:1px solid #dce6f0"><code>OnCheckPreconditionsPerCompany()</code></td><td style="padding:10px;border:1px solid #dce6f0">Check readiness for each company.</td></tr>
+<tr><td style="padding:10px;border:1px solid #dce6f0"><code>OnCheckPreconditionsPerDatabase()</code></td><td style="padding:10px;border:1px solid #dce6f0">Check database-wide prerequisites once.</td></tr>
+<tr><td style="padding:10px;border:1px solid #dce6f0"><code>OnUpgradePerCompany()</code></td><td style="padding:10px;border:1px solid #dce6f0">Convert company-specific data.</td></tr>
+<tr><td style="padding:10px;border:1px solid #dce6f0"><code>OnUpgradePerDatabase()</code></td><td style="padding:10px;border:1px solid #dce6f0">Convert data that is not company-specific.</td></tr>
+<tr><td style="padding:10px;border:1px solid #dce6f0"><code>OnValidateUpgradePerCompany()</code></td><td style="padding:10px;border:1px solid #dce6f0">Validate each company's migrated data.</td></tr>
+<tr><td style="padding:10px;border:1px solid #dce6f0"><code>OnValidateUpgradePerDatabase()</code></td><td style="padding:10px;border:1px solid #dce6f0">Validate database-level migration.</td></tr>
+</tbody></table>
+<p><strong>PerCompany</strong> triggers run once for each company, in a system session connected to that company. <strong>PerDatabase</strong> triggers run once for the database in a session without an open company. Choose the scope that matches the table's <code>DataPerCompany</code> setting and the data being changed.</p>
+<div class="warn"><strong>Do not mix the scopes:</strong> avoid running a company-specific migration from a database-level trigger or assuming a company is selected in a per-database session. Confirm the table scope and execution context before writing records.</div>
+
+<h2>3. Preconditions: stop unsafe upgrades early</h2>
+<p>Use precondition triggers to check conditions that must be true before any migration begins. For example, a conversion may require a setup record or may be unsafe if legacy values are outside the expected range.</p>
+<pre><code>trigger OnCheckPreconditionsPerCompany()
+var
+    SalesSetup: Record "Sales &amp; Receivables Setup";
+begin
+    if not SalesSetup.Get() then
+        Error(
+          'Sales &amp; Receivables Setup must exist before the extension can be upgraded.');
+end;</code></pre>
+<p>This is an illustrative guard. Adapt it to the actual prerequisite and provide an actionable error message. Avoid changing business data in a precondition trigger; keep it focused on checks. If a required condition fails, stop and explain what an administrator must fix before retrying.</p>
+
+<h2>4. Upgrade tags: make migrations repeat-safe</h2>
+<p>An upgrade tag is a durable marker that records whether a particular upgrade step has been completed. It helps prevent the same migration from being applied repeatedly during later extension upgrades. Use the system <code>Upgrade Tag</code> codeunit rather than inventing a custom Boolean flag for every migration.</p>
+<pre><code>codeunit 50120 "Customer Data Upgrade"
+{
+    Subtype = Upgrade;
+
+    trigger OnUpgradePerCompany()
+    var
+        UpgradeTag: Codeunit "Upgrade Tag";
+        Tag: Code[250];
+    begin
+        Tag := 'DYNEXAL-50120-CustomerCodeMigration-20261208';
+
+        if UpgradeTag.HasUpgradeTag(Tag) then
+            exit;
+
+        MigrateCustomerCodes();
+
+        UpgradeTag.SetUpgradeTag(Tag);
+    end;
+
+    local procedure MigrateCustomerCodes()
+    begin
+        // Put the actual, tested data conversion here.
+    end;
+}</code></pre>
+<p>The tag is set only after the migration procedure completes. If the migration raises an error, the upgrade step fails rather than marking the work as complete. Choose a stable, unique tag and never reuse a tag for a different migration.</p>
+<div class="callout"><strong>New-company consideration:</strong> Microsoft also documents registering per-company and per-database upgrade tags for newly created companies through the relevant <code>OnGetPerCompanyUpgradeTags</code> and <code>OnGetPerDatabaseUpgradeTags</code> events. This prevents an old migration from unexpectedly running when a new company is initialized. Follow the current Upgrade Tag documentation for the exact event signature in your target application symbols.</div>
+
+<h2>5. Practical migration: move a legacy field to a new field</h2>
+<p>Imagine an extension originally stored an external reference in <code>Legacy Reference</code>. A newer version introduces <code>External Reference</code>. The migration should copy existing values before the old field is removed or becomes unavailable.</p>
+<pre><code>tableextension 50121 CustomerExt extends Customer
+{
+    fields
+    {
+        field(50120; "Legacy Reference"; Code[30])
+        {
+            DataClassification = CustomerContent;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'Replaced by External Reference.';
+        }
+        field(50121; "External Reference"; Code[50])
+        {
+            DataClassification = CustomerContent;
+        }
+    }
+}</code></pre>
+<pre><code>local procedure MigrateCustomerCodes()
+var
+    Customer: Record Customer;
+begin
+    if Customer.FindSet(true) then
+        repeat
+            if Customer."Legacy Reference" &lt;&gt; '' then begin
+                if Customer."External Reference" = '' then begin
+                    Customer."External Reference" :=
+                        CopyStr(Customer."Legacy Reference", 1,
+                          MaxStrLen(Customer."External Reference"));
+                    Customer.Modify(false);
+                end;
+            end;
+        until Customer.Next() = 0;
+end;</code></pre>
+<p>This example demonstrates the shape of a migration, not a universal production implementation. Decide what should happen when the destination already contains a value, when values exceed the new field length, and when duplicate references exist. Do not silently truncate or overwrite customer data without an agreed business rule. For large tables, evaluate batching, locking, execution time, and the supported upgrade execution model for your deployment.</p>
+
+<h2>6. Enum conversion and value mapping</h2>
+<p>Another common scenario is replacing a free-text or option-based status with an enum. Build an explicit mapping for every known legacy value and decide how unknown values should be handled.</p>
+<pre><code>// Illustrative mapping logic. Replace field and enum names
+// with objects from your extension.
+case UpperCase(OldStatus) of
+    'OPEN':
+        NewStatus := NewStatus::Open;
+    'RELEASED':
+        NewStatus := NewStatus::Released;
+    'CLOSED':
+        NewStatus := NewStatus::Closed;
+    '':
+        NewStatus := NewStatus::Open;
+    else
+        Error('Unknown legacy status value: %1', OldStatus);
+end;</code></pre>
+<p>Never assume that an old option's ordinal value matches the new enum's value. Map by business meaning, not by numeric position. If an unknown value is possible in real customer databases, report it clearly and define a controlled remediation path.</p>
+
+<h2>7. Schema synchronization and destructive changes</h2>
+<p>Data migration and schema synchronization are related but different activities. Schema synchronization aligns the database schema with the new AL table definitions. Upgrade code runs as part of the data-upgrade process to transform existing data where required.</p>
+<ul><li>Adding a new nullable field is often a non-destructive schema change, but business logic may still need to initialize it.</li><li>Renaming a field or changing its type requires a deliberate data-preservation strategy.</li><li>Removing a field or table can delete data; use the supported obsolete lifecycle and upgrade process to migrate data before removal.</li><li>Changing keys, relations, or field lengths can affect existing records and should be tested with representative data.</li></ul>
+<div class="warn"><strong>Important:</strong> do not use Force Sync as a shortcut for a production data migration. Force synchronization can cause data loss. Review Microsoft's upgrade considerations and the schema synchronization mode appropriate to your exact version and deployment.</div>
+
+<h2>8. Failure handling and recovery planning</h2>
+<p>Upgrade code should fail clearly when it cannot preserve data integrity. Do not catch an error merely to let the upgrade appear successful. Microsoft documents that an error during an upgrade step cancels the extension upgrade; changes made in a failed step are rolled back. Still, recovery planning must include the full environment and deployment workflow, not just assumptions about one trigger.</p>
+<ul><li>Take and verify a restorable backup before a production upgrade.</li><li>Test the migration against a recent copy of realistic customer data.</li><li>Log or surface enough context to identify the failing company, table, and business key without exposing sensitive values.</li><li>Make the migration deterministic and safe to retry after correcting the cause.</li><li>Document whether the release can be rolled back, needs a forward-fix, or requires restoring the backup.</li></ul>
+
+<h2>9. Test strategy for upgrade codeunits</h2>
+<p>Upgrade logic deserves its own test plan. A normal test of the new feature does not prove that existing customer data migrates correctly.</p>
+<ol><li>Prepare a database or test environment containing the previous extension version.</li><li>Insert representative legacy records: normal values, blanks, boundary lengths, duplicates, and unexpected values.</li><li>Publish and install the new extension version using the supported upgrade workflow.</li><li>Verify that old values were copied or mapped correctly and that destination fields meet the new business rules.</li><li>Verify that upgrade tags are written and that subsequent upgrades do not repeat completed work.</li><li>Test multiple companies and database-level data separately.</li><li>Test failure conditions and confirm the upgrade stops with a useful diagnostic.</li></ol>
+<p>Use AL test codeunits for conversion rules and validation where possible. Also perform an end-to-end upgrade test in a disposable environment because publishing, schema synchronization, extension dependencies, and upgrade execution are part of the real release path.</p>
+
+<h2>10. On-premises upgrade operations</h2>
+<p>For on-premises major-version upgrade projects, data upgrade is part of a broader technical and application upgrade sequence. The exact steps depend on the source version, target version, single-tenant or multitenant architecture, and installed extensions. In supported administration-shell workflows, administrators use the Business Central data-upgrade cmdlets after preparing and synchronizing the database and application.</p>
+<pre><code># Example only: run from the matching Business Central
+# Administration Shell with appropriate administrative rights.
+Start-NAVDataUpgrade -ServerInstance BC270 -Tenant default</code></pre>
+<p>Do not copy this command blindly into production. Confirm the cmdlet syntax, tenant name, server instance, target version, extension publishing state, and upgrade checklist for your environment. For online environments, follow the Business Central administration center and Microsoft-managed upgrade process instead.</p>
+
+<h2>11. Production release checklist</h2>
+<ul>
+<li>☐ Identify every schema change and classify its data-loss risk.</li>
+<li>☐ Define old-to-new value mappings with the business owner.</li>
+<li>☐ Add precondition checks for required setup and data state.</li>
+<li>☐ Implement company/database logic in the correct scope.</li>
+<li>☐ Use unique upgrade tags and register tags for new companies where required.</li>
+<li>☐ Validate converted records and handle unknown legacy values explicitly.</li>
+<li>☐ Test upgrade from the actual previous app version with representative data.</li>
+<li>☐ Verify dependencies, runtime compatibility, permissions, and execution duration.</li>
+<li>☐ Back up production and document restore or forward-fix procedures.</li>
+<li>☐ Monitor the upgrade and retain the outcome for support teams.</li>
+</ul>
+
+<h2>12. Common interview questions</h2>
+<h3>Q1. What is an upgrade codeunit?</h3><p>An AL codeunit with <code>Subtype = Upgrade</code> that contains logic for migrating and validating existing extension data during an extension upgrade.</p>
+<h3>Q2. What is the difference between PerCompany and PerDatabase triggers?</h3><p>PerCompany triggers run once for each company in a company-specific session. PerDatabase triggers run once for the database in a session without an open company.</p>
+<h3>Q3. Why do we use OnCheckPreconditionsPerCompany?</h3><p>To verify company-specific prerequisites before the conversion begins. If a required condition is not met, the upgrade should stop with an actionable error.</p>
+<h3>Q4. What is an upgrade tag?</h3><p>A persistent marker used to record that a particular upgrade step has completed, helping prevent the same migration from running again.</p>
+<h3>Q5. Should you set the upgrade tag before or after the migration?</h3><p>After the migration succeeds. Setting it first could make an incomplete migration appear completed.</p>
+<h3>Q6. Can multiple upgrade codeunits be used?</h3><p>Yes. However, do not rely on a guaranteed execution order between separate upgrade codeunits. Keep their work independent or design explicit coordination that is supported by the upgrade framework.</p>
+<h3>Q7. What is the difference between schema synchronization and data upgrade?</h3><p>Schema synchronization aligns database structures with AL definitions. Data upgrade runs conversion logic to preserve or transform existing business data.</p>
+<h3>Q8. Why is Force Sync risky?</h3><p>It can remove data associated with schema elements that are dropped or changed. It is not a replacement for a planned migration.</p>
+<h3>Q9. How do you test an upgrade codeunit?</h3><p>Start from the previous extension version, prepare representative legacy records, execute the real upgrade workflow in a disposable environment, and verify migrated data, tags, validation, and failure behavior.</p>
+<h3>Q10. What should happen if a legacy value is unknown?</h3><p>Follow an explicit business rule. Usually stop with a useful error or route the record through a documented remediation process; do not silently map it to an arbitrary value.</p>
+
+<h2>13. Key takeaways</h2>
+<p>Reliable extension upgrades are designed around data preservation. Use preconditions to prevent unsafe migrations, choose the correct company or database scope, make conversion logic deterministic, track completed work with upgrade tags, and validate the result. Test from a real previous app version and treat backup, monitoring, and recovery as part of the release—not as afterthoughts.</p>
+<h2>Official Microsoft references</h2>
+<ul class="source-list">
+<li><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-upgrading-extensions" target="_blank" rel="noopener">Upgrading Extensions</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-methodtype-property-upgrade-codeunits" target="_blank" rel="noopener">MethodType Property (Upgrade Codeunits)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/application/system-application/codeunit/system.upgrade.upgrade-tag" target="_blank" rel="noopener">Codeunit Upgrade Tag</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/upgrade/upgrade-considerations" target="_blank" rel="noopener">Upgrade Considerations</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/upgrade/upgrading-the-data" target="_blank" rel="noopener">Upgrading the Data (Single-Tenant)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/powershell/modules/microsoft.businesscentral.management/start-navdataupgrade" target="_blank" rel="noopener">Start-NAVDataUpgrade PowerShell reference</a></li>
+</ul>
+<div class="footer-note">Dynexal Technologies · Learn | Build | Integrate | Grow<br>Examples are educational starting points. Validate AL object names, application symbols, runtime compatibility, and upgrade procedures against the exact Business Central version and deployment before production use.</div>
+</article></main>
+<footer class="footer"><div class="container footer-wrap"><a class="logo" href="../index.html"><span class="logo-copy"><strong>Dynexal Technologies</strong><small>Learn | Build | Integrate | Grow</small></span></a><p>Learn. Build. Integrate.</p><span><a href="../about.html">About</a> · <a href="../services.html">Services</a> · <a href="../contact.html">Contact</a> · <a href="../privacy-policy.html">Privacy</a> · <a href="../terms.html">Terms</a></span><span>© 2026 Dynexal</span></div></footer>
+<script src="../script.js?v=20260927-mobileqa5"></script>
+</body></html>
