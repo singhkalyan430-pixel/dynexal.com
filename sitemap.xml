@@ -2,10 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://dynexal.com/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://dynexal.com/about.html</loc><lastmod>2026-10-12</lastmod></url>
+  <url><loc>https://dynexal.com/admin-reviews.html</loc><lastmod>2026-10-13</lastmod></url>
   <url><loc>https://dynexal.com/ai-automation.html</loc><lastmod>2026-10-02</lastmod></url>
   <url><loc>https://dynexal.com/al-development.html</loc><lastmod>2026-10-02</lastmod></url>
   <url><loc>https://dynexal.com/api-integration.html</loc><lastmod>2026-10-02</lastmod></url>
-  <url><loc>https://dynexal.com/articles.html</loc><lastmod>2026-10-04</lastmod></url>
+  <url><loc>https://dynexal.com/articles.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://dynexal.com/articles/ai-business-central-complete-guide.html</loc><lastmod>2026-10-02</lastmod></url>
   <url><loc>https://dynexal.com/articles/ai-changing-business-central-development-2026.html</loc><lastmod>2026-10-02</lastmod></url>
   <url><loc>https://dynexal.com/articles/al-error-handling-business-central.html</loc><lastmod>2026-10-02</lastmod></url>
@@ -16,7 +17,9 @@
   <url><loc>https://dynexal.com/articles/business-central-al-design-patterns-strategy-factory-singleinstance.html</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://dynexal.com/articles/business-central-al-error-handling-errorinfo-tryfunction.html</loc><lastmod>2026-10-02</lastmod></url>
   <url><loc>https://dynexal.com/articles/business-central-al-isolatedstorage-secure-secrets.html</loc><lastmod>2026-10-02</lastmod></url>
+  <url><loc>https://dynexal.com/articles/business-central-al-telemetry-application-insights.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://dynexal.com/articles/business-central-al-transactions-commit-locks-deadlocks.html</loc><lastmod>2026-10-02</lastmod></url>
+  <url><loc>https://dynexal.com/articles/business-central-al-upgrade-codeunits-data-upgrade.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://dynexal.com/articles/business-central-api-authentication-entra-id.html</loc><lastmod>2026-10-02</lastmod></url>
   <url><loc>https://dynexal.com/articles/business-central-api-error-handling-al.html</loc><lastmod>2026-10-02</lastmod></url>
   <url><loc>https://dynexal.com/articles/business-central-api-error-handling.html</loc><lastmod>2026-10-02</lastmod></url>
@@ -60,9 +63,10 @@
   <url><loc>https://dynexal.com/capabilities/technical-consulting.html</loc><lastmod>2026-10-02</lastmod></url>
   <url><loc>https://dynexal.com/capabilities/testing-security.html</loc><lastmod>2026-10-02</lastmod></url>
   <url><loc>https://dynexal.com/contact.html</loc><lastmod>2026-10-12</lastmod></url>
-  <url><loc>https://dynexal.com/cookie-policy.html</loc><lastmod>2026-10-02</lastmod></url>
+  <url><loc>https://dynexal.com/cookie-policy.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://dynexal.com/disclaimer.html</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://dynexal.com/interview-prep.html</loc><lastmod>2026-10-05</lastmod></url>
+  <url><loc>https://dynexal.com/payment-success.html</loc><lastmod>2026-10-02</lastmod></url>
   <url><loc>https://dynexal.com/portfolio.html</loc><lastmod>2026-10-02</lastmod></url>
   <url><loc>https://dynexal.com/privacy-policy.html</loc><lastmod>2026-10-04</lastmod></url>
   <url><loc>https://dynexal.com/projects/api-integration.html</loc><lastmod>2026-10-02</lastmod></url>
@@ -71,6 +75,7 @@
   <url><loc>https://dynexal.com/projects/role-center-dashboard.html</loc><lastmod>2026-10-02</lastmod></url>
   <url><loc>https://dynexal.com/push-admin.html</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://dynexal.com/rdlc-reporting.html</loc><lastmod>2026-10-02</lastmod></url>
+  <url><loc>https://dynexal.com/review-admin.html</loc><lastmod>2026-10-02</lastmod></url>
   <url><loc>https://dynexal.com/services.html</loc><lastmod>2026-10-02</lastmod></url>
   <url><loc>https://dynexal.com/shopify-integration.html</loc><lastmod>2026-10-02</lastmod></url>
   <url><loc>https://dynexal.com/skill-test.html</loc><lastmod>2026-10-05</lastmod></url>
@@ -81,6 +86,4 @@
   <url><loc>https://dynexal.com/topics/business-central-api.html</loc><lastmod>2026-10-02</lastmod></url>
   <url><loc>https://dynexal.com/topics/rdlc-business-central.html</loc><lastmod>2026-10-02</lastmod></url>
   <url><loc>https://dynexal.com/tutorials.html</loc><lastmod>2026-10-02</lastmod></url>
-  <url><loc>https://dynexal.com/articles/business-central-al-telemetry-application-insights.html</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://dynexal.com/articles/business-central-al-upgrade-codeunits-data-upgrade.html</loc><lastmod>2026-12-08</lastmod></url>
 </urlset>
