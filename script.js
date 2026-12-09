@@ -1,3 +1,11 @@
+// Remove accidental literal newline escape text left above the site header.
+(function(){
+  const body=document.body;
+  if(!body)return;
+  while(body.firstChild && body.firstChild.nodeType===Node.TEXT_NODE && /^\\\\n+$/.test(body.firstChild.textContent.trim())){
+    body.removeChild(body.firstChild);
+  }
+})();
 // Shared site shell: identical homepage header and polished footer on every page.
 (function(){
   const path=window.location.pathname.toLowerCase();
