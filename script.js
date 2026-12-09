@@ -1,4 +1,4 @@
-// Shared site shell: use the homepage header and footer consistently across every page.
+// Shared site shell: identical homepage header and polished footer on every page.
 (function(){
   const path=window.location.pathname.toLowerCase();
   const segments=path.split('/').filter(Boolean);
@@ -10,10 +10,34 @@
   }
   const footer=document.querySelector('footer.footer');
   if(footer){
-    footer.innerHTML='<div class="container footer-wrap"><a class="logo" href="'+root+'index.html"><span class="logo-copy"><strong>Dynexal Technologies</strong><small>Learn | Build | Integrate | Grow</small></span></a><span><a href="'+root+'about.html">About</a> · <a href="'+root+'services.html">Services</a> · <a href="'+root+'portfolio.html">Portfolio</a> · <a href="'+root+'contact.html">Contact</a> · <a href="'+root+'privacy-policy.html">Privacy</a> · <a href="'+root+'terms.html">Terms</a> · <a href="'+root+'disclaimer.html">Disclaimer</a> · <a href="'+root+'cookie-policy.html">Cookie Policy</a></span><nav class="footer-social" aria-label="Official social media"><a href="https://www.linkedin.com/search/results/companies/?keywords=Dynexal%20Technologies" target="_blank" rel="noopener noreferrer" aria-label="Find Dynexal Technologies on LinkedIn"><span aria-hidden="true">in</span> LinkedIn</a><a href="https://www.facebook.com/share/1FVCP2i81Y/" target="_blank" rel="noopener noreferrer" aria-label="Dynexal Technologies on Facebook"><span aria-hidden="true">f</span> Facebook</a></nav><span>© 2026 Dynexal Technologies. All rights reserved. · Founded and operated by Zatin Singh · Noida, Uttar Pradesh, India · Online / Remote Services</span></div>';
+    footer.innerHTML='<div class="container footer-wrap"><div class="footer-main"><a class="logo" href="'+root+'index.html" aria-label="Dynexal Technologies home"><span class="logo-copy"><strong>Dynexal Technologies</strong><small>Learn | Build | Integrate | Grow</small></span></a><p class="footer-tagline">Practical Business Central, AI and integration solutions for developers and businesses.</p></div><nav class="footer-links" aria-label="Footer navigation"><a href="'+root+'about.html">About</a><a href="'+root+'services.html">Services</a><a href="'+root+'portfolio.html">Portfolio</a><a href="'+root+'contact.html">Contact</a><a href="'+root+'privacy-policy.html">Privacy Policy</a><a href="'+root+'terms.html">Terms</a><a href="'+root+'disclaimer.html">Disclaimer</a><a href="'+root+'cookie-policy.html">Cookie Policy</a></nav><nav class="footer-social" aria-label="Official social media"><a href="https://www.linkedin.com/search/results/companies/?keywords=Dynexal%20Technologies" target="_blank" rel="noopener noreferrer" aria-label="Find Dynexal Technologies on LinkedIn"><span aria-hidden="true">in</span> LinkedIn</a><a href="https://www.facebook.com/share/1FVCP2i81Y/" target="_blank" rel="noopener noreferrer" aria-label="Dynexal Technologies on Facebook"><span aria-hidden="true">f</span> Facebook</a></nav><div class="footer-bottom"><span>© 2026 Dynexal Technologies. All rights reserved.</span><span>Founded and operated by Zatin Singh · Noida, Uttar Pradesh, India · Online / Remote Services</span></div></div>';
+    if(!document.getElementById('dynexal-shared-footer-style')){
+      const style=document.createElement('style');
+      style.id='dynexal-shared-footer-style';
+      style.textContent=`
+        footer.footer{display:block!important;width:100%!important;margin:0!important;padding:46px 0 20px!important;background:linear-gradient(135deg,#061329 0%,#091b31 55%,#071426 100%)!important;color:#aebdd0!important;border-top:1px solid #1d3855!important}
+        footer.footer .footer-wrap{width:min(1320px,92%)!important;margin:0 auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:22px!important;text-align:center!important}
+        footer.footer .footer-main{display:flex!important;flex-direction:column!important;align-items:center!important;gap:10px!important}
+        footer.footer .footer-main .logo{display:flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;color:#fff!important}
+        footer.footer .footer-main .logo-mark{width:42px!important;height:42px!important;flex:0 0 42px!important}
+        footer.footer .footer-main .logo-copy strong{font-size:24px!important;color:#fff!important}
+        footer.footer .footer-main .logo-copy small{font-size:11px!important;color:#9eb4ca!important}
+        footer.footer .footer-tagline{margin:0!important;color:#aebdd0!important;font-size:13px!important;line-height:1.6!important;text-align:center!important}
+        footer.footer .footer-links{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;gap:10px 22px!important;padding:18px 0!important;width:100%!important;border-top:1px solid rgba(148,177,207,.18)!important;border-bottom:1px solid rgba(148,177,207,.18)!important}
+        footer.footer .footer-links a{color:#d3deeb!important;font-size:13px!important;text-decoration:none!important;transition:color .2s ease}
+        footer.footer .footer-links a:hover{color:#49baff!important}
+        footer.footer .footer-social{display:flex!important;align-items:center!important;justify-content:center!important;gap:12px!important}
+        footer.footer .footer-social a{display:inline-flex!important;align-items:center!important;gap:8px!important;padding:8px 13px!important;border:1px solid rgba(148,177,207,.25)!important;border-radius:9px!important;color:#e6f1fc!important;font-size:12px!important;font-weight:700!important;text-decoration:none!important}
+        footer.footer .footer-social a span{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:22px!important;height:22px!important;border-radius:6px!important;background:#0A66C2!important;color:#fff!important;font-weight:900!important}
+        footer.footer .footer-social a:last-child span{background:#1877F2!important}
+        footer.footer .footer-bottom{display:flex!important;flex-direction:column!important;align-items:center!important;gap:5px!important;width:100%!important;color:#8296ad!important;font-size:11px!important;line-height:1.6!important;text-align:center!important}
+        footer.footer .footer-bottom span{display:block!important;text-align:center!important}
+        @media(max-width:600px){footer.footer{padding:34px 0 18px!important}footer.footer .footer-wrap{gap:18px!important}footer.footer .footer-links{gap:12px 16px!important;padding:16px 4px!important}footer.footer .footer-links a{font-size:12px!important}footer.footer .footer-main .logo-copy strong{font-size:21px!important}footer.footer .footer-tagline{max-width:300px!important;font-size:12px!important}footer.footer .footer-bottom{font-size:10px!important;padding:0 8px!important}}
+      `;
+      document.head.appendChild(style);
+    }
   }
 })();
-
 // Global header social links: keep the same follow icons across all public pages.
 (function(){
   const navWrap=document.querySelector('header.site-header .nav-wrap');
