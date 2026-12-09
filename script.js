@@ -2,7 +2,7 @@
 (function(){
   const body=document.body;
   if(!body)return;
-  while(body.firstChild && body.firstChild.nodeType===Node.TEXT_NODE && /^\\\\n+$/.test(body.firstChild.textContent.trim())){
+  while(body.firstChild && body.firstChild.nodeType===Node.TEXT_NODE && /^(?:\\n)+$/.test(body.firstChild.textContent.trim())){
     body.removeChild(body.firstChild);
   }
 })();
