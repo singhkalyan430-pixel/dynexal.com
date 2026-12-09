@@ -724,18 +724,18 @@
 })();
 
 
-/* Header brand and navigation alignment — preserve the original Dynexal logo proportions. */
+/* Restore the larger Dynexal brand lockup and balance desktop navigation. */
 (function(){
   if(document.getElementById('dynexal-header-fit-fix'))return;
   const style=document.createElement('style');
   style.id='dynexal-header-fit-fix';
   style.textContent=`
     .site-header .nav-wrap{
-      width:min(1480px,96%)!important;
+      width:min(1480px,97%)!important;
       max-width:1480px!important;
-      min-height:82px!important;
-      height:auto!important;
-      gap:16px!important;
+      min-height:92px!important;
+      height:92px!important;
+      gap:14px!important;
       justify-content:space-between!important;
     }
     .site-header .logo{
@@ -747,66 +747,68 @@
     }
     .site-header .logo .logo-mark{
       display:block!important;
-      width:46px!important;
-      height:46px!important;
-      flex:0 0 46px!important;
+      width:56px!important;
+      height:56px!important;
+      flex:0 0 56px!important;
       border-radius:12px!important;
       background:url('/assets/dynexal-mark.svg') center/contain no-repeat!important;
     }
     .site-header .logo-copy{display:flex!important;flex-direction:column!important;line-height:1.08!important}
-    .site-header .logo-copy strong{font-size:23px!important;letter-spacing:-.7px!important;line-height:1.08!important}
-    .site-header .logo-copy small{font-size:13px!important;margin-top:5px!important}
+    .site-header .logo-copy strong{font-size:27px!important;letter-spacing:-.8px!important;line-height:1.08!important}
+    .site-header .logo-copy small{font-size:13px!important;margin-top:6px!important}
     .site-header .nav{
       flex:1 1 auto!important;
       min-width:0!important;
       display:flex!important;
       justify-content:space-evenly!important;
       align-items:center!important;
-      gap:clamp(10px,1vw,16px)!important;
+      gap:clamp(8px,.8vw,14px)!important;
       font-size:14px!important;
       white-space:nowrap!important;
     }
     .site-header .nav>a,.site-header .nav .has-dropdown>a{font-size:14px!important}
-    .site-header .nav .nav-contact{padding:10px 13px!important;margin-left:0!important;font-size:13px!important;white-space:nowrap!important}
-    .site-header .header-social{display:flex!important;flex:0 0 auto!important;align-items:center!important;gap:7px!important;margin:0 0 0 4px!important;white-space:nowrap!important}
+    .site-header .nav .nav-contact{padding:10px 12px!important;margin-left:0!important;font-size:13px!important;white-space:nowrap!important}
+    .site-header .header-social{display:flex!important;flex:0 0 auto!important;align-items:center!important;gap:7px!important;margin:0 0 0 2px!important;white-space:nowrap!important}
     .site-header .header-social-label{font-size:10px!important}
-    .site-header .header-social a{display:inline-flex!important;flex:0 0 32px!important;width:32px!important;height:32px!important;align-items:center!important;justify-content:center!important;overflow:visible!important}
-    .site-header .header-social a svg{display:block!important;width:18px!important;height:18px!important}
+    .site-header .header-social a{display:inline-flex!important;flex:0 0 34px!important;width:34px!important;height:34px!important;align-items:center!important;justify-content:center!important;overflow:visible!important}
+    .site-header .header-social a svg{display:block!important;width:19px!important;height:19px!important}
     @media(max-width:1350px) and (min-width:901px){
+      .site-header .nav-wrap{gap:9px!important}
       .site-header .header-social-label{display:none!important}
-      .site-header .nav{gap:8px!important;font-size:13px!important}
-      .site-header .nav>a,.site-header .nav .has-dropdown>a{font-size:13px!important}
-      .site-header .nav .nav-contact{padding:9px 10px!important;font-size:12px!important}
-      .site-header .logo-copy strong{font-size:21px!important}
-      .site-header .logo-copy small{font-size:11px!important}
-      .site-header .logo .logo-mark{width:42px!important;height:42px!important;flex-basis:42px!important}
-    }
-    @media(max-width:1100px) and (min-width:901px){
-      .site-header .nav{gap:5px!important}
+      .site-header .nav{gap:6px!important}
       .site-header .nav>a,.site-header .nav .has-dropdown>a{font-size:12px!important}
-      .site-header .nav .nav-contact{padding:8px!important;font-size:11px!important}
-      .site-header .logo-copy strong{font-size:18px!important}
-      .site-header .logo .logo-mark{width:38px!important;height:38px!important;flex-basis:38px!important}
-      .site-header .header-social a{flex-basis:29px!important;width:29px!important;height:29px!important}
+      .site-header .nav .nav-contact{padding:8px 9px!important;font-size:11px!important}
+      .site-header .logo-copy strong{font-size:23px!important}
+      .site-header .logo-copy small{font-size:11px!important}
+      .site-header .logo .logo-mark{width:48px!important;height:48px!important;flex-basis:48px!important}
+      .site-header .header-social a{flex-basis:30px!important;width:30px!important;height:30px!important}
+    }
+    @media(max-width:1050px) and (min-width:901px){
+      .site-header .logo-copy strong{font-size:20px!important}
+      .site-header .logo .logo-mark{width:42px!important;height:42px!important;flex-basis:42px!important}
+      .site-header .nav{gap:4px!important}
+      .site-header .nav>a,.site-header .nav .has-dropdown>a{font-size:11px!important}
+      .site-header .nav .nav-contact{padding:7px!important;font-size:10px!important}
     }
     @media(max-width:900px){
-      .site-header .nav-wrap{width:92%!important;min-height:72px!important;height:72px!important;gap:8px!important}
+      .site-header .nav-wrap{width:92%!important;min-height:76px!important;height:76px!important;gap:8px!important}
       .site-header .nav{display:none!important}
-      .site-header .logo-copy strong{font-size:20px!important}
+      .site-header .logo-copy strong{font-size:22px!important}
       .site-header .logo-copy small{font-size:11px!important}
-      .site-header .logo .logo-mark{width:40px!important;height:40px!important;flex-basis:40px!important}
+      .site-header .logo .logo-mark{width:46px!important;height:46px!important;flex-basis:46px!important}
       .site-header .header-social{margin-left:auto!important}
     }
     @media(max-width:520px){
-      .site-header .logo{gap:8px!important}
-      .site-header .logo-copy strong{font-size:17px!important}
+      .site-header .nav-wrap{min-height:70px!important;height:70px!important}
+      .site-header .logo{gap:7px!important}
+      .site-header .logo-copy strong{font-size:17px!important;letter-spacing:-.4px!important}
       .site-header .logo-copy small{font-size:9px!important}
       .site-header .logo .logo-mark{width:35px!important;height:35px!important;flex-basis:35px!important}
       .site-header .header-social-label{display:none!important}
-      .site-header .header-social{gap:5px!important;margin-right:5px!important}
-      .site-header .header-social a{flex-basis:27px!important;width:27px!important;height:27px!important}
-      .site-header .header-social a svg{width:15px!important;height:15px!important}
-      .site-header .menu-btn{font-size:22px!important}
+      .site-header .header-social{gap:4px!important;margin-right:3px!important}
+      .site-header .header-social a{flex-basis:26px!important;width:26px!important;height:26px!important}
+      .site-header .header-social a svg{width:14px!important;height:14px!important}
+      .site-header .menu-btn{font-size:21px!important}
     }
   `;
   document.head.appendChild(style);
