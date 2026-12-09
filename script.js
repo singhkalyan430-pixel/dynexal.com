@@ -722,3 +722,36 @@
     document.head.appendChild(style);
   }
 })();
+
+
+/* Header fit fix: keep both social icons fully visible on desktop. */
+(function(){
+  if(document.getElementById('dynexal-header-fit-fix'))return;
+  const style=document.createElement('style');
+  style.id='dynexal-header-fit-fix';
+  style.textContent=`
+    .site-header .nav-wrap{width:96%!important;max-width:1480px!important;gap:12px!important;justify-content:space-between!important}
+    .site-header .logo{flex:0 0 auto!important;gap:9px!important}
+    .site-header .logo-copy strong{font-size:20px!important;letter-spacing:-.55px!important}
+    .site-header .logo-copy small{font-size:11px!important}
+    .site-header .nav{flex:1 1 auto!important;min-width:0!important;justify-content:space-evenly!important;gap:clamp(10px,1.15vw,18px)!important;font-size:15px!important}
+    .site-header .nav .nav-contact{padding:10px 15px!important;margin-left:0!important;font-size:14px!important;white-space:nowrap!important}
+    .site-header .header-social{flex:0 0 auto!important;gap:6px!important;margin:0 0 0 4px!important;white-space:nowrap!important}
+    .site-header .header-social-label{font-size:10px!important}
+    .site-header .header-social a{flex:0 0 32px!important;width:32px!important;height:32px!important;overflow:visible!important}
+    .site-header .header-social a svg{display:block!important;width:18px!important;height:18px!important}
+    @media(max-width:1350px) and (min-width:901px){
+      .site-header .header-social-label{display:none!important}
+      .site-header .nav{gap:9px!important;font-size:14px!important}
+      .site-header .nav .nav-contact{padding:9px 11px!important;font-size:13px!important}
+      .site-header .logo-copy strong{font-size:18px!important}
+      .site-header .logo-mark{width:40px!important;height:40px!important;flex-basis:40px!important}
+    }
+    @media(max-width:1050px) and (min-width:901px){
+      .site-header .nav{gap:6px!important;font-size:13px!important}
+      .site-header .nav .nav-contact{padding:8px 9px!important;font-size:12px!important}
+      .site-header .logo-copy strong{font-size:16px!important}
+    }
+  `;
+  document.head.appendChild(style);
+})();
