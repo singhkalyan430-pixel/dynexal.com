@@ -822,16 +822,6 @@ html[data-theme="dark"] .interview-promo p{color:#aebdd0}
   .testimonial-card:hover{transform:none}
 }
 </style>
-<script id="dynexal-nav-href-fix">
-(function(){
-  document.querySelectorAll('.dropdown-menu a').forEach(function(a){
-    var href = a.getAttribute('href');
-    if (!href || href[0] == '/' || href[0] == '#' || /^[a-z][a-z0-9+.-]*:/i.test(href)) return;
-    a.setAttribute('href', '/' + href.replace(/^\.\//, ''));
-  });
-})();
-</script>
-
 <style id="dynexal-review-full-content-fix">
 /* Review cards: show the complete approved comment inside the card, with no nested scrollbar. */
 #dynexal-testimonials .testimonial-grid{
@@ -906,4 +896,13 @@ html[data-theme="dark"] .interview-promo p{color:#aebdd0}
 }
 </style>
 
+<script id="dynexal-nav-href-fix">
+(function(){
+  document.querySelectorAll('.dropdown-menu a').forEach(function(a){
+    var href = a.getAttribute('href');
+    if (!href || href[0] == '/' || href[0] == '#' || /^[a-z][a-z0-9+.-]*:/i.test(href)) return;
+    a.setAttribute('href', '/' + href.replace(/^\.\//, ''));
+  });
+})();
+</script>
 </body></html>
