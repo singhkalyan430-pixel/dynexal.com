@@ -1,6 +1,8 @@
 // Load shared responsive viewport rules on every page that uses the global script.
 (function(){
   const href="/responsive-layout.css?v=20261210-fluid";
+  const brandHref="/brand-evolution.css?v=20261210-phase1";
+  if(!document.querySelector('link[href="'+brandHref+'"]')){const brand=document.createElement("link");brand.rel="stylesheet";brand.href=brandHref;(document.head||document.documentElement).appendChild(brand);}
   if(document.querySelector('link[ href="'+href+'"],link[href="'+href+'"]'))return;
   const link=document.createElement("link");
   link.rel="stylesheet";
@@ -133,6 +135,7 @@
       ['Integration Services',root+'services.html#integration'],
       ['AI Solutions',root+'services.html#ai']
     ]},
+    {label:'Solutions',href:root+'services.html',key:'services',menu:[['Business Central Development',root+'services.html#development'],['API & System Integration',root+'services.html#integration'],['AI & Automation',root+'services.html#ai'],['Reporting & Analytics',root+'services.html#reporting']]},
     {label:'Portfolio',href:root+'portfolio.html',key:'portfolio',menu:[
       ['All Projects',root+'portfolio.html'],
       ['E-commerce Integration',root+'projects/ecommerce-integration.html'],
@@ -145,7 +148,9 @@
       ['Business Central API',root+'topics/business-central-api.html'],
       ['Reports & RDLC',root+'topics/rdlc-business-central.html']
     ]},
+    {label:'Insights',href:root+'articles.html',key:'tutorials'},
     {label:'About',href:root+'about.html',key:'about'},
+    {label:'Contact',href:root+'contact.html',key:'contact'},
     {label:'Pro Interview',href:root+'interview-prep.html',key:'interview',menu:[
       ['Free Questions',root+'interview-prep.html#free'],
       ['Premium Interview Master',root+'interview-prep.html#premium']
