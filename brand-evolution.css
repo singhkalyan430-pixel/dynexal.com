@@ -57,3 +57,63 @@
 @media(max-width:900px){.services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.services-page{padding-top:58px}}
 @media(max-width:600px){.services-page{padding:42px 14px 60px}.services-hero h1{font-size:38px;letter-spacing:-1.4px}.services-hero p{font-size:16px}.services-grid{grid-template-columns:1fr}.service-card{min-height:0;padding:23px}.process{margin-top:55px}.services-page .cta{padding:26px 22px;margin-top:52px}}
 @media(prefers-reduced-motion:reduce){.service-card{transition:none}}
+
+/* Phase 3: project portfolio and evidence-led case study presentation */
+.portfolio-page{padding:72px 20px 100px;background:linear-gradient(180deg,#f5f8fc 0%,#fff 48%)}
+.portfolio-wrap{max-width:1240px}
+.portfolio-hero{max-width:900px}
+.portfolio-hero .section-label{color:var(--dx-blue);letter-spacing:.16em}
+.portfolio-hero h1{font-size:clamp(40px,5vw,62px);line-height:1.04;letter-spacing:-2.3px;color:var(--dx-ink)}
+.portfolio-hero>p{max-width:820px;color:var(--dx-muted);font-size:17px;line-height:1.75}
+.portfolio-note{margin-top:22px;padding:16px 19px;border:1px solid #cfe0f1;border-left:4px solid var(--dx-blue);border-radius:10px;background:#f2f7fd;color:#52647b;font-size:13px;line-height:1.7}
+.portfolio-stats{gap:12px;margin:32px 0 42px}
+.portfolio-stats div{border-color:var(--dx-line);border-radius:14px;box-shadow:0 8px 24px rgba(20,43,74,.045)}
+.portfolio-stats strong{color:var(--dx-blue);font-size:27px}
+.portfolio-stats span{color:var(--dx-muted)}
+.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.case-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:28px;border:1px solid var(--dx-line);border-radius:17px;background:#fff;box-shadow:0 10px 28px rgba(20,43,74,.05);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.case-card:before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;border-radius:17px 17px 0 0;background:linear-gradient(90deg,var(--dx-blue),var(--dx-cyan))}
+.case-card:hover{transform:translateY(-4px);border-color:#b7cde5;box-shadow:0 18px 38px rgba(20,43,74,.09)}
+.case-number{color:var(--dx-blue);font-size:10px;font-weight:900;letter-spacing:.13em}
+.case-card h2{margin:12px 0 9px;color:var(--dx-ink);font-size:24px;line-height:1.2;letter-spacing:-.6px}
+.case-card>p{margin:0;color:var(--dx-muted);font-size:14px;line-height:1.75}
+.case-meta{display:flex;flex-wrap:wrap;gap:7px;margin:17px 0 18px}
+.case-meta span,.case-tech span{padding:6px 9px;border:1px solid #e0e9f2;border-radius:999px;background:#f5f8fc;color:#526a84;font-size:10px;font-weight:800}
+.case-card h3{margin:0 0 8px;color:var(--dx-ink);font-size:14px}
+.case-card ul{margin:0 0 16px;padding-left:18px;color:#5d6c80;font-size:13px;line-height:1.8}
+.case-tech{margin:0 0 17px}
+.case-result{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;margin-top:auto;padding:14px;border:1px solid #dce9f5;border-radius:11px;background:#f4f8fd}
+.case-result strong{color:var(--dx-blue);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.case-result span{color:#50647b;font-size:12px;line-height:1.6}
+.case-link{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:var(--dx-blue);font-size:13px;font-weight:900}
+.case-link:hover{text-decoration:underline;text-underline-offset:4px}
+.portfolio-architecture{margin:68px 0;padding:42px;border-radius:20px;background:linear-gradient(125deg,#10233c,#173b5d);border:1px solid #294d6c;box-shadow:0 18px 42px rgba(12,36,65,.12)}
+.portfolio-architecture .section-label{color:#8ddce3}
+.portfolio-architecture h2{font-size:clamp(28px,3.5vw,40px);letter-spacing:-1.2px}
+.portfolio-process{margin-top:65px}
+.portfolio-process>h2{color:var(--dx-ink);font-size:clamp(28px,3.5vw,40px);letter-spacing:-1.1px}
+.portfolio-process .process-step{background:#f8fafd;border-color:var(--dx-line)}
+.portfolio-process .process-step h3{color:var(--dx-ink)}
+.portfolio-process .process-step p{color:var(--dx-muted)}
+.portfolio-cta{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:65px;padding:34px 38px;border-radius:18px;background:#10233c;color:#fff}
+.portfolio-cta h2{margin:0 0 8px;font-size:clamp(24px,3vw,32px)}
+.portfolio-cta p{margin:0;color:#c5d4e4;line-height:1.65}
+.portfolio-cta .btn{white-space:nowrap;background:#fff;color:#14385b}
+.case-page{padding:64px 20px 90px;background:linear-gradient(180deg,#f5f8fc 0%,#fff 55%)}
+.case-wrap{max-width:1100px}
+.case-hero{padding:42px 0 25px}
+.case-hero .label{color:var(--dx-blue);letter-spacing:.14em}
+.case-hero h1{color:var(--dx-ink);font-size:clamp(38px,4.8vw,56px);letter-spacing:-1.8px}
+.case-hero p{color:var(--dx-muted);font-size:17px;line-height:1.75}
+.case-page .block{border-color:var(--dx-line);border-radius:16px;box-shadow:0 8px 24px rgba(20,43,74,.04)}
+.case-page .block h2{color:var(--dx-ink);font-size:22px}
+.case-page .block p,.case-page .block li{color:var(--dx-muted);font-size:14px}
+.case-page .flow{background:linear-gradient(120deg,#10233c,#173b5d);border:1px solid #294d6c}
+.case-page .step{background:#f6f9fd;border-color:var(--dx-line)}
+.case-page .step strong{color:var(--dx-blue)}
+.case-page .cta{background:linear-gradient(120deg,#10233c,#173b5d);border:1px solid #294d6c}
+.case-evidence-note{margin:0 0 28px;padding:14px 17px;border:1px solid #cfe0f1;border-left:4px solid var(--dx-blue);border-radius:10px;background:#f2f7fd;color:#52647b;font-size:13px;line-height:1.65}
+.case-evidence-note strong{color:#193d66}
+@media(max-width:850px){.portfolio-page{padding-top:52px}.case-grid{grid-template-columns:1fr 1fr}.portfolio-cta{align-items:flex-start;flex-direction:column}.portfolio-architecture{padding:32px 24px}}
+@media(max-width:620px){.portfolio-page{padding:38px 14px 58px}.portfolio-hero h1{font-size:38px;letter-spacing:-1.3px}.portfolio-hero>p{font-size:15px}.portfolio-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.case-grid{grid-template-columns:1fr}.case-card{padding:23px}.portfolio-architecture{margin:48px 0;padding:25px 19px}.portfolio-architecture h2{font-size:28px}.portfolio-process{margin-top:48px}.portfolio-cta{padding:26px 22px;margin-top:48px}}
+@media(prefers-reduced-motion:reduce){.case-card{transition:none}}
