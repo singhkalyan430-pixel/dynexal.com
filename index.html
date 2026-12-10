@@ -905,4 +905,98 @@ html[data-theme="dark"] .interview-promo p{color:#aebdd0}
   });
 })();
 </script>
+
+<style id="dynexal-community-feedback-redesign">
+/* Refined community feedback cards */
+#dynexal-testimonials .testimonial-card{
+  position:relative !important;
+  isolation:isolate;
+  border:1px solid rgba(105,177,222,.22) !important;
+  border-radius:18px !important;
+  background:
+    radial-gradient(circle at 100% 0%,rgba(29,170,211,.13),transparent 42%),
+    linear-gradient(155deg,#10263d 0%,#0b1d31 60%,#09182a 100%) !important;
+  box-shadow:0 14px 34px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.045) !important;
+  padding:20px !important;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease !important;
+}
+#dynexal-testimonials .testimonial-card::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:18px;bottom:18px;left:0;
+  width:3px;
+  border-radius:0 5px 5px 0;
+  background:linear-gradient(180deg,#24b8f2,#38d6bd);
+  opacity:.95;
+}
+#dynexal-testimonials .testimonial-card:hover{
+  transform:translateY(-4px) !important;
+  border-color:rgba(57,190,232,.55) !important;
+  box-shadow:0 18px 38px rgba(0,0,0,.3),0 0 0 1px rgba(42,177,224,.07) !important;
+}
+#dynexal-testimonials .testimonial-rating{
+  display:inline-flex !important;
+  align-self:flex-start;
+  align-items:center;
+  gap:9px !important;
+  width:max-content !important;
+  max-width:100%;
+  padding:6px 10px !important;
+  margin:0 0 15px !important;
+  border:1px solid rgba(255,201,92,.22) !important;
+  border-radius:999px !important;
+  background:rgba(255,194,74,.075) !important;
+}
+#dynexal-testimonials .testimonial-stars{
+  color:#ffc95c !important;
+  font-size:14px !important;
+  letter-spacing:1px !important;
+}
+#dynexal-testimonials .testimonial-rating strong{
+  color:#fff2ce !important;
+  font-size:11px !important;
+}
+#dynexal-testimonials .testimonial-comment{
+  position:relative;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  color:#e0ebf7 !important;
+  padding:0 0 0 18px !important;
+  margin:0 0 18px !important;
+  font-size:13px !important;
+  line-height:1.65 !important;
+  font-style:normal;
+}
+#dynexal-testimonials .testimonial-comment::before{
+  content:"“";
+  position:absolute;
+  left:0;top:-5px;
+  color:#37bde9;
+  font:700 27px/1 Georgia,serif;
+}
+#dynexal-testimonials .testimonial-name{
+  display:block;
+  padding-top:12px;
+  border-top:1px solid rgba(135,177,210,.14);
+  color:#fff !important;
+  font-size:12px !important;
+  font-weight:800 !important;
+  letter-spacing:.15px;
+}
+#dynexal-testimonials .testimonial-date{
+  display:block;
+  margin-top:4px !important;
+  color:#8caac5 !important;
+  font-size:10px !important;
+}
+@media(max-width:560px){
+  #dynexal-testimonials .testimonial-card{padding:17px !important}
+  #dynexal-testimonials .testimonial-card:hover{transform:none !important}
+  #dynexal-testimonials .testimonial-comment{font-size:12px !important;line-height:1.55 !important}
+}
+</style>
+
 </body></html>
