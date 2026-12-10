@@ -1,3 +1,14 @@
+// Ensure Google AdSense Auto Ads code is available on pages using the shared site script.
+(function(){
+  const publisher="ca-pub-8410579032864445";
+  if(document.querySelector('script[src*="adsbygoogle.js"][src*="'+publisher+'"]'))return;
+  const ads=document.createElement('script');
+  ads.async=true;
+  ads.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+publisher;
+  ads.crossOrigin="anonymous";
+  (document.head||document.documentElement).appendChild(ads);
+})();
+
 // Remove accidental literal newline escape text left above the site header.
 (function(){
   const body=document.body;
