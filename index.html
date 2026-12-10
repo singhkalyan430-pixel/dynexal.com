@@ -1065,4 +1065,90 @@ html[data-theme="dark"] .interview-promo p{color:#aebdd0}
   });
 })();
 </script>
+
+<style id="dynexal-community-review-running-full-width">
+/* Restore the horizontal running carousel while keeping the review section full width. */
+#dynexal-testimonials #dynexal-review-list{
+  display:block !important;
+  width:100% !important;
+  max-width:none !important;
+  height:auto !important;
+  max-height:none !important;
+  overflow:hidden !important;
+  margin:0 !important;
+  padding:6px 0 14px !important;
+}
+#dynexal-testimonials #dynexal-review-list .testimonial-track{
+  display:flex !important;
+  flex-flow:row nowrap !important;
+  align-items:stretch !important;
+  gap:18px !important;
+  width:max-content !important;
+  max-width:none !important;
+  animation:dynexalReviewRun 38s linear infinite !important;
+  transform:none;
+  will-change:transform !important;
+}
+#dynexal-testimonials #dynexal-review-list:hover .testimonial-track{
+  animation-play-state:paused !important;
+}
+#dynexal-testimonials #dynexal-review-list .testimonial-card{
+  display:flex !important;
+  flex:0 0 clamp(320px, 30vw, 440px) !important;
+  width:clamp(320px, 30vw, 440px) !important;
+  max-width:none !important;
+  min-width:0 !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  padding:20px 22px !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+  overflow:visible !important;
+}
+#dynexal-testimonials #dynexal-review-list .testimonial-comment{
+  display:block !important;
+  flex:0 0 auto !important;
+  width:auto !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  overflow:visible !important;
+  overflow-y:visible !important;
+  overflow-x:visible !important;
+  white-space:normal !important;
+  overflow-wrap:anywhere !important;
+  margin:0 0 16px !important;
+  font-size:13px !important;
+  line-height:1.65 !important;
+}
+#dynexal-testimonials #dynexal-review-list .testimonial-name{
+  margin-top:auto !important;
+}
+@media(max-width:850px){
+  #dynexal-testimonials #dynexal-review-list .testimonial-card{
+    flex-basis: min(78vw, 390px) !important;
+    width:min(78vw, 390px) !important;
+  }
+}
+@media(max-width:560px){
+  #dynexal-testimonials #dynexal-review-list .testimonial-track{
+    gap:12px !important;
+    animation-duration:30s !important;
+  }
+  #dynexal-testimonials #dynexal-review-list .testimonial-card{
+    flex-basis:calc(100vw - 52px) !important;
+    width:calc(100vw - 52px) !important;
+    padding:17px !important;
+  }
+  #dynexal-testimonials #dynexal-review-list .testimonial-comment{
+    font-size:12px !important;
+    line-height:1.6 !important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #dynexal-testimonials #dynexal-review-list .testimonial-track{animation:none !important}
+}
+</style>
+
 </body></html>
