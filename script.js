@@ -1,3 +1,13 @@
+// Load shared responsive viewport rules on every page that uses the global script.
+(function(){
+  const href="/responsive-layout.css?v=20261210-fluid";
+  if(document.querySelector('link[ href="'+href+'"],link[href="'+href+'"]'))return;
+  const link=document.createElement("link");
+  link.rel="stylesheet";
+  link.href=href;
+  (document.head||document.documentElement).appendChild(link);
+})();
+
 // Ensure Google AdSense Auto Ads code is available on pages using the shared site script.
 (function(){
   const publisher="ca-pub-8410579032864445";
