@@ -1056,16 +1056,6 @@ html[data-theme="dark"] .interview-promo p{color:#aebdd0}
 }
 </style>
 
-<script id="dynexal-nav-href-fix">
-(function(){
-  document.querySelectorAll('.dropdown-menu a').forEach(function(a){
-    var href = a.getAttribute('href');
-    if (!href || href[0] == '/' || href[0] == '#' || /^[a-z][a-z0-9+.-]*:/i.test(href)) return;
-    a.setAttribute('href', '/' + href.replace(/^\.\//, ''));
-  });
-})();
-</script>
-
 <style id="dynexal-community-review-running-full-width">
 /* Restore the horizontal running carousel while keeping the review section full width. */
 #dynexal-testimonials #dynexal-review-list{
@@ -1151,4 +1141,13 @@ html[data-theme="dark"] .interview-promo p{color:#aebdd0}
 }
 </style>
 
+<script id="dynexal-nav-href-fix">
+(function(){
+  document.querySelectorAll('.dropdown-menu a').forEach(function(a){
+    var href = a.getAttribute('href');
+    if (!href || href[0] == '/' || href[0] == '#' || /^[a-z][a-z0-9+.-]*:/i.test(href)) return;
+    a.setAttribute('href', '/' + href.replace(/^\.\//, ''));
+  });
+})();
+</script>
 </body></html>
