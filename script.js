@@ -727,14 +727,15 @@
   const header=document.querySelector('.site-header, header.site-header, header');
   if(!header)return;
   const wrap=header.querySelector('.nav-wrap, .container')||header;
-  if(wrap.querySelector('.header-social'))return;
-
-  const social=document.createElement('nav');
-  social.className='header-social';
+  let social=wrap.querySelector('.header-social');
+  if(!social){
+    social=document.createElement('nav');
+    social.className='header-social';
+    const menuButton=wrap.querySelector('.menu-btn, .menu-toggle, button[aria-label*="menu" i]');
+    if(menuButton)wrap.insertBefore(social,menuButton); else wrap.appendChild(social);
+  }
   social.setAttribute('aria-label','Follow Dynexal Technologies');
   social.innerHTML='<span class="header-social-label">Follow us</span><a class="social-linkedin" href="https://www.linkedin.com/search/results/companies/?keywords=Dynexal%20Technologies" target="_blank" rel="noopener noreferrer" aria-label="Find Dynexal Technologies on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM3.56 9h3.558v11.452H3.56z"/></svg></a><a class="social-facebook" href="https://www.facebook.com/share/1FVCP2i81Y/" target="_blank" rel="noopener noreferrer" aria-label="Dynexal Technologies on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-8.2h2.76l.41-3.2H13.5V7.56c0-.93.26-1.56 1.59-1.56h1.7V3.14C16.5 3.05 15.48 3 14.29 3c-2.49 0-4.19 1.52-4.19 4.31V9.6H7.3v3.2h2.8V21z"/></svg></a>';
-  const menuButton=wrap.querySelector('.menu-btn, .menu-toggle, button[aria-label*="menu" i]');
-  if(menuButton)wrap.insertBefore(social,menuButton); else wrap.appendChild(social);
 
   if(!document.getElementById('dynexal-global-social-style')){
     const style=document.createElement('style');
