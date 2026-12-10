@@ -1140,3 +1140,56 @@ button,input,textarea,select{max-width:100%;box-sizing:border-box}
   }
   .hero-showcase-inner { padding-bottom: 24px !important; }
 }
+
+
+
+/* Global header/footer width alignment — full viewport bands with matching wide inner rails. */
+.site-header,
+.footer{
+  width:100% !important;
+  max-width:none !important;
+  margin-left:0 !important;
+  margin-right:0 !important;
+}
+.site-header > .nav-wrap,
+.site-header > .container.nav-wrap,
+.footer > .footer-wrap,
+.footer > .container.footer-wrap{
+  width:calc(100% - clamp(36px, 6vw, 120px)) !important;
+  max-width:1840px !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+  box-sizing:border-box !important;
+}
+.site-header > .nav-wrap{
+  display:flex !important;
+  justify-content:space-between !important;
+  align-items:center !important;
+  gap:clamp(12px, 1.5vw, 28px) !important;
+}
+.site-header .nav{flex:1 1 auto !important;justify-content:space-evenly !important;min-width:0 !important}
+.site-header .header-social{flex:0 0 auto !important}
+.footer > .footer-wrap{
+  display:flex !important;
+  justify-content:space-between !important;
+  align-items:center !important;
+  gap:clamp(18px, 2vw, 36px) !important;
+}
+.footer > .footer-wrap > .logo,
+.footer > .footer-wrap > .footer-social{flex:0 0 auto !important}
+.footer > .footer-wrap > span{min-width:0 !important}
+@media(max-width:900px){
+  .site-header > .nav-wrap,
+  .site-header > .container.nav-wrap,
+  .footer > .footer-wrap,
+  .footer > .container.footer-wrap{
+    width:calc(100% - 36px) !important;
+  }
+  .footer > .footer-wrap{flex-wrap:wrap !important}
+}
+@media(max-width:560px){
+  .site-header > .nav-wrap,
+  .site-header > .container.nav-wrap,
+  .footer > .footer-wrap,
+  .footer > .container.footer-wrap{width:calc(100% - 28px) !important}
+}
