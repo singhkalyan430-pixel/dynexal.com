@@ -199,46 +199,30 @@
   });
 })();
 
-// Interview Prep navigation placement + premium typography
+// Academy navigation highlight — clear and steady, without pulsing animation.
 (function(){
   const nav=document.querySelector('.nav');
   if(!nav)return;
   const style=document.createElement('style');
   style.textContent=`
     @media(min-width:901px){
-      .site-header .nav>.has-dropdown:last-of-type>a[href*="interview-prep.html"]{
-        color:#67d7ff!important;
-        animation:dynexalProInterviewPulse 1.35s ease-in-out infinite;
-        position:relative;
-      }
-      @keyframes dynexalProInterviewPulse{
-        0%,100%{opacity:1;transform:translateY(0);text-shadow:0 0 8px rgba(56,189,248,.12)}
-        50%{opacity:.62;transform:translateY(-1px);text-shadow:0 0 18px rgba(56,189,248,.5)}
-      }
-      @media(prefers-reduced-motion:reduce){
-        .site-header .nav>.has-dropdown:last-of-type>a[href*="interview-prep.html"]{animation:none!important}
-      }
-      .site-header .nav>.has-dropdown:last-of-type>a[href*="interview-prep.html"]{
-        font-weight:700!important;
+      .site-header .nav .has-dropdown>a[href*="interview-prep.html"]{
+        color:#b9eaff!important;
+        font-weight:750!important;
         letter-spacing:.1px!important;
-        text-shadow:0 0 14px rgba(56,189,248,.18)!important;
+        text-shadow:none!important;
+        animation:none!important;
       }
-      .site-header .nav>.has-dropdown:last-of-type>a[href*="interview-prep.html"]:hover,
-      .site-header .nav>.has-dropdown:last-of-type>a[href*="interview-prep.html"]:focus-visible,
-      .site-header .nav>.has-dropdown:last-of-type>a[href*="interview-prep.html"].active{
-        color:#bff1ff!important;
-      }
-    }
-    @media(max-width:1100px){
-      .site-header .nav>.has-dropdown:last-of-type>a[href*="interview-prep.html"]{
-        color:#67d7ff!important;
-        font-weight:700!important;
+      .site-header .nav .has-dropdown>a[href*="interview-prep.html"]:hover,
+      .site-header .nav .has-dropdown>a[href*="interview-prep.html"]:focus-visible,
+      .site-header .nav .has-dropdown>a[href*="interview-prep.html"].active{
+        color:#fff!important;
       }
     }
   `;
   document.head.appendChild(style);
 })();
-
+ 
 // Global theme — use the standard Dynexal default layout (no theme switch).
 (function(){
   document.documentElement.setAttribute('data-theme','light');
@@ -356,7 +340,7 @@
       nav.querySelectorAll('.has-dropdown').forEach(item=>{
         const other=item.querySelector(':scope > .dropdown-menu');
         item.classList.remove('mobile-open');
-        if(other)other.hidden=true;
+        if(other)other.hidden=true;\n        const trigger=item.querySelector(':scope > a');\n        if(trigger)trigger.setAttribute('aria-expanded','false');
       });
 
       parent.classList.toggle('mobile-open',willOpen);
