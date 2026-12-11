@@ -138,8 +138,10 @@
   else if(path.includes('/topics/'))current='topics';
   else if(path.includes('/projects/')||path.endsWith('/portfolio.html'))current='portfolio';
   else if(path.endsWith('/services.html'))current='services';
-  else if(path.endsWith('/about.html'))current='about';\n  else if(path.endsWith('/contact.html'))current='contact';\n  else if(path.endsWith('/contact.html'))current='contact';
-  nav.id='primary-navigation';\n  nav.id='primary-navigation';\n  nav.innerHTML='';
+  else if(path.endsWith('/about.html'))current='about';
+  else if(path.endsWith('/contact.html'))current='contact';
+  nav.id='primary-navigation';
+  nav.innerHTML='';
   links.forEach(item=>{
     if(item.menu){
       const wrap=document.createElement('div');
@@ -311,7 +313,9 @@
       nav.querySelectorAll('.has-dropdown').forEach(item=>{
         const other=item.querySelector(':scope > .dropdown-menu');
         item.classList.remove('mobile-open');
-        if(other)other.hidden=true;\n        const trigger=item.querySelector(':scope > a');\n        if(trigger)trigger.setAttribute('aria-expanded','false');
+        if(other)other.hidden=true;
+        const trigger=item.querySelector(':scope > a');
+        if(trigger)trigger.setAttribute('aria-expanded','false');
       });
 
       parent.classList.toggle('mobile-open',willOpen);
