@@ -158,6 +158,35 @@ test('Dynexal AI launcher opens and closes without a page error', async ({ page 
   expect(errors, errors.join('\n')).toEqual([]);
 });
 
+test('read-only API health and access guards behave correctly', async ({ request }) => {
+  const health = await request.get(`${BASE}/api/health`);
+  expect(health.status()).toBe(200);
+  const healthBody = await health.json();
+  expect(healthBody.ok).toBe(true);
+  expect(healthBody.service).toBe('dynexal-api');
+
+  const premium = await request.get(`${BASE}/api/premium`);
+  expect(premium.status()).toBe(401);
+
+  const payment = await request.get(`${BASE}/api/razorpay`);
+  expect(payment.status()).toBe(405);
+
+  const push = await request.get(`${BASE}/api/push-config`);
+  expect([200, 503]).toContain(push.status());
+  if (push.status() === 200) {
+    const pushBody = await push.json();
+    expect(pushBody.enabled).toBe(true);
+    expect(pushBody.publicKey).toBeTruthy();
+  }
+});
+
+test('public reviews endpoint returns a valid response', async ({ request }) => {
+  const response = await request.get(`${BASE}/api/reviews`);
+  expect(response.status()).toBe(200);
+  const body = await response.json();
+  expect(Array.isArray(body.reviews)).toBe(true);
+});
+
 test('contact page exposes a usable contact path', async ({ page }) => {
   await page.goto(`${BASE}/contact.html`, { waitUntil: 'networkidle' });
   await expect(page.locator('h1').first()).toBeVisible();
