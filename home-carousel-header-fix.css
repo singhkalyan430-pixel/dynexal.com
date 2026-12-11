@@ -44,3 +44,18 @@
  .hero-slide-full .hero-copy{max-width:100%!important}.hero-slide-full .hero-dashboard-preview{max-width:560px!important;margin:0 auto!important}.hero-slide-full .hero-feature-row{display:none!important}.hero-showcase>.hero-slider-dots{bottom:94px!important}
 }
 @media(prefers-reduced-motion:reduce){.hero-slide-full,.hero-slide-full.active{transition:none!important;transform:none!important}}
+
+/* Final mobile composition: dashboard is a sibling of copy, not nested in it. */
+@media(max-width:900px){
+ .hero-slide-full .hero-showcase-inner{width:92%!important;max-width:none!important;overflow:visible!important}
+ .hero-slide-full .hero-copy{width:100%!important;max-width:none!important;min-width:0!important}
+ .hero-slide-full .hero-copy h1,.hero-slide-full .hero-copy p{max-width:100%!important;overflow-wrap:normal!important;word-break:normal!important}
+ .hero-slide-full .hero-dashboard-preview{flex:0 0 auto!important;width:min(100%,560px)!important}
+}
+@media(max-width:560px){
+ .hero-slide-full .hero-showcase-inner{gap:12px!important;padding-top:18px!important}
+ .hero-slide-full .hero-copy h1{font-size:clamp(29px,8vw,36px)!important;line-height:1.08!important}
+ .hero-slide-full .hero-copy>p{font-size:12px!important;line-height:1.4!important}
+ .hero-slide-full .hero-dashboard-preview{max-width:100%!important}
+ .hero-showcase{height:760px!important;min-height:760px!important}
+}
