@@ -13,6 +13,7 @@ PRIVATE_PATHS = {
     "admin-reviews.html",
     "review-admin.html",
     "payment-success.html",
+    "push-admin.html",
 }
 
 class PageParser(HTMLParser):
