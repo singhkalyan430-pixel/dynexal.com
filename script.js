@@ -481,53 +481,48 @@
 })();
 
 
-// Homepage automatic hero carousel — smooth right-to-left track
+// Homepage hero carousel — animate each slide independently for reliable desktop/mobile rendering.
 (function(){
-  const track=document.querySelector('.hero-slider-track');
+  const root=document.querySelector('.hero-auto-slider');
   const slides=[...document.querySelectorAll('.hero-slide-full')];
   const dots=[...document.querySelectorAll('.hero-slider-dot')];
-  if(!track||slides.length<2)return;
+  if(!root||slides.length<2)return;
 
-  let current=0;
+  let current=Math.max(0,slides.findIndex(slide=>slide.classList.contains('active')));
   let timer=null;
-
-  slides.forEach((slide)=>{
-    slide.classList.remove('active','slide-out-left');
-    slide.style.transform='';
-    slide.style.visibility='';
-    slide.style.opacity='';
-  });
-
-  track.style.transform='translate3d(0,0,0)';
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const update=()=>{
-    track.style.transform='translate3d('+(-current*(100/slides.length))+'%,0,0)';
-    slides.forEach((s,n)=>s.classList.toggle('active',n===current));
-    dots.forEach((d,n)=>{
-      d.classList.toggle('active',n===current);
-      d.setAttribute('aria-selected',n===current?'true':'false');
+    slides.forEach((slide,index)=>{
+      const active=index===current;
+      slide.classList.toggle('active',active);
+      slide.setAttribute('aria-hidden',active?'false':'true');
+      slide.inert=!active;
+    });
+    dots.forEach((dot,index)=>{
+      const active=index===current;
+      dot.classList.toggle('active',active);
+      dot.setAttribute('aria-selected',active?'true':'false');
+      dot.setAttribute('tabindex',active?'0':'-1');
     });
   };
-
-  const goTo=(index)=>{
+  const goTo=index=>{
     current=(index+slides.length)%slides.length;
     update();
   };
-
-  const restart=()=>{
-    clearInterval(timer);
-    timer=setInterval(()=>goTo(current+1),5000);
+  const stop=()=>{if(timer)window.clearInterval(timer);timer=null;};
+  const start=()=>{
+    stop();
+    if(!reducedMotion)timer=window.setInterval(()=>goTo(current+1),6500);
   };
-
-  dots.forEach((dot,n)=>{
-    dot.addEventListener('click',()=>{
-      goTo(n);
-      restart();
-    });
-  });
-
+  dots.forEach((dot,index)=>dot.addEventListener('click',()=>{goTo(index);start();}));
+  root.addEventListener('mouseenter',stop);
+  root.addEventListener('mouseleave',start);
+  root.addEventListener('focusin',stop);
+  root.addEventListener('focusout',start);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
   update();
-  restart();
+  start();
 })();
 
 /* Dynexal Web Push opt-in — visitors can subscribe to useful updates. */
