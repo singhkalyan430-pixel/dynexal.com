@@ -50,7 +50,10 @@ checked_links = 0
 
 for page in html_files:
     parser = Collector()
-    parser.feed(page.read_text(encoding="utf-8", errors="replace"))
+    page_text = page.read_text(encoding="utf-8", errors="replace")
+    parser.feed(page_text)
+    if '<nav class="nav"' in page_text and not re.search(r'<script\\b[^>]*src=["'][^"']*script\\.js\\?v=20261211-global-nav2["']', page_text, re.I):
+        errors.append(f"Navigation: stale or missing shared script version in {page.relative_to(ROOT)}")
 
     # Utility/admin pages marked noindex are not public SEO landing pages.
     if not parser.noindex:
