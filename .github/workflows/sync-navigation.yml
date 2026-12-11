@@ -46,4 +46,10 @@ jobs:
             exit 0
           fi
           git commit -m "chore: sync navigation"
-          git push
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push; then exit 0; fi
+            echo "Push attempt $attempt failed; retrying after refresh."
+            sleep 2
+          done
+          exit 1
