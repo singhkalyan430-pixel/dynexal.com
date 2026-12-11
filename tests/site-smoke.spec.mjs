@@ -1,6 +1,7 @@
 import { test, expect } from 'playwright/test';
 
 const BASE = process.env.SMOKE_BASE_URL || 'https://dynexal.com';
+// Assert the production site is using the current cache-busted global navigation runtime.
 const TOP_LEVEL_NAV = ['Home', 'Services', 'Solutions', 'Projects', 'Insights', 'Academy', 'About', 'Contact'];
 
 async function sitemapUrls(request) {
