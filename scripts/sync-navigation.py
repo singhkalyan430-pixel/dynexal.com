@@ -62,13 +62,15 @@ for path in [p for p in ROOT.rglob('*.html') if '.git' not in p.parts and 'node_
 
     # Remove legacy logo marks and old navigation helper scripts.
     text = re.sub(r'<span class="logo-mark"[^>]*>.*?</span>', '', text, flags=re.S)
-    text = re.sub(r'<script id="dynexal-nav-href-fix">[\s\S]*?</script>\s*', '', text)
-
-    # Load the shared navigation/branding runtime on every page that has a body.
-    text = re.sub(r'<script\s+src=["\']([^"\']*script\.js)(?:\?[^"\']*)?["\']\s*</script>', script_for(path), text)
-    if '<script src=' in text and 'script.js' not in text:
-        pass
-    elif '<nav class="nav"' in text and 'script.js' not in text:
+    script_pattern = re.compile(r'<script\b(?=[^>]*\bsrc=["\'][^"\']*script\.js(?:\?[^"\']*)?["\'])[^>]*>\s*</script>', re.I)
+    def refresh_script(match):
+        prefix = '../' * len(path.parent.parts)
+        tag = match.group(0)
+        return re.sub(r'\bsrc=["\'][^"\']*script\.js(?:\?[^"\']*)?["\']',
+                      f'src="{prefix}script.js?v=20261211-global-nav2"', tag, count=1, flags=re.I)
+    if script_pattern.search(text):
+        text = script_pattern.sub(refresh_script, text, count=1)
+    elif '<nav class="nav"' in text:
         text = text.replace('</body>', script_for(path) + '\n</body>', 1)
 
     # Keep the global navigation stylesheet on all normal pages.
