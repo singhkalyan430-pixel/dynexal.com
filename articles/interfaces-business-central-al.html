@@ -102,7 +102,16 @@ Shipping Provider Interface
 <h2>Frequently asked questions</h2><h3>Can one codeunit implement an interface?</h3><p>Yes. A codeunit can implement an interface by declaring the interface in its declaration and providing the required procedures.</p><h3>Can multiple codeunits implement the same interface?</h3><p>Yes. This is one of the main reasons to use interfaces: multiple implementations can follow the same contract.</p><h3>Should every codeunit use an interface?</h3><p>No. Interfaces are most useful when you need abstraction, multiple implementations, replaceable strategies or reduced coupling.</p><h3>Are interfaces useful for Business Central integrations?</h3><p>Yes. They can separate integration contracts from provider-specific HTTP, authentication or mapping logic.</p>
 <div class="related"><h2>Related Dynexal tutorials</h2><p><a href="codeunits-business-central.html">Codeunits in Business Central</a></p><p><a href="al-event-subscribers-business-central.html">AL Event Subscribers</a></p><p><a href="business-central-api-integration.html">Business Central API Integration</a></p><p><a href="oauth-2-authentication-business-central-al.html">OAuth 2.0 Authentication in Business Central AL</a></p><p><a href="httpclient-business-central-al.html">HttpClient in Business Central AL</a></p></div>
 </main><footer class="footer"><div class="container footer-wrap"><a class="logo" href="/index.html"><span class="logo-copy"><strong>Dynexal Technologies</strong><small>Learn | Build | Integrate | Grow</small></span></a><span><a href="/about.html">About</a> · <a href="/services.html">Services</a> · <a href="/portfolio.html">Portfolio</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/cookie-policy.html">Cookie Policy</a></span><nav class="footer-social" aria-label="Official social media"><a href="https://www.linkedin.com/search/results/companies/?keywords=Dynexal%20Technologies" target="_blank" rel="noopener noreferrer" aria-label="Find Dynexal Technologies on LinkedIn"><span aria-hidden="true">in</span> LinkedIn</a><a href="https://www.facebook.com/share/1FVCP2i81Y/" target="_blank" rel="noopener noreferrer" aria-label="Dynexal Technologies on Facebook"><span aria-hidden="true">f</span> Facebook</a></nav>
-<span>© 2026 Dynexal Technologies. All rights reserved. · Founded and operated by Zatin Singh · Noida, Uttar Pradesh, India · Online / Remote Services</span></div></footer><script src="../script.js?v=20260924-standard1"></script><script id="dynexal-nav-href-fix">
+<span>© 2026 Dynexal Technologies. All rights reserved. · Founded and operated by Zatin Singh · Noida, Uttar Pradesh, India · Online / Remote Services</span></div></footer><script src="../script.js?v=20261211-global-nav2"></script><script id="dynexal-nav-href-fix">
+(function(){
+  document.querySelectorAll('.dropdown-menu a').forEach(function(a){
+    var href = a.getAttribute('href');
+    if (!href || href[0] == '/' || href[0] == '#' || /^[a-z][a-z0-9+.-]*:/i.test(href)) return;
+    a.setAttribute('href', '/' + href.replace(/^\.\//, ''));
+  });
+})();
+</script>
+<script id="dynexal-nav-href-fix">
 (function(){
   document.querySelectorAll('.dropdown-menu a').forEach(function(a){
     var href = a.getAttribute('href');

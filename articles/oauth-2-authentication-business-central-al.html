@@ -80,7 +80,16 @@ Tables / Business Logic</code></pre><p>This architecture is useful for e-commerc
 <h2>Frequently asked questions</h2><h3>Is OAuth 2.0 required for Business Central APIs?</h3><p>Business Central supports OAuth for web services and APIs, and Microsoft recommends OAuth for modern web-service authentication.</p><h3>What is S2S authentication?</h3><p>Service-to-service authentication allows an application to access Business Central without a user interaction. It uses the OAuth 2.0 client credentials flow.</p><h3>Can OAuth be used with custom API pages?</h3><p>Yes. Custom API pages are part of the Business Central API stack, and access is protected by the authentication and authorization configured for the Business Central environment.</p>
 <div class="related"><h2>Related Dynexal tutorials</h2><p><a href="business-central-api-integration.html">Business Central API Integration</a></p><p><a href="business-central-custom-api-page.html">Business Central Custom API Page</a></p><p><a href="httpclient-business-central-al.html">HttpClient in Business Central AL</a></p><p><a href="json-handling-business-central-al.html">JSON Handling in Business Central AL</a></p></div></main>
 <footer class="footer"><div class="container footer-wrap"><a class="logo" href="/index.html"><span class="logo-copy"><strong>Dynexal Technologies</strong><small>Learn | Build | Integrate | Grow</small></span></a><span><a href="/about.html">About</a> · <a href="/services.html">Services</a> · <a href="/portfolio.html">Portfolio</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/cookie-policy.html">Cookie Policy</a></span><nav class="footer-social" aria-label="Official social media"><a href="https://www.linkedin.com/search/results/companies/?keywords=Dynexal%20Technologies" target="_blank" rel="noopener noreferrer" aria-label="Find Dynexal Technologies on LinkedIn"><span aria-hidden="true">in</span> LinkedIn</a><a href="https://www.facebook.com/share/1FVCP2i81Y/" target="_blank" rel="noopener noreferrer" aria-label="Dynexal Technologies on Facebook"><span aria-hidden="true">f</span> Facebook</a></nav>
-<span>© 2026 Dynexal Technologies. All rights reserved. · Founded and operated by Zatin Singh · Noida, Uttar Pradesh, India · Online / Remote Services</span></div></footer><script src="../script.js?v=20260924-standard1"></script><script id="dynexal-nav-href-fix">
+<span>© 2026 Dynexal Technologies. All rights reserved. · Founded and operated by Zatin Singh · Noida, Uttar Pradesh, India · Online / Remote Services</span></div></footer><script src="../script.js?v=20261211-global-nav2"></script><script id="dynexal-nav-href-fix">
+(function(){
+  document.querySelectorAll('.dropdown-menu a').forEach(function(a){
+    var href = a.getAttribute('href');
+    if (!href || href[0] == '/' || href[0] == '#' || /^[a-z][a-z0-9+.-]*:/i.test(href)) return;
+    a.setAttribute('href', '/' + href.replace(/^\.\//, ''));
+  });
+})();
+</script>
+<script id="dynexal-nav-href-fix">
 (function(){
   document.querySelectorAll('.dropdown-menu a').forEach(function(a){
     var href = a.getAttribute('href');

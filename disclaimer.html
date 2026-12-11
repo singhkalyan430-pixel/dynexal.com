@@ -25,7 +25,16 @@
 <h2>Advertising and affiliate relationships</h2><p>Dynexal may display advertisements or use affiliate links in the future. If that happens, the relevant relationship or disclosure will be identified where required. Advertising or an affiliate relationship does not mean that Dynexal guarantees or endorses the advertised product or service.</p>
 <h2>Limitation of responsibility</h2><p>You use information from Dynexal at your own discretion and risk. Before applying technical instructions to a live Business Central environment or business process, perform appropriate testing, backups, security review and validation.</p>
 <h2>Contact</h2><p>For corrections or questions about this Disclaimer, contact <a href="mailto:hello@dynexal.com">hello@dynexal.com</a>.</p></div></main>
-<footer class="footer"><div class="container footer-wrap"><a class="logo" href="index.html"><span class="logo-copy"><strong>Dynexal Technologies</strong><small>Learn | Build | Integrate | Grow</small></span></a><p>Learn Business Central. Build better solutions.</p><span><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy-policy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="cookie-policy.html">Cookie Policy</a></span><span>© 2026 Dynexal Technologies. All rights reserved.</span></div></footer><script src="script.js?v=20260924-theme3"></script>
+<footer class="footer"><div class="container footer-wrap"><a class="logo" href="index.html"><span class="logo-copy"><strong>Dynexal Technologies</strong><small>Learn | Build | Integrate | Grow</small></span></a><p>Learn Business Central. Build better solutions.</p><span><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy-policy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="cookie-policy.html">Cookie Policy</a></span><span>© 2026 Dynexal Technologies. All rights reserved.</span></div></footer><script src="script.js?v=20261211-global-nav2"></script>
+<script id="dynexal-nav-href-fix">
+(function(){
+  document.querySelectorAll('.dropdown-menu a').forEach(function(a){
+    var href = a.getAttribute('href');
+    if (!href || href[0] == '/' || href[0] == '#' || /^[a-z][a-z0-9+.-]*:/i.test(href)) return;
+    a.setAttribute('href', '/' + href.replace(/^\.\//, ''));
+  });
+})();
+</script>
 <script id="dynexal-nav-href-fix">
 (function(){
   document.querySelectorAll('.dropdown-menu a').forEach(function(a){

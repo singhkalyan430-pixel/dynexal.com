@@ -186,7 +186,16 @@ Controlled BC Action</code></pre>
 <h2>Sources &amp; references</h2><ul class="source-list"><li><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-interfaces-in-al" target="_blank" rel="noopener">Microsoft Learn — Interfaces in AL</a></li><li><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/properties/devenv-singleinstance-property" target="_blank" rel="noopener">Microsoft Learn — SingleInstance property</a></li><li><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/types-of-events-for-extensibility" target="_blank" rel="noopener">Microsoft Learn — Types of events for extensibility</a></li><li><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/performance/performance-developer" target="_blank" rel="noopener">Microsoft Learn — Performance articles for developers</a></li></ul>
 <div class="article-footer">Business Central capabilities and AL syntax can change between releases. Verify the documentation and runtime version for your target environment before using a pattern in production.</div><div class="article-nav"><a href="../articles.html">← Back to Dynexal Insights</a></div></article></main>
 <footer class="footer"><div class="container footer-wrap"><a class="logo" href="/index.html"><span class="logo-copy"><strong>Dynexal Technologies</strong><small>Learn | Build | Integrate | Grow</small></span></a><span><a href="/about.html">About</a> · <a href="/services.html">Services</a> · <a href="/portfolio.html">Portfolio</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/cookie-policy.html">Cookie Policy</a></span><nav class="footer-social" aria-label="Official social media"><a href="https://www.linkedin.com/search/results/companies/?keywords=Dynexal%20Technologies" target="_blank" rel="noopener noreferrer" aria-label="Find Dynexal Technologies on LinkedIn"><span aria-hidden="true">in</span> LinkedIn</a><a href="https://www.facebook.com/share/1FVCP2i81Y/" target="_blank" rel="noopener noreferrer" aria-label="Dynexal Technologies on Facebook"><span aria-hidden="true">f</span> Facebook</a></nav>
-<span>© 2026 Dynexal Technologies. All rights reserved. · Founded and operated by Zatin Singh · Noida, Uttar Pradesh, India · Online / Remote Services</span></div></footer><script src="../script.js?v=20260927-mobileqa5"></script><script id="dynexal-nav-href-fix">
+<span>© 2026 Dynexal Technologies. All rights reserved. · Founded and operated by Zatin Singh · Noida, Uttar Pradesh, India · Online / Remote Services</span></div></footer><script src="../script.js?v=20261211-global-nav2"></script><script id="dynexal-nav-href-fix">
+(function(){
+  document.querySelectorAll('.dropdown-menu a').forEach(function(a){
+    var href = a.getAttribute('href');
+    if (!href || href[0] == '/' || href[0] == '#' || /^[a-z][a-z0-9+.-]*:/i.test(href)) return;
+    a.setAttribute('href', '/' + href.replace(/^\.\//, ''));
+  });
+})();
+</script>
+<script id="dynexal-nav-href-fix">
 (function(){
   document.querySelectorAll('.dropdown-menu a').forEach(function(a){
     var href = a.getAttribute('href');

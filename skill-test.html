@@ -72,7 +72,16 @@ function submit(){clearInterval(timerId);let correct=0;const topicStats={};quest
 function start(){remaining=20*60;current=0;answers.fill(null);$("quiz").style.display="block";$("result").classList.remove("show");formatTime();render();clearInterval(timerId);timerId=setInterval(()=>{remaining--;formatTime();if(remaining<=0)submit()},1000)}
 $("prev").onclick=()=>{if(current>0){current--;render()}};$("next").onclick=()=>{if(answers[current]===null){alert("Please select an answer before continuing.");return}if(current===questions.length-1)submit();else{current++;render()}};$("restart").onclick=start;
 </script>
-<script src="script.js?v=20260915-navfix"></script>
+<script src="script.js?v=20261211-global-nav2"></script>
+<script id="dynexal-nav-href-fix">
+(function(){
+  document.querySelectorAll('.dropdown-menu a').forEach(function(a){
+    var href = a.getAttribute('href');
+    if (!href || href[0] == '/' || href[0] == '#' || /^[a-z][a-z0-9+.-]*:/i.test(href)) return;
+    a.setAttribute('href', '/' + href.replace(/^\.\//, ''));
+  });
+})();
+</script>
 <script id="dynexal-nav-href-fix">
 (function(){
   document.querySelectorAll('.dropdown-menu a').forEach(function(a){
