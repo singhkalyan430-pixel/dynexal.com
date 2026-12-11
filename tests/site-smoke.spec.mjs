@@ -1,6 +1,6 @@
 import { test, expect } from 'playwright/test';
 
-const BASE = process.env.SMOKE_BASE_URL || 'https://www.dynexal.com';
+const BASE = process.env.SMOKE_BASE_URL || 'https://dynexal.com';
 const TOP_LEVEL_NAV = ['Home', 'Services', 'Solutions', 'Projects', 'Insights', 'Academy', 'About', 'Contact'];
 
 async function sitemapUrls(request) {
@@ -55,7 +55,7 @@ test('desktop global navigation labels and dropdown destinations are correct', a
   const nav = page.locator('.site-header .nav');
   await expect(nav).toBeVisible();
   await expect(nav.locator(':scope > a, :scope > div > a')).toHaveText(TOP_LEVEL_NAV);
-  await expect(nav.locator('.has-dropdown')).toHaveCount(6);
+  await expect(nav.locator('.has-dropdown')).toHaveCount(5);
 
   for (const label of ['Services', 'Solutions', 'Projects', 'Insights', 'Academy']) {
     const item = nav.locator('.has-dropdown').filter({ has: nav.locator(':scope > a', { hasText: label }) });
@@ -100,18 +100,17 @@ test('tutorial filters change visible cards', async ({ page }) => {
   expect(total).toBeGreaterThan(10);
 
   await page.locator('.filter', { hasText: 'Reports' }).click();
-  const reportsVisible = await page.locator('.post-grid .post:not([hidden])').count();
-  const reportsHidden = await page.locator('.post-grid .post[hidden]').count();
+  const reportsVisible = await page.locator('.post-grid .post:visible').count();
   expect(reportsVisible).toBeGreaterThan(0);
-  expect(reportsHidden).toBeGreaterThan(0);
+  expect(reportsVisible).toBeLessThan(total);
 
   await page.locator('.filter', { hasText: 'AI' }).click();
-  const aiVisible = await page.locator('.post-grid .post:not([hidden])').count();
+  const aiVisible = await page.locator('.post-grid .post:visible').count();
   expect(aiVisible).toBeGreaterThan(0);
   expect(aiVisible).toBeLessThan(total);
 
   await page.locator('.filter', { hasText: 'All Tutorials' }).click();
-  expect(await page.locator('.post-grid .post:not([hidden])').count()).toBe(total);
+  expect(await page.locator('.post-grid .post:visible').count()).toBe(total);
 });
 
 test('services sections and project detail pages exist', async ({ page }) => {
