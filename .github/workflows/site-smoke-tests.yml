@@ -47,7 +47,7 @@ jobs:
           }
           NODE
       - name: Wait for production site
-        run: for i in {1..24}; do html="$(curl -fsS https://dynexal.com/ || true)"; if printf '%s' "$html" | grep -q 'script.js?v=20261211-global-nav2'; then exit 0; fi; sleep 5; done; echo 'Expected shared script cache version not found on production homepage.'; exit 1
+        run: for i in {1..12}; do html="$(curl --connect-timeout 3 --max-time 8 -fsS https://dynexal.com/ || true)"; if printf '%s' "$html" | grep -q 'script.js?v=20261211-global-nav2'; then exit 0; fi; sleep 5; done; echo 'Expected shared script cache version not found on production homepage.'; exit 1
       - name: Install Playwright Chromium
         run: npx playwright install chromium
       - name: Run browser smoke tests
