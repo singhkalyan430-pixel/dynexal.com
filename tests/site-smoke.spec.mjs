@@ -43,6 +43,7 @@ test('homepage renders without same-origin request failures or page errors', asy
   await expect(page).toHaveTitle(/Dynexal Technologies/i);
   await expect(page.locator('h1').first()).toBeVisible();
   await expect(page.locator('.site-header .logo-copy strong')).toHaveText('Dynexal Technologies');
+  await expect(page.locator('script[src*="script.js"]').first()).toHaveAttribute('src', /20261211-global-nav2/);
   await expect(page.locator('.site-header .logo-mark')).toHaveCount(1);
   await expect(page.locator('.site-header .nav')).toBeVisible();
   expect(failed, failed.join('\n')).toEqual([]);
@@ -58,10 +59,10 @@ test('desktop global navigation labels and dropdown destinations are correct', a
   await expect(nav.locator('.has-dropdown')).toHaveCount(5);
 
   for (const label of ['Services', 'Solutions', 'Projects', 'Insights', 'Academy']) {
-    const item = nav.locator('.has-dropdown').filter({ has: nav.locator(':scope > a', { hasText: label }) });
-    const trigger = nav.locator('.has-dropdown > a', { hasText: label });
+    const group = nav.locator('.has-dropdown').filter({ hasText: label });
+    const trigger = group.locator(':scope > a');
     await trigger.hover();
-    const dropdown = nav.locator('.has-dropdown').filter({ has: trigger }).locator('.dropdown-menu');
+    const dropdown = group.locator('.dropdown-menu');
     await expect(dropdown).toBeVisible();
     expect(await dropdown.locator('a').count()).toBeGreaterThan(0);
     for (const link of await dropdown.locator('a').evaluateAll(els => els.map(a => a.getAttribute('href')))) {
@@ -71,7 +72,7 @@ test('desktop global navigation labels and dropdown destinations are correct', a
 });
 
 test('responsive header works at mobile and tablet widths', async ({ page }) => {
-  for (const width of [390, 768]) {
+  for (const width of [390, 430]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto(BASE, { waitUntil: 'networkidle' });
     const button = page.locator('.site-header .menu-btn');
@@ -82,8 +83,8 @@ test('responsive header works at mobile and tablet widths', async ({ page }) => 
     await expect(button).toHaveAttribute('aria-expanded', 'true');
     await expect(nav).toBeVisible();
 
-    await nav.locator('.has-dropdown > a', { hasText: 'Insights' }).click();
-    const insights = nav.locator('.has-dropdown').filter({ has: nav.locator('.has-dropdown > a', { hasText: 'Insights' }) });
+    const insights = nav.locator('.has-dropdown').filter({ hasText: 'Insights' });
+    await insights.locator(':scope > a').click();
     await expect(insights.locator('.dropdown-menu')).toBeVisible();
     await expect(insights.locator('.dropdown-menu a', { hasText: 'Tutorial Library' })).toBeVisible();
 
@@ -91,6 +92,15 @@ test('responsive header works at mobile and tablet widths', async ({ page }) => 
     await expect(button).toHaveAttribute('aria-expanded', 'false');
     await expect(nav).toBeHidden();
   }
+});
+
+
+test('tablet desktop-site mode keeps desktop navigation available', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.goto(BASE, { waitUntil: 'networkidle' });
+  await expect(page.locator('html')).toHaveClass(/desktop-site-mode/);
+  await expect(page.locator('.site-header .nav')).toBeVisible();
+  await expect(page.locator('.site-header .menu-btn')).toBeHidden();
 });
 
 test('tutorial filters change visible cards', async ({ page }) => {
