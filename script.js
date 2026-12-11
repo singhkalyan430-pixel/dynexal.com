@@ -124,37 +124,41 @@
   const root='../'.repeat(depth);
   const links=[
     {label:'Home',href:root+'index.html',key:'home'},
-    {label:'Tutorials',href:root+'tutorials.html',key:'tutorials',menu:[
-      ['AL Development',root+'topics/al-development.html'],
-      ['Reports & RDLC',root+'topics/rdlc-business-central.html'],
-      ['APIs & Integrations',root+'articles/business-central-api-integration.html'],
-      ['AI + Business Central',root+'articles/ai-business-central-complete-guide.html']
-    ]},
     {label:'Services',href:root+'services.html',key:'services',menu:[
       ['Business Central Development',root+'services.html#development'],
-      ['Integration Services',root+'services.html#integration'],
-      ['AI Solutions',root+'services.html#ai']
+      ['API & System Integration',root+'services.html#integration'],
+      ['AI & Automation',root+'services.html#ai'],
+      ['Reporting & RDLC',root+'services.html#reporting']
     ]},
-    {label:'Solutions',href:root+'services.html',key:'services',menu:[['Business Central Development',root+'services.html#development'],['API & System Integration',root+'services.html#integration'],['AI & Automation',root+'services.html#ai'],['Reporting & Analytics',root+'services.html#reporting']]},
-    {label:'Portfolio',href:root+'portfolio.html',key:'portfolio',menu:[
+    {label:'Solutions',href:root+'services.html',key:'services',menu:[
+      ['Business Central & AL',root+'capabilities/business-central.html'],
+      ['AL Development',root+'capabilities/al-development.html'],
+      ['Shopify Integration',root+'capabilities/shopify-integration.html'],
+      ['API Integration',root+'capabilities/api-integration.html'],
+      ['AI & Automation',root+'capabilities/ai-automation.html'],
+      ['Reporting & Analytics',root+'capabilities/rdlc-reporting.html']
+    ]},
+    {label:'Projects',href:root+'portfolio.html',key:'portfolio',menu:[
       ['All Projects',root+'portfolio.html'],
       ['E-commerce Integration',root+'projects/ecommerce-integration.html'],
       ['Role Center Dashboard',root+'projects/role-center-dashboard.html'],
       ['Reporting Toolkit',root+'projects/rdlc-reporting-toolkit.html'],
       ['API Integration',root+'projects/api-integration.html']
     ]},
-    {label:'Topics',href:root+'index.html#topics',key:'topics',menu:[
+    {label:'Insights',href:root+'articles.html',key:'insights',menu:[
+      ['Tutorial Library',root+'tutorials.html'],
+      ['All Articles',root+'articles.html'],
       ['AL Development',root+'topics/al-development.html'],
       ['Business Central API',root+'topics/business-central-api.html'],
-      ['Reports & RDLC',root+'topics/rdlc-business-central.html']
+      ['Reports & RDLC',root+'topics/rdlc-business-central.html'],
+      ['AI + Business Central',root+'articles/ai-business-central-complete-guide.html']
     ]},
-    {label:'Insights',href:root+'articles.html',key:'tutorials'},
-    {label:'About',href:root+'about.html',key:'about'},
-    {label:'Contact',href:root+'contact.html',key:'contact'},
-    {label:'Pro Interview',href:root+'interview-prep.html',key:'interview',menu:[
-      ['Free Questions',root+'interview-prep.html#free'],
+    {label:'Academy',href:root+'interview-prep.html',key:'academy',menu:[
+      ['Free Interview Questions',root+'interview-prep.html#free'],
       ['Premium Interview Master',root+'interview-prep.html#premium']
-    ]}
+    ]},
+    {label:'About',href:root+'about.html',key:'about'},
+    {label:'Contact',href:root+'contact.html',key:'contact'}
   ];
   const path=window.location.pathname.toLowerCase();
   let current='home';
@@ -163,8 +167,8 @@
   else if(path.includes('/topics/'))current='topics';
   else if(path.includes('/projects/')||path.endsWith('/portfolio.html'))current='portfolio';
   else if(path.endsWith('/services.html'))current='services';
-  else if(path.endsWith('/about.html'))current='about';
-  nav.innerHTML='';
+  else if(path.endsWith('/about.html'))current='about';\n  else if(path.endsWith('/contact.html'))current='contact';
+  nav.id='primary-navigation';\n  nav.innerHTML='';
   links.forEach(item=>{
     if(item.menu){
       const wrap=document.createElement('div');
