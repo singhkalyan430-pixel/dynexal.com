@@ -27,7 +27,7 @@ def nav_for(path):
 
 def script_for(path):
     prefix = '../' * len(path.parent.parts)
-    return f'<script src="{prefix}script.js?v=20261211-global-nav4"></script>'
+    return f'<script src="{prefix}script.js?v=20261211-global-nav5"></script>'
 
 
 for path in [p for p in ROOT.rglob('*.html') if '.git' not in p.parts and 'node_modules' not in p.parts]:
@@ -68,7 +68,7 @@ for path in [p for p in ROOT.rglob('*.html') if '.git' not in p.parts and 'node_
         prefix = '../' * len(path.parent.parts)
         tag = match.group(0)
         return re.sub(r'\bsrc=["\'][^"\']*script\.js(?:\?[^"\']*)?["\']',
-                      f'src="{prefix}script.js?v=20261211-global-nav4"', tag, count=1, flags=re.I)
+                      f'src="{prefix}script.js?v=20261211-global-nav5"', tag, count=1, flags=re.I)
     if script_pattern.search(text):
         text = script_pattern.sub(refresh_script, text, count=1)
     elif '<nav class="nav"' in text:
