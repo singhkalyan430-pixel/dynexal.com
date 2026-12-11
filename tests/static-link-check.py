@@ -109,6 +109,16 @@ else:
     missing = sorted(expected - sitemap_urls)
     if missing:
         errors.append("SEO: sitemap missing public HTML URL(s): " + ", ".join(missing[:10]))
+    private_urls = set()
+    for page in html_files:
+        parser = Collector()
+        parser.feed(page.read_text(encoding="utf-8", errors="replace"))
+        if parser.noindex:
+            rel = page.relative_to(ROOT).as_posix()
+            private_urls.add(BASE + "/" if rel == "index.html" else BASE + "/" + rel)
+    leaked = sorted(private_urls & sitemap_urls)
+    if leaked:
+        errors.append("SEO: noindex page(s) must not appear in sitemap: " + ", ".join(leaked[:10]))
 
 print(f"Static audit: {len(html_files)} HTML pages, {checked_links} links inspected.")
 if errors:
