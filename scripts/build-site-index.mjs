@@ -42,6 +42,10 @@ function getMeta(html, name) {
   return match ? match[1].trim() : '';
 }
 
+function isNoindex(html) {
+  return /<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*\\bnoindex\\b/i.test(html);
+}
+
 function getCanonical(html) {
   const match = html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i);
   return match ? match[1].trim() : '';
