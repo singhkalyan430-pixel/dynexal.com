@@ -27,7 +27,7 @@ def nav_for(path):
 
 def script_for(path):
     prefix = '../' * len(path.parent.parts)
-    return f'<script src="{prefix}script.js?v=20260915-navfix"></script>'
+    return f'<script src="{prefix}script.js?v=20261211-global-nav2"></script>'
 
 
 for path in [p for p in ROOT.rglob('*.html') if '.git' not in p.parts and 'node_modules' not in p.parts]:
