@@ -382,15 +382,45 @@
   const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);
 })();
 
-// Hero slideshow
+// Hero slideshow — selectors match the homepage hero markup
 (function(){
-  const slides=[...document.querySelectorAll('.hero-slide')],dots=[...document.querySelectorAll('.slide-dot')];
-  if(!slides.length)return;let current=0,timer;
-  const show=i=>{current=(i+slides.length)%slides.length;slides.forEach((s,n)=>{s.classList.toggle('active',n===current);s.setAttribute('aria-hidden',n===current?'false':'true')});dots.forEach((d,n)=>{d.classList.toggle('active',n===current);d.setAttribute('aria-selected',n===current?'true':'false')})};
-  const restart=()=>{clearInterval(timer);timer=setInterval(()=>show(current+1),5000)};
-  document.querySelector('.slide-btn.next')?.addEventListener('click',()=>{show(current+1);restart()});
-  document.querySelector('.slide-btn.prev')?.addEventListener('click',()=>{show(current-1);restart()});
-  dots.forEach((d,n)=>d.addEventListener('click',()=>{show(n);restart()}));show(0);restart();
+  const slides=[...document.querySelectorAll('.hero-slide-full')];
+  const dots=[...document.querySelectorAll('.hero-slider-dot')];
+  if(!slides.length)return;
+  let current=Math.max(0,slides.findIndex(s=>s.classList.contains('active')));
+  let timer=null;
+  const show=i=>{
+    current=(i+slides.length)%slides.length;
+    slides.forEach((slide,n)=>{
+      const active=n===current;
+      slide.classList.toggle('active',active);
+      slide.classList.remove('slide-out-left');
+      slide.setAttribute('aria-hidden',active?'false':'true');
+      if('inert' in slide)slide.inert=!active;
+    });
+    dots.forEach((dot,n)=>{
+      const active=n===current;
+      dot.classList.toggle('active',active);
+      dot.setAttribute('aria-selected',active?'true':'false');
+      dot.setAttribute('aria-current',active?'true':'false');
+    });
+  };
+  const stop=()=>{if(timer){clearInterval(timer);timer=null;}};
+  const start=()=>{
+    stop();
+    if(!document.hidden && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      timer=setInterval(()=>show(current+1),6000);
+    }
+  };
+  document.querySelector('.slide-btn.next')?.addEventListener('click',()=>{show(current+1);start()});
+  document.querySelector('.slide-btn.prev')?.addEventListener('click',()=>{show(current-1);start()});
+  dots.forEach((dot,n)=>dot.addEventListener('click',()=>{show(n);start()}));
+  document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+  const hero=document.querySelector('.hero-showcase');
+  hero?.addEventListener('mouseenter',stop);
+  hero?.addEventListener('mouseleave',start);
+  show(current);
+  start();
 })();
 
 // Tutorial filters
