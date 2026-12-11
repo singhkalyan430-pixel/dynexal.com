@@ -62,7 +62,7 @@ for path in [p for p in ROOT.rglob('*.html') if '.git' not in p.parts and 'node_
 
     # Remove legacy logo marks and old navigation helper scripts.
     text = re.sub(r'<span class="logo-mark"[^>]*>.*?</span>', '', text, flags=re.S)
-    text = re.sub(r'<script\b[^>]*\bid=["']dynexal-nav-href-fix["'][^>]*>[\s\S]*?</script>\s*', '', text, flags=re.I)
+    text = re.sub(r"""<script\b[^>]*\bid=["']dynexal-nav-href-fix["'][^>]*>[\s\S]*?</script>\s*""", '', text, flags=re.I)
     script_pattern = re.compile(r'<script\b(?=[^>]*\bsrc=["\'][^"\']*script\.js(?:\?[^"\']*)?["\'])[^>]*>\s*</script>', re.I)
     def refresh_script(match):
         prefix = '../' * len(path.parent.parts)
