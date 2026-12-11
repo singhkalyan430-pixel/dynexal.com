@@ -43,9 +43,8 @@ function getMeta(html, name) {
 }
 
 function isNoindex(html) {
-  return /<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*\\bnoindex\\b/i.test(html);
+  return /<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*\bnoindex\b/i.test(html);
 }
-
 function getCanonical(html) {
   const match = html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i);
   return match ? match[1].trim() : '';
@@ -111,6 +110,7 @@ fs.writeFileSync(
 );
 
 const urls = htmlFiles
+  .filter(file => !isNoindex(fs.readFileSync(file, 'utf8')))
   .map(file => ({
     url: publicUrl(file),
     lastmod: getLastModified(path.relative(root, file).replaceAll(path.sep, '/'))
