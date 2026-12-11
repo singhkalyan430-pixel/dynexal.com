@@ -9,6 +9,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
+# Admin and payment-return pages are noindex and must never enter the public sitemap.
 PRIVATE_PATHS = {
     "admin-reviews.html",
     "review-admin.html",
