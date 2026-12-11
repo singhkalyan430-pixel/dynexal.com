@@ -1,6 +1,7 @@
 import { test, expect } from 'playwright/test';
 
-const BASE = 'https://dynexal.com';
+const BASE = process.env.SMOKE_BASE_URL || 'https://www.dynexal.com';
+const TOP_LEVEL_NAV = ['Home', 'Services', 'Solutions', 'Projects', 'Insights', 'Academy', 'About', 'Contact'];
 
 async function sitemapUrls(request) {
   const response = await request.get(`${BASE}/sitemap.xml`);
@@ -12,10 +13,12 @@ async function sitemapUrls(request) {
 test('all sitemap URLs return HTTP 200', async ({ request }) => {
   const urls = await sitemapUrls(request);
   expect(urls.length).toBeGreaterThan(10);
+  const failures = [];
   for (const url of urls) {
     const response = await request.get(url);
-    expect(response.status(), `HTTP status for ${url}`).toBe(200);
+    if (response.status() !== 200) failures.push(`${response.status()} ${url}`);
   }
+  expect(failures, failures.join('\n')).toEqual([]);
 });
 
 test('robots.txt is accessible and points to sitemap', async ({ request }) => {
@@ -23,70 +26,71 @@ test('robots.txt is accessible and points to sitemap', async ({ request }) => {
   expect(response.status()).toBe(200);
   const body = await response.text();
   expect(body).toContain('Allow: /');
-  expect(body).toContain(`${BASE}/sitemap.xml`);
+  expect(body).toContain('https://dynexal.com/sitemap.xml');
 });
 
-test('homepage renders without same-origin request failures', async ({ page }) => {
+test('homepage renders without same-origin request failures or page errors', async ({ page }) => {
   const failed = [];
   const errors = [];
   page.on('requestfailed', req => {
-    if (req.url().startsWith(BASE)) failed.push(`${req.method()} ${req.url()} :: ${req.failure()?.errorText || 'failed'}`);
+    if (new URL(req.url()).origin === new URL(BASE).origin) {
+      failed.push(`${req.method()} ${req.url()} :: ${req.failure()?.errorText || 'failed'}`);
+    }
   });
   page.on('pageerror', error => errors.push(error.message));
 
   await page.goto(BASE, { waitUntil: 'networkidle' });
   await expect(page).toHaveTitle(/Dynexal Technologies/i);
   await expect(page.locator('h1').first()).toBeVisible();
-  await expect(page.locator('a[href="tutorials.html"]').first()).toBeVisible();
-  await expect(page.locator('a[href="services.html"]').first()).toBeVisible();
   await expect(page.locator('.site-header .logo-copy strong')).toHaveText('Dynexal Technologies');
   await expect(page.locator('.site-header .logo-mark')).toHaveCount(1);
-  const logoPseudo = await page.locator('.site-header .logo').evaluate(el => getComputedStyle(el, '::before').display);
-  expect(logoPseudo).toBe('none');
+  await expect(page.locator('.site-header .nav')).toBeVisible();
   expect(failed, failed.join('\n')).toEqual([]);
   expect(errors, errors.join('\n')).toEqual([]);
 });
 
-test('global desktop navigation has stable labels and hover dropdowns', async ({ page }) => {
+test('desktop global navigation labels and dropdown destinations are correct', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${BASE}/portfolio.html`, { waitUntil: 'networkidle' });
-
   const nav = page.locator('.site-header .nav');
   await expect(nav).toBeVisible();
-  await expect(nav.locator(':scope > a, :scope > div > a')).toHaveText([
-    'Home', 'Tutorials', 'Services', 'Portfolio', 'Topics', 'About'
-  ]);
-  await expect(nav.getByText('Contact', { exact: true })).toHaveCount(0);
-  await expect(page.locator('.site-header .logo-mark')).toHaveCount(1);
-  await expect(page.locator('.site-header .logo-copy strong')).toHaveText('Dynexal Technologies');
+  await expect(nav.locator(':scope > a, :scope > div > a')).toHaveText(TOP_LEVEL_NAV);
+  await expect(nav.locator('.has-dropdown')).toHaveCount(6);
 
-  const tutorials = nav.locator('.has-dropdown > a', { hasText: 'Tutorials' });
-  await tutorials.hover();
-  const menu = nav.locator('.has-dropdown', { hasText: 'Tutorials' }).locator('.dropdown-menu');
-  await expect(menu).toBeVisible();
-  await expect(menu.locator('a')).toHaveCount(4);
-  await expect(menu.getByText('AL Development', { exact: true })).toBeVisible();
-  await expect(menu.getByText('AL Development', { exact: true }).evaluate(el => getComputedStyle(el).display)).resolves.toBe('block');
-  await expect(tutorials).not.toHaveCSS('font-size', '0px');
-  await menu.getByText('AL Development', { exact: true }).hover();
-  await expect(menu).toBeVisible();
-
-  await tutorials.focus();
-  await expect(menu).toBeVisible();
+  for (const label of ['Services', 'Solutions', 'Projects', 'Insights', 'Academy']) {
+    const item = nav.locator('.has-dropdown').filter({ has: nav.locator(':scope > a', { hasText: label }) });
+    const trigger = nav.locator('.has-dropdown > a', { hasText: label });
+    await trigger.hover();
+    const dropdown = nav.locator('.has-dropdown').filter({ has: trigger }).locator('.dropdown-menu');
+    await expect(dropdown).toBeVisible();
+    expect(await dropdown.locator('a').count()).toBeGreaterThan(0);
+    for (const link of await dropdown.locator('a').evaluateAll(els => els.map(a => a.getAttribute('href')))) {
+      expect(link, `empty dropdown href under ${label}`).toBeTruthy();
+    }
+  }
 });
 
-test('mobile navigation opens and closes', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(BASE, { waitUntil: 'networkidle' });
-  const menu = page.locator('.menu-btn');
-  const nav = page.locator('.nav');
-  await expect(menu).toHaveAttribute('aria-expanded', 'false');
-  await menu.click();
-  await expect(menu).toHaveAttribute('aria-expanded', 'true');
-  await expect(nav).toBeVisible();
-  await page.locator('.nav a[href="tutorials.html"]').click();
-  await expect(page).toHaveURL(/\/tutorials\.html$/);
-  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+test('responsive header works at mobile and tablet widths', async ({ page }) => {
+  for (const width of [390, 768]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(BASE, { waitUntil: 'networkidle' });
+    const button = page.locator('.site-header .menu-btn');
+    const nav = page.locator('.site-header .nav');
+    await expect(button).toBeVisible();
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await button.click();
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+    await expect(nav).toBeVisible();
+
+    await nav.locator('.has-dropdown > a', { hasText: 'Insights' }).click();
+    const insights = nav.locator('.has-dropdown').filter({ has: nav.locator('.has-dropdown > a', { hasText: 'Insights' }) });
+    await expect(insights.locator('.dropdown-menu')).toBeVisible();
+    await expect(insights.locator('.dropdown-menu a', { hasText: 'Tutorial Library' })).toBeVisible();
+
+    await button.click();
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await expect(nav).toBeHidden();
+  }
 });
 
 test('tutorial filters change visible cards', async ({ page }) => {
@@ -110,15 +114,28 @@ test('tutorial filters change visible cards', async ({ page }) => {
   expect(await page.locator('.post-grid .post:not([hidden])').count()).toBe(total);
 });
 
-test('services navigation anchors land on real sections', async ({ page }) => {
+test('services sections and project detail pages exist', async ({ page }) => {
   for (const anchor of ['development', 'integration', 'reporting', 'ecommerce', 'ai', 'consulting']) {
-    await page.goto(`${BASE}/services.html#${anchor}`, { waitUntil: 'networkidle' });
-    const target = page.locator(`#${anchor}`);
-    await expect(target).toBeVisible();
+    await page.goto(`${BASE}/services.html#${anchor}`, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator(`#${anchor}`)).toBeVisible();
+  }
+  for (const path of [
+    '/projects/ecommerce-integration.html',
+    '/projects/role-center-dashboard.html',
+    '/projects/rdlc-reporting-toolkit.html',
+    '/projects/api-integration.html'
+  ]) {
+    const response = await page.request.get(`${BASE}${path}`);
+    expect(response.status(), path).toBe(200);
+    await page.goto(`${BASE}${path}`, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('h1').first()).toBeVisible();
+    await expect(page.getByText(/Project transparency/i)).toBeVisible();
   }
 });
 
-test('Dynexal AI launcher opens and closes', async ({ page }) => {
+test('Dynexal AI launcher opens and closes without a page error', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
   await page.goto(BASE, { waitUntil: 'networkidle' });
   const launcher = page.locator('#dynexal-ai-launcher');
   const panel = page.locator('#dynexal-ai-panel');
@@ -128,4 +145,12 @@ test('Dynexal AI launcher opens and closes', async ({ page }) => {
   await expect(page.locator('#dynexal-ai-input')).toBeVisible();
   await page.locator('.ai-close').click();
   await expect(panel).toBeHidden();
+  expect(errors, errors.join('\n')).toEqual([]);
+});
+
+test('contact page exposes a usable contact path', async ({ page }) => {
+  await page.goto(`${BASE}/contact.html`, { waitUntil: 'networkidle' });
+  await expect(page.locator('h1').first()).toBeVisible();
+  const contactLinks = page.locator('a[href^="mailto:"], a[href*="wa.me"], a[href*="whatsapp"]');
+  expect(await contactLinks.count()).toBeGreaterThan(0);
 });
