@@ -32,6 +32,20 @@ jobs:
           package-manager-cache: false
       - name: Install Playwright test package
         run: npm install --no-save @playwright/test@1.55.0
+      - name: Report dependency security audit
+        run: |
+          npm audit --json > /tmp/dynexal-npm-audit.json || true
+          node - <<'NODE'
+          const fs = require('fs');
+          const report = JSON.parse(fs.readFileSync('/tmp/dynexal-npm-audit.json', 'utf8'));
+          console.log('Dependency audit summary:', JSON.stringify(report.metadata?.vulnerabilities || {}));
+          for (const [name, item] of Object.entries(report.vulnerabilities || {})) {
+            if (['high', 'critical'].includes(item.severity)) {
+              const advisories = (item.via || []).filter(v => typeof v === 'object').map(v => v.title || v.url || v.name);
+              console.log(JSON.stringify({ package: name, severity: item.severity, direct: item.isDirect, range: item.range, advisories }));
+            }
+          }
+          NODE
       - name: Wait for production site
         run: for i in {1..24}; do html="$(curl -fsS https://dynexal.com/ || true)"; if printf '%s' "$html" | grep -q 'script.js?v=20261211-global-nav2'; then exit 0; fi; sleep 5; done; echo 'Expected shared script cache version not found on production homepage.'; exit 1
       - name: Install Playwright Chromium
