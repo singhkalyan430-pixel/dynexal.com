@@ -515,50 +515,46 @@
 })();
 
 
-// Homepage hero carousel — animate each slide independently for reliable desktop/mobile rendering.
+// Homepage hero carousel — resilient autoplay and manual controls.
 (function(){
-  const root=document.querySelector('.hero-auto-slider');
-  const slides=[...document.querySelectorAll('.hero-slide-full')];
-  const dots=[...document.querySelectorAll('.hero-slider-dot')];
-  if(!root||slides.length<2)return;
-
-  let current=Math.max(0,slides.findIndex(slide=>slide.classList.contains('active')));
-  let timer=null;
-  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const update=()=>{
-    slides.forEach((slide,index)=>{
-      const active=index===current;
-      slide.classList.toggle('active',active);
-      slide.setAttribute('aria-hidden',active?'false':'true');
-      slide.inert=!active;
-    });
-    dots.forEach((dot,index)=>{
-      const active=index===current;
-      dot.classList.toggle('active',active);
-      dot.setAttribute('aria-selected',active?'true':'false');
-      dot.setAttribute('tabindex',active?'0':'-1');
-    });
-  };
-  const goTo=index=>{
-    current=(index+slides.length)%slides.length;
+  const init=()=>{
+    const root=document.querySelector('.hero-auto-slider');
+    if(!root || root.dataset.carouselReady==='true') return;
+    const slides=Array.from(root.querySelectorAll('.hero-slide-full'));
+    const dots=Array.from(root.querySelectorAll('.hero-slider-dot'));
+    if(slides.length<2) return;
+    root.dataset.carouselReady='true';
+    let current=Math.max(0,slides.findIndex(s=>s.classList.contains('active')));
+    let timer=null;
+    const update=()=>{
+      slides.forEach((slide,index)=>{
+        const active=index===current;
+        slide.classList.toggle('active',active);
+        slide.setAttribute('aria-hidden',active?'false':'true');
+        slide.inert=!active;
+      });
+      dots.forEach((dot,index)=>{
+        const active=index===current;
+        dot.classList.toggle('active',active);
+        dot.setAttribute('aria-selected',active?'true':'false');
+        dot.setAttribute('tabindex',active?'0':'-1');
+      });
+    };
+    const goTo=index=>{current=(index+slides.length)%slides.length;update();};
+    const stop=()=>{if(timer!==null){window.clearInterval(timer);timer=null;}};
+    const start=()=>{
+      stop();
+      if(!document.hidden) timer=window.setInterval(()=>goTo(current+1),6000);
+    };
+    dots.forEach((dot,index)=>dot.addEventListener('click',()=>{goTo(index);start();}));
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
     update();
+    start();
   };
-  const stop=()=>{if(timer)window.clearInterval(timer);timer=null;};
-  const start=()=>{
-    stop();
-    if(!reducedMotion)timer=window.setInterval(()=>goTo(current+1),6500);
-  };
-  dots.forEach((dot,index)=>dot.addEventListener('click',()=>{goTo(index);start();}));
-  root.addEventListener('mouseenter',stop);
-  root.addEventListener('mouseleave',start);
-  root.addEventListener('focusin',stop);
-  root.addEventListener('focusout',start);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
-  update();
-  start();
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
 })();
-
+ 
 /* Dynexal Web Push opt-in — visitors can subscribe to useful updates. */
 (function(){
   if(window.__dynexalPushInitialized)return;
