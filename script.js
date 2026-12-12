@@ -121,7 +121,7 @@
   if(!nav)return;
   const segments=window.location.pathname.split('/').filter(Boolean);
   const depth=segments.length && !window.location.pathname.endsWith('/') ? Math.max(0,segments.length-1) : 0;
-  const root='../'.repeat(depth);
+  const root=window.location.pathname.toLowerCase().startsWith('/academy')?'../':'../'.repeat(depth);
   const links=[
     {label:'Home',href:root+'index.html',key:'home'},
     {label:'Services',href:root+'services.html',key:'services',menu:[['Business Central Development',root+'capabilities/business-central.html'],['API & System Integration',root+'capabilities/api-integration.html'],['AI & Automation',root+'capabilities/ai-automation.html'],['Reporting & RDLC',root+'capabilities/rdlc-reporting.html']]},
