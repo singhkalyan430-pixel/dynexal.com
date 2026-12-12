@@ -832,8 +832,12 @@
 /* Load the shared responsive device layer on every page that uses the site script.
    Pages with an explicit link keep their existing single stylesheet reference. */
 (function () {
-  if (document.querySelector('link[href*="device-preview-fix.css"]')) return;
-  var responsiveLink = document.createElement('link');
+  var responsiveLink = document.querySelector('link[href*="device-preview-fix.css"]');
+  if (responsiveLink) {
+    if (responsiveLink.parentNode !== document.head) document.head.appendChild(responsiveLink);
+    return;
+  }
+  responsiveLink = document.createElement('link');
   responsiveLink.rel = 'stylesheet';
   responsiveLink.href = '/device-preview-fix.css?v=20261212-all-devices';
   responsiveLink.setAttribute('data-dynexal-device-fix', 'true');
