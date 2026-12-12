@@ -34,14 +34,14 @@
   const path=window.location.pathname.toLowerCase();
   const segments=path.split('/').filter(Boolean);
   const depth=segments.length && !path.endsWith('/') ? Math.max(0,segments.length-1) : 0;
-  const root='../'.repeat(depth);
+  const root=window.location.pathname.toLowerCase().startsWith('/academy')?'../':'../'.repeat(depth);
   const header=document.querySelector('header.site-header');
   if(header){
     header.innerHTML='<div class="container nav-wrap"><a class="logo" href="'+root+'index.html" aria-label="Dynexal Technologies home"><span class="logo-copy"><strong>Dynexal Technologies</strong><small>Learn | Build | Integrate | Grow</small></span></a><nav class="nav" aria-label="Main navigation"></nav><nav class="header-social" aria-label="Follow Dynexal Technologies"><span class="header-social-label">Follow us</span><a class="social-linkedin" href="https://www.linkedin.com/search/results/companies/?keywords=Dynexal%20Technologies" target="_blank" rel="noopener noreferrer" aria-label="Find Dynexal Technologies on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM3.56 9h3.558v11.452H3.56z"/></svg></a><a class="social-facebook" href="https://www.facebook.com/share/1FVCP2i81Y/" target="_blank" rel="noopener noreferrer" aria-label="Dynexal Technologies on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-8.2h2.76l.41-3.2H13.5V7.56c0-.93.26-1.56 1.59-1.56h1.7V3.14C16.5 3.05 15.48 3 14.29 3c-2.49 0-4.19 1.52-4.19 4.31V9.6H7.3v3.2h2.8V21z"/></svg></a></nav><button class="menu-btn" type="button" aria-label="Open menu" aria-controls="primary-navigation" aria-expanded="false">☰</button></div>';
   }
   const footer=document.querySelector('footer.footer');
   if(footer){
-    footer.innerHTML='<div class="container footer-wrap"><div class="footer-main"><a class="logo" href="'+root+'index.html" aria-label="Dynexal Technologies home"><span class="logo-copy"><strong>Dynexal Technologies</strong><small>Learn | Build | Integrate | Grow</small></span></a><p class="footer-tagline">Practical Business Central, AI and integration solutions for developers and businesses.</p></div><nav class="footer-links" aria-label="Footer navigation"><a href="'+root+'about.html">About</a><a href="'+root+'services.html">Services</a><a href="'+root+'portfolio.html">Portfolio</a><a href="'+root+'contact.html">Contact</a><a href="'+root+'privacy-policy.html">Privacy Policy</a><a href="'+root+'terms.html">Terms</a><a href="'+root+'disclaimer.html">Disclaimer</a><a href="'+root+'cookie-policy.html">Cookie Policy</a></nav><nav class="footer-social" aria-label="Official social media"><a href="https://www.linkedin.com/search/results/companies/?keywords=Dynexal%20Technologies" target="_blank" rel="noopener noreferrer" aria-label="Find Dynexal Technologies on LinkedIn"><span aria-hidden="true">in</span> LinkedIn</a><a href="https://www.facebook.com/share/1FVCP2i81Y/" target="_blank" rel="noopener noreferrer" aria-label="Dynexal Technologies on Facebook"><span aria-hidden="true">f</span> Facebook</a></nav><div class="footer-bottom"><span>© 2026 Dynexal Technologies. All rights reserved.</span><span>Founded and operated by Zatin Singh · Noida, Uttar Pradesh, India · Online / Remote Services</span></div></div>';
+    footer.innerHTML='<div class="container footer-wrap"><div class="footer-main"><a class="logo" href="'+root+'index.html" aria-label="Dynexal Technologies home"><span class="logo-copy"><strong>Dynexal Technologies</strong><small>Learn | Build | Integrate | Grow</small></span></a><p class="footer-tagline">Practical Business Central, AI and integration solutions for developers and businesses.</p></div><nav class="footer-links" aria-label="Footer navigation"><a href="'+root+'about.html">About</a><a href="'+root+'services.html">Services</a><a href="'+root+'portfolio.html">Portfolio</a><a href="'+root+'academy/">Dynexal Academy</a><a href="'+root+'contact.html">Contact</a><a href="'+root+'privacy-policy.html">Privacy Policy</a><a href="'+root+'terms.html">Terms</a><a href="'+root+'disclaimer.html">Disclaimer</a><a href="'+root+'cookie-policy.html">Cookie Policy</a></nav><nav class="footer-social" aria-label="Official social media"><a href="https://www.linkedin.com/search/results/companies/?keywords=Dynexal%20Technologies" target="_blank" rel="noopener noreferrer" aria-label="Find Dynexal Technologies on LinkedIn"><span aria-hidden="true">in</span> LinkedIn</a><a href="https://www.facebook.com/share/1FVCP2i81Y/" target="_blank" rel="noopener noreferrer" aria-label="Dynexal Technologies on Facebook"><span aria-hidden="true">f</span> Facebook</a></nav><div class="footer-bottom"><span>© 2026 Dynexal Technologies. All rights reserved.</span><span>Founded and operated by Zatin Singh · Noida, Uttar Pradesh, India · Online / Remote Services</span></div></div>';
     if(!document.getElementById('dynexal-shared-footer-style')){
       const style=document.createElement('style');
       style.id='dynexal-shared-footer-style';
@@ -127,14 +127,14 @@
     {label:'Services',href:root+'services.html',key:'services',menu:[['Business Central Development',root+'capabilities/business-central.html'],['API & System Integration',root+'capabilities/api-integration.html'],['AI & Automation',root+'capabilities/ai-automation.html'],['Reporting & RDLC',root+'capabilities/rdlc-reporting.html']]},
     {label:'Solutions',href:root+'services.html',key:'services',menu:[['Business Central & AL',root+'capabilities/business-central.html'],['AL Development',root+'capabilities/al-development.html'],['Shopify Integration',root+'capabilities/shopify-integration.html'],['API Integration',root+'capabilities/api-integration.html'],['AI & Automation',root+'capabilities/ai-automation.html'],['Reporting & Analytics',root+'capabilities/rdlc-reporting.html']]},
     {label:'Projects',href:root+'portfolio.html',key:'portfolio',menu:[['All Projects',root+'portfolio.html'],['E-commerce Integration',root+'projects/ecommerce-integration.html'],['Role Center Dashboard',root+'projects/role-center-dashboard.html'],['Reporting Toolkit',root+'projects/rdlc-reporting-toolkit.html'],['API Integration',root+'projects/api-integration.html']]},
-    {label:'Insights',href:root+'articles.html',key:'insights',menu:[['Tutorial Library',root+'tutorials.html'],['All Articles',root+'articles.html'],['AL Development',root+'topics/al-development.html'],['Business Central API',root+'topics/business-central-api.html'],['Reports & RDLC',root+'topics/rdlc-business-central.html'],['AI + Business Central',root+'articles/ai-business-central-complete-guide.html']]},
-    {label:'Academy',href:root+'interview-prep.html',key:'academy',menu:[['Free Interview Questions',root+'interview-prep.html#free'],['Premium Interview Master',root+'interview-prep.html#premium']]},
+    {label:'Insights',href:root+'articles.html',key:'insights',menu:[['All Insights',root+'articles.html'],['AL Development',root+'topics/al-development.html'],['Business Central API',root+'topics/business-central-api.html'],['Reports & RDLC',root+'topics/rdlc-business-central.html'],['AI + Business Central',root+'articles/ai-business-central-complete-guide.html']]},
+    {label:'Academy',href:root+'academy/',key:'academy',menu:[['Academy Home',root+'academy/'],['Courses & Tutorials',root+'tutorials.html'],['Interview Preparation',root+'interview-prep.html'],['Skill Assessment',root+'skill-test.html']]},
     {label:'About',href:root+'about.html',key:'about'},
     {label:'Contact',href:root+'contact.html',key:'contact'}
   ];  const path=window.location.pathname.toLowerCase();
   let current='home';
-  if(path.endsWith('/interview-prep.html'))current='interview';
-  else if(path.includes('/articles/')||path.endsWith('/tutorials.html'))current='tutorials';
+  if(path.startsWith('/academy/')||path.endsWith('/academy')||path.endsWith('/tutorials.html')||path.endsWith('/interview-prep.html')||path.endsWith('/skill-test.html'))current='academy';
+  else if(path.includes('/articles/'))current='insights';
   else if(path.includes('/topics/'))current='topics';
   else if(path.includes('/projects/')||path.endsWith('/portfolio.html'))current='portfolio';
   else if(path.endsWith('/services.html'))current='services';
@@ -179,16 +179,16 @@
   const style=document.createElement('style');
   style.textContent=`
     @media(min-width:901px){
-      .site-header .nav .has-dropdown>a[href*="interview-prep.html"]{
+      .site-header .nav .has-dropdown>a[href*="academy/"]{
         color:#b9eaff!important;
         font-weight:750!important;
         letter-spacing:.1px!important;
         text-shadow:none!important;
         animation:none!important;
       }
-      .site-header .nav .has-dropdown>a[href*="interview-prep.html"]:hover,
-      .site-header .nav .has-dropdown>a[href*="interview-prep.html"]:focus-visible,
-      .site-header .nav .has-dropdown>a[href*="interview-prep.html"].active{
+      .site-header .nav .has-dropdown>a[href*="academy/"]:hover,
+      .site-header .nav .has-dropdown>a[href*="academy/"]:focus-visible,
+      .site-header .nav .has-dropdown>a[href*="academy/"].active{
         color:#fff!important;
       }
     }
