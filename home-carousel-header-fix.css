@@ -84,3 +84,56 @@
  html body .hero-slide-full .hero-dashboard-caption{font-size:7px!important;padding:2px 3px 6px!important}
  html body .hero-showcase .hero-slider-dots{bottom:86px!important}
 }
+
+
+/* Every carousel panel gets its own visual preview, including mobile slides. */
+.hero-slide-full .hero-slide-visual {
+  display:block!important;
+  position:relative!important;
+  z-index:4!important;
+  width:100%!important;
+  max-width:590px!important;
+  margin-left:auto!important;
+  padding:11px!important;
+  border:1px solid rgba(146,190,230,.38)!important;
+  border-radius:18px!important;
+  background:rgba(7,22,40,.78)!important;
+  box-shadow:0 28px 70px rgba(0,0,0,.42)!important;
+  backdrop-filter:blur(10px)!important;
+}
+.hero-slide-full .hero-slide-visual img {
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:auto!important;
+  object-fit:contain!important;
+  border-radius:10px!important;
+}
+@media(max-width:900px){
+  .hero-slide-full .hero-slide-visual {
+    flex:0 0 auto!important;
+    width:min(100%,560px)!important;
+    max-width:560px!important;
+    margin:0 auto!important;
+  }
+}
+@media(max-width:560px){
+  html body .hero-slide-full .hero-slide-visual {
+    width:100%!important;
+    max-width:100%!important;
+    margin:0 auto!important;
+    padding:6px!important;
+    border-radius:12px!important;
+  }
+  html body .hero-slide-full .hero-slide-visual img {
+    width:100%!important;
+    height:clamp(132px,42vw,178px)!important;
+    max-height:178px!important;
+    object-fit:contain!important;
+  }
+  html body .hero-slide-full .hero-slide-visual .hero-dashboard-caption {
+    font-size:7px!important;
+    padding:2px 3px 6px!important;
+    line-height:1.2!important;
+  }
+}
