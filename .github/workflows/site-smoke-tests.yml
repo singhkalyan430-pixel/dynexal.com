@@ -46,8 +46,21 @@ jobs:
             }
           }
           NODE
-      - name: Wait for production site
-        run: for i in {1..12}; do html="$(curl --connect-timeout 3 --max-time 8 -fsS https://dynexal.com/ || true)"; if printf '%s' "$html" | grep -q 'script.js?v=20261211-global-nav4'; then exit 0; fi; sleep 5; done; echo 'Expected shared script cache version not found on production homepage.'; exit 1
+      - name: Wait for production deployment and Academy routes
+        run: |
+          for i in {1..24}; do
+            html="$(curl --connect-timeout 3 --max-time 8 -fsS https://www.dynexal.com/ || true)"
+            auth="$(curl --connect-timeout 3 --max-time 8 -fsS https://www.dynexal.com/academy/auth.js || true)"
+            dashboard="$(curl --connect-timeout 3 --max-time 8 -fsS https://www.dynexal.com/academy/dashboard.html || true)"
+            if printf '%s' "$html" | grep -q 'script.js?v=20261211-global-nav5' && \
+               printf '%s' "$auth" | grep -q 'Dynexal Academy student authentication' && \
+               printf '%s' "$dashboard" | grep -q 'academy-learning'; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo 'Production deployment is not ready: shared navigation and Academy routes must all be live before browser tests.'
+          exit 1
       - name: Install Playwright Chromium
         run: npx playwright install chromium
       - name: Run browser smoke tests
