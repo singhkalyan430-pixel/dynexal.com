@@ -65,6 +65,44 @@
       message('');
     }));
   }
+  const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  async function loadAcademyLearning(user){
+    const root=$('academy-learning');if(!root)return;
+    root.innerHTML='<p class="dash-muted">Loading your courses…</p>';
+    const [courseRes,enrolRes,lessonRes,progressRes]=await Promise.all([
+      client.from('academy_courses').select('id,slug,title,description,category,level,estimated_minutes,position').eq('published',true).order('position'),
+      client.from('academy_enrollments').select('course_id,enrolled_at').eq('user_id',user.id),
+      client.from('academy_lessons').select('id,course_id,title,summary,lesson_order,duration_minutes,content_path').eq('published',true).order('lesson_order'),
+      client.from('academy_lesson_progress').select('lesson_id,completed').eq('user_id',user.id)
+    ]);
+    for(const result of [courseRes,enrolRes,lessonRes,progressRes])if(result.error)throw result.error;
+    const courses=courseRes.data||[],enrolments=enrolRes.data||[],lessons=lessonRes.data||[],progress=progressRes.data||[];
+    const enrolled=new Set(enrolments.map(x=>x.course_id)),done=new Set(progress.filter(x=>x.completed).map(x=>x.lesson_id));
+    const lessonCount=lessons.length,doneCount=done.size;
+    $('enrolled-count').textContent=String(enrolments.length);
+    $('completed-count').textContent=String(doneCount);
+    $('learning-progress').textContent=lessonCount?Math.round(doneCount/lessonCount*100)+'%':'0%';
+    if(!courses.length){root.innerHTML='<p class="dash-muted">Courses are being prepared. Please check back soon.</p>';return;}
+    root.innerHTML=courses.map(course=>{
+      const courseLessons=lessons.filter(l=>l.course_id===course.id);
+      const isEnrolled=enrolled.has(course.id);
+      const completed=courseLessons.filter(l=>done.has(l.id)).length;
+      const percent=courseLessons.length?Math.round(completed/courseLessons.length*100):0;
+      return '<article class="learning-card"><div class="learning-card-head"><div><span class="learning-category">'+esc(course.category)+'</span><h3>'+esc(course.title)+'</h3></div><span class="learning-level">'+esc(course.level)+'</span></div><p>'+esc(course.description)+'</p><div class="learning-meta">'+courseLessons.length+' lessons · '+Number(course.estimated_minutes||0)+' min</div><div class="learning-progress"><span style="width:'+percent+'%"></span></div><div class="learning-meta">'+(isEnrolled?completed+' of '+courseLessons.length+' lessons completed · '+percent+'%':'Not enrolled yet')+'</div>'+(isEnrolled?'<div class="learning-lessons">'+courseLessons.map(lesson=>'<div class="learning-lesson"><div><b>'+esc(lesson.lesson_order)+'. '+esc(lesson.title)+'</b><small>'+esc(lesson.summary)+' · '+Number(lesson.duration_minutes)+' min</small></div><div class="lesson-actions"><a href="'+esc(lesson.content_path)+'" target="_blank" rel="noopener">Open lesson ↗</a>'+(done.has(lesson.id)?'<span class="lesson-done">✓ Completed</span>':'<button type="button" data-complete-lesson="'+esc(lesson.id)+'">Mark complete</button>')+'</div></div>').join('')+'</div>':'<button type="button" class="learning-enrol" data-enrol-course="'+esc(course.id)+'">Enrol in this course</button>')+'</article>';
+    }).join('');
+    root.querySelectorAll('[data-enrol-course]').forEach(button=>button.addEventListener('click',async()=>{
+      button.disabled=true;button.textContent='Enrolling…';
+      const {error}=await client.from('academy_enrollments').insert({user_id:user.id,course_id:button.dataset.enrolCourse});
+      if(error&&error.code!=='23505'){button.disabled=false;button.textContent='Try again';$('learning-status').textContent=error.message;return;}
+      $('learning-status').textContent='You are enrolled. Your course lessons are now available.';await loadAcademyLearning(user);
+    }));
+    root.querySelectorAll('[data-complete-lesson]').forEach(button=>button.addEventListener('click',async()=>{
+      button.disabled=true;button.textContent='Saving…';
+      const {error}=await client.from('academy_lesson_progress').upsert({user_id:user.id,lesson_id:button.dataset.completeLesson,completed:true,completed_at:new Date().toISOString(),updated_at:new Date().toISOString()},{onConflict:'user_id,lesson_id'});
+      if(error){button.disabled=false;button.textContent='Try again';$('learning-status').textContent=error.message;return;}
+      $('learning-status').textContent='Lesson progress saved.';await loadAcademyLearning(user);
+    }));
+  }
   async function initDashboard(){
     try{
       const user=await currentUser();
@@ -81,7 +119,8 @@
         e.preventDefault();const full_name=$('profile-name').value.trim();const {error}=await client.from('academy_profiles').upsert({id:user.id,full_name,updated_at:new Date().toISOString()},{onConflict:'id'});if(error){$('profile-status').textContent=error.message;return;}$('student-name').textContent=full_name;$('student-avatar').textContent=(full_name[0]||'S').toUpperCase();$('profile-status').textContent='Profile saved successfully.';
       });
       $('profile-name').value=name;
-    }catch(err){location.replace('./login.html?reason=session');}
+      await loadAcademyLearning(user);
+    }catch(err){console.error('Academy dashboard:',err);const status=$('learning-status');if(status)status.textContent=err.message||'Unable to load learning data.';}
   }
   document.addEventListener('DOMContentLoaded',()=>{if(document.body.dataset.academyAuth==='login')initLogin();if(document.body.dataset.academyAuth==='dashboard')initDashboard();});
 })();
