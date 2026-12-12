@@ -78,10 +78,12 @@
     for(const result of [courseRes,enrolRes,lessonRes,progressRes])if(result.error)throw result.error;
     const courses=courseRes.data||[],enrolments=enrolRes.data||[],lessons=lessonRes.data||[],progress=progressRes.data||[];
     const enrolled=new Set(enrolments.map(x=>x.course_id)),done=new Set(progress.filter(x=>x.completed).map(x=>x.lesson_id));
-    const lessonCount=lessons.length,doneCount=done.size;
+    const enrolledLessonIds=new Set(lessons.filter(l=>enrolled.has(l.course_id)).map(l=>l.id));
+    const enrolledDone=[...done].filter(id=>enrolledLessonIds.has(id)).length;
+    const enrolledLessonCount=enrolledLessonIds.size;
     $('enrolled-count').textContent=String(enrolments.length);
-    $('completed-count').textContent=String(doneCount);
-    $('learning-progress').textContent=lessonCount?Math.round(doneCount/lessonCount*100)+'%':'0%';
+    $('completed-count').textContent=String(enrolledDone);
+    $('learning-progress').textContent=enrolledLessonCount?Math.round(enrolledDone/enrolledLessonCount*100)+'%':'0%';
     if(!courses.length){root.innerHTML='<p class="dash-muted">Courses are being prepared. Please check back soon.</p>';return;}
     root.innerHTML=courses.map(course=>{
       const courseLessons=lessons.filter(l=>l.course_id===course.id);
