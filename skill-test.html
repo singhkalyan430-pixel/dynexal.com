@@ -73,6 +73,7 @@ function start(){remaining=20*60;current=0;answers.fill(null);$("quiz").style.di
 $("prev").onclick=()=>{if(current>0){current--;render()}};$("next").onclick=()=>{if(answers[current]===null){alert("Please select an answer before continuing.");return}if(current===questions.length-1)submit();else{current++;render()}};$("restart").onclick=start;
 </script>
 <script src="script.js?v=20261211-global-nav5"></script>
+<link rel="stylesheet" href="/device-preview-fix.css?v=20261212-all-devices">
 <script id="dynexal-nav-href-fix">
 (function(){
   document.querySelectorAll('.dropdown-menu a').forEach(function(a){
@@ -82,5 +83,4 @@ $("prev").onclick=()=>{if(current>0){current--;render()}};$("next").onclick=()=>
   });
 })();
 </script>
-<link rel="stylesheet" href="/device-preview-fix.css?v=20261212-all-devices">
 </body></html>
