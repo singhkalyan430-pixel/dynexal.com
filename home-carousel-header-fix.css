@@ -137,3 +137,55 @@
     line-height:1.2!important;
   }
 }
+
+
+/* Desktop hero containment repair: keep every slide centered inside the viewport. */
+@media (min-width: 901px) {
+  html, body { max-width: 100%; overflow-x: hidden; }
+  html body .hero-showcase.hero-auto-slider {
+    position: relative !important; display: block !important; width: 100% !important;
+    max-width: 100% !important; min-height: 650px !important;
+    height: clamp(650px, calc(100vh - 255px), 760px) !important;
+    overflow: hidden !important; isolation: isolate;
+  }
+  html body .hero-showcase .hero-slider-track {
+    position: absolute !important; inset: 0 !important; width: 100% !important;
+    height: 100% !important; overflow: hidden !important;
+  }
+  html body .hero-showcase .hero-slide-full {
+    position: absolute !important; inset: 0 !important; width: 100% !important;
+    height: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+  }
+  html body .hero-showcase .hero-slide-full .hero-showcase-inner {
+    display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    align-items: center !important; gap: clamp(24px, 3.5vw, 56px) !important;
+    width: min(1320px, 92%) !important; max-width: 1320px !important;
+    min-height: 100% !important; height: 100% !important; margin-inline: auto !important;
+    padding: 32px 0 105px !important; box-sizing: border-box !important;
+  }
+  html body .hero-showcase .hero-slide-full .hero-copy {
+    position: relative !important; display: block !important; width: 100% !important;
+    max-width: 100% !important; min-width: 0 !important; padding: 0 !important;
+    margin: 0 !important; overflow-wrap: normal !important;
+  }
+  html body .hero-showcase .hero-slide-full .hero-copy h1 {
+    max-width: 100% !important; font-size: clamp(48px, 5vw, 72px) !important;
+    line-height: 1.02 !important; letter-spacing: -2.8px !important;
+    overflow-wrap: normal !important; word-break: normal !important;
+  }
+  html body .hero-showcase .hero-slide-full .hero-copy > p {
+    max-width: 620px !important; font-size: clamp(15px, 1.25vw, 18px) !important;
+    line-height: 1.55 !important;
+  }
+  html body .hero-showcase .hero-slide-full .hero-slide-visual,
+  html body .hero-showcase .hero-slide-full .hero-dashboard-preview {
+    display: block !important; position: relative !important; width: 100% !important;
+    max-width: 610px !important; min-width: 0 !important; margin: 0 0 0 auto !important;
+    box-sizing: border-box !important;
+  }
+  html body .hero-showcase .hero-slide-full .hero-slide-visual img,
+  html body .hero-showcase .hero-slide-full .hero-dashboard-preview img {
+    display: block !important; width: 100% !important; max-width: 100% !important;
+    height: auto !important; object-fit: contain !important;
+  }
+}
