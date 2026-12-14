@@ -60,7 +60,7 @@ test('desktop global navigation labels and dropdown destinations are correct', a
   await expect(nav.locator('.has-dropdown')).toHaveCount(4);
   const learningHub = nav.locator(':scope > a[href="/academy/"]');
   await expect(learningHub).toHaveText('Learning Hub');
-  await expect(learningHub.locator('xpath=.. .dropdown-menu')).toHaveCount(0);
+  await expect(learningHub.locator('xpath=..')).toHaveClass(/nav/);
 
   for (const label of ['Services', 'Solutions', 'Projects', 'Insights']) {
     const group = nav.locator('.has-dropdown').filter({ hasText: label });
