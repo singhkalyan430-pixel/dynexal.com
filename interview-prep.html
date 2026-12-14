@@ -34,8 +34,6 @@
 .interview-wrap{width:min(1180px,92%);margin:-38px auto 0;position:relative;z-index:4}
 .interview-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .product-card{background:#fff;border:1px solid #dce6f0;border-radius:22px;padding:30px;box-shadow:0 18px 45px rgba(19,46,74,.09)}
-.product-card.premium{border-color:#8dcaf2;box-shadow:0 22px 55px rgba(12,111,183,.14);position:relative;overflow:hidden}
-.product-card.premium:before{content:"PREMIUM";position:absolute;right:-43px;top:17px;transform:rotate(38deg);padding:7px 48px;background:#087fe9;color:#fff;font-size:10px;font-weight:900;letter-spacing:1.4px}
 .product-label{font-size:11px;font-weight:900;letter-spacing:1.3px;color:#087fe9}
 .product-card h2{font-size:30px;line-height:1.15;margin:8px 0 10px;color:#10233a}
 .product-card>p{color:#64748b;line-height:1.7;margin:0 0 18px}
@@ -44,7 +42,6 @@
 .product-cta{display:inline-flex;padding:12px 18px;border-radius:9px;font-weight:800;background:#087fe9;color:#fff}.product-card.free .product-cta{background:#0b9d59}
 .preview{padding:74px 0 0}.section-heading{text-align:center;max-width:760px;margin:0 auto 35px}.section-heading h2{font-size:38px;line-height:1.15;margin:0 0 10px;color:#10233a}.section-heading p{color:#64748b;line-height:1.7}
 .free-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.question{background:#fff;border:1px solid #e0e8f0;border-radius:16px;padding:20px}.question .num{font-size:10px;font-weight:900;color:#087fe9;letter-spacing:1px}.question h3{font-size:16px;line-height:1.45;margin:7px 0 9px;color:#13263d}.question p{font-size:13.5px;line-height:1.65;color:#64748b;margin:0}
-.premium-preview{margin-top:45px;padding:32px;border-radius:22px;background:linear-gradient(135deg,#071426,#0b2440);color:#fff;border:1px solid #1c4a70}.premium-preview h3{margin:0 0 9px;font-size:25px}.premium-preview p{color:#b9cbe0;line-height:1.7}.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.pill{padding:7px 10px;border-radius:999px;background:#112f4d;color:#a9d9ff;font-size:12px;border:1px solid #1f527a}
 .disclaimer{margin-top:30px;text-align:center;font-size:12px;color:#718198}
 html[data-theme="dark"] .interview-page{background:#07111f;color:#e7eef8}
 html[data-theme="dark"] .product-card,.interview-page .product-card{color:#142238}
@@ -54,8 +51,6 @@ html[data-theme="dark"] .section-heading h2{color:#f2f7ff}.section-heading p{col
 html[data-theme="dark"] .question{background:#0d1a2b;border-color:#203550}.question h3{color:#f2f7ff}.question p{color:#aebdd0}
 @media(max-width:800px){.interview-hero{padding:62px 0 70px}.interview-hero h1{letter-spacing:-2px}.interview-products,.free-grid{grid-template-columns:1fr}.interview-wrap{margin-top:-25px}.product-card{padding:23px}.preview{padding-top:55px}}
 
-.premium-pay-btn{border:0;cursor:pointer;font:inherit}
-.premium-pay-btn:disabled{opacity:.65;cursor:wait}
 .payment-note{margin-top:10px;font-size:12px;color:#718198}
 html[data-theme="dark"] .payment-note{color:#91a4bb}
 
@@ -91,8 +86,6 @@ html[data-theme="dark"] .payment-note{color:#91a4bb}
   
   
   
-  .pill-row{gap:6px!important}
-  .pill{font-size:11px!important;padding:6px 9px!important}
   .disclaimer{font-size:11px!important;line-height:1.5!important}
 }
 @media (max-width:560px){
@@ -143,7 +136,6 @@ html[data-theme="dark"] .interview-page .section-heading p,
 html[data-theme="dark"] .interview-page .question p{color:#aebdd0!important}
 html[data-theme="dark"] .interview-page .question h3{color:#f2f7ff!important}
 
-.premium-restore-btn{display:block;margin:10px 0 0;padding:0;border:0;background:transparent;color:#1769ff;font:600 12px/1.4 inherit;cursor:pointer;text-decoration:underline}.premium-restore-btn:hover{color:#0b58d6}.premium-restore-btn:disabled{opacity:.55;cursor:wait}.premium-restore-note{min-height:16px;margin:6px 0 0;color:#64748b;font-size:11px;line-height:1.45}.premium-restore-note.error{color:#b42318}.premium-restore-note.success{color:#087f5b}html[data-theme="dark"] .premium-restore-note{color:#aebdd0}html[data-theme="dark"] .premium-restore-note.error{color:#ffb4ab}html[data-theme="dark"] .premium-restore-note.success{color:#75e0bc}
 .skill-test-product{border-color:#8dcaf2;background:linear-gradient(180deg,#fff,#f5fbff)}
 @media(max-width:1000px){.interview-products{grid-template-columns:1fr 1fr}}
 @media(max-width:800px){.interview-products{grid-template-columns:1fr}}
@@ -184,109 +176,10 @@ html[data-theme="dark"] .interview-page .question h3{color:#f2f7ff!important}
 <article class="question"><div class="num">11 • JOB QUEUE</div><h3>When should a Job Queue be considered?</h3><p>Use background processing for scheduled synchronization, imports, exports and recurring work that should not block a user's session. Design for retries, logging and idempotency.</p></article>
 <article class="question"><div class="num">12 • SENIOR</div><h3>What does “production-ready” mean for a Business Central extension?</h3><p>Beyond working functionality, consider security, permissions, performance, testing, upgradeability, monitoring, deployment repeatability, migration and supportability.</p></article>
 </div>
-<a class="product-cta" href="#premium">Back to Premium Pack ↑</a></div><p class="disclaimer">Dynexal interview material is independently authored and paraphrased for learning and interview preparation. It is not official Microsoft exam material and does not reproduce an official exam question bank.
 </section>
 </main>
 <footer class="footer"><div class="container footer-wrap"><a class="logo" href="/index.html"><span class="logo-copy"><strong>Dynexal Technologies</strong><small>Learn | Build | Integrate | Grow</small></span></a><span><a href="/about.html">About</a> · <a href="/services.html">Services</a> · <a href="/portfolio.html">Portfolio</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/cookie-policy.html">Cookie Policy</a></span><nav class="footer-social" aria-label="Official social media"><a href="https://www.linkedin.com/search/results/companies/?keywords=Dynexal%20Technologies" target="_blank" rel="noopener noreferrer" aria-label="Find Dynexal Technologies on LinkedIn"><span aria-hidden="true">in</span> LinkedIn</a><a href="https://www.facebook.com/share/1FVCP2i81Y/" target="_blank" rel="noopener noreferrer" aria-label="Dynexal Technologies on Facebook"><span aria-hidden="true">f</span> Facebook</a></nav>
 <span>© 2026 Dynexal Technologies. All rights reserved. · Founded and operated by Zatin Singh · Noida, Uttar Pradesh, India · Online / Remote Services</span></div></footer>
 
-<style id="dynexal-exit-pro-style">
-.dynexal-exit-overlay{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(2,10,20,.72);backdrop-filter:blur(7px)}
-.dynexal-exit-overlay.active{display:flex;animation:dynexalFadeIn .2s ease}
-.dynexal-exit-card{position:relative;width:min(560px,100%);overflow:hidden;border:1px solid #2a587c;border-radius:24px;background:linear-gradient(145deg,#071a2d,#0b2945 58%,#061525);box-shadow:0 30px 90px rgba(0,0,0,.48);padding:34px;color:#fff}
-.dynexal-exit-card:before{content:"PRO INTERVIEW";position:absolute;right:-42px;top:18px;transform:rotate(35deg);padding:7px 48px;background:#119df4;color:#fff;font-size:9px;font-weight:900;letter-spacing:1.3px}
-.dynexal-exit-kicker{font-size:11px;font-weight:900;letter-spacing:1.7px;color:#5ec9ff;text-transform:uppercase}
-.dynexal-exit-card h2{font-size:clamp(28px,5vw,42px);line-height:1.08;margin:10px 0 12px;letter-spacing:-1px}
-.dynexal-exit-card p{color:#b8ccdf;line-height:1.7;margin:0 0 18px}
-.dynexal-exit-points{display:grid;gap:8px;margin:18px 0 24px;padding:0;list-style:none}
-.dynexal-exit-points li{color:#e3f2ff;font-size:13px}
-.dynexal-exit-points li:before{content:"✓";color:#58c8ff;font-weight:900;margin-right:9px}
-.dynexal-exit-actions{display:flex;gap:10px;flex-wrap:wrap}
-.dynexal-exit-primary,.dynexal-exit-secondary{border-radius:11px;padding:13px 18px;font-weight:900;cursor:pointer;text-decoration:none}
-.dynexal-exit-primary{border:0;background:linear-gradient(90deg,#118ff2,#11b8dc);color:#fff}
-.dynexal-exit-secondary{border:1px solid #315775;background:#0b2035;color:#cfe7f7}
-.dynexal-exit-close{position:absolute;top:14px;left:14px;width:34px;height:34px;border:1px solid #315775;border-radius:50%;background:#081a2c;color:#dff3ff;cursor:pointer;font-size:17px}
-.dynexal-exit-note{font-size:11px!important;color:#7894ad!important;margin:14px 0 0!important}
-@keyframes dynexalFadeIn{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
-@media(max-width:600px){
-  .dynexal-exit-card{padding:30px 20px 22px;border-radius:20px}
-  .dynexal-exit-card h2{font-size:29px;padding-right:28px}
-  .dynexal-exit-actions{display:grid;grid-template-columns:1fr}
-  .dynexal-exit-primary,.dynexal-exit-secondary{text-align:center;width:100%;box-sizing:border-box}
-}
-</style>
-<div class="dynexal-exit-overlay" id="dynexal-exit-overlay" aria-hidden="true">
-  <section class="dynexal-exit-card" role="dialog" aria-modal="true" aria-labelledby="dynexal-exit-title">
-    <button type="button" class="dynexal-exit-close" id="dynexal-exit-close" aria-label="Close">×</button>
-    <div class="dynexal-exit-kicker">DYNEXAL • PRO INTERVIEW PREP</div>
-    <h2 id="dynexal-exit-title">Before you go — prepare like a Pro.</h2>
-    <p>Don't leave your Business Central interview preparation unfinished. Get the <strong>Premium Interview Master</strong> with practical, senior-level questions designed around real AL development and project discussions.</p>
-    <ul class="dynexal-exit-points">
-      <li>100 professional Business Central interview questions</li>
-      <li>Definition, interview-ready answer & technical justification</li>
-      <li>Practical project examples + senior follow-up questions</li>
-      <li>One-time access for <strong>₹499</strong></li>
-    </ul>
-    <div class="dynexal-exit-actions">
-      <a class="dynexal-exit-primary" href="#premium" id="dynexal-exit-cta">Continue to Premium — ₹499 →</a>
-      <button class="dynexal-exit-secondary" type="button" id="dynexal-exit-later">Maybe later</button>
-    </div>
-    <p class="dynexal-exit-note">You can close this message anytime. No payment is taken until you choose the Premium checkout.</p>
-  </section>
-</div>
-<script id="dynexal-exit-pro-script">
-(function(){
-  const overlay=document.getElementById('dynexal-exit-overlay');
-  const closeBtn=document.getElementById('dynexal-exit-close');
-  const laterBtn=document.getElementById('dynexal-exit-later');
-  const cta=document.getElementById('dynexal-exit-cta');
-  if(!overlay)return;
-
-  const STORAGE_KEY='dynexal_exit_pro_seen_v1';
-  const hasPremium=()=>{
-    try{return !!(localStorage.getItem('dynexal_premium_review_token')||localStorage.getItem('dynexal_premium_payment_id'));}catch(e){return false;}
-  };
-  let shown=false;
-  const close=()=>{
-    overlay.classList.remove('active');
-    overlay.setAttribute('aria-hidden','true');
-    document.documentElement.style.overflow='';
-  };
-  const show=()=>{
-    if(shown||hasPremium())return;
-    try{
-      const last=Number(localStorage.getItem(STORAGE_KEY)||0);
-      if(last && Date.now()-last < 7*24*60*60*1000)return;
-      localStorage.setItem(STORAGE_KEY,String(Date.now()));
-    }catch(e){}
-    shown=true;
-    overlay.classList.add('active');
-    overlay.setAttribute('aria-hidden','false');
-    document.documentElement.style.overflow='hidden';
-    if(typeof window.dynexalTrack==='function')window.dynexalTrack('premium_exit_offer_shown',{page_path:location.pathname});
-  };
-
-  closeBtn?.addEventListener('click',close);
-  laterBtn?.addEventListener('click',()=>{
-    if(typeof window.dynexalTrack==='function')window.dynexalTrack('premium_exit_offer_dismissed',{page_path:location.pathname});
-    close();
-  });
-  cta?.addEventListener('click',()=>{
-    if(typeof window.dynexalTrack==='function')window.dynexalTrack('premium_exit_offer_clicked',{page_path:location.pathname});
-    close();
-  });
-  overlay.addEventListener('click',e=>{if(e.target===overlay)close();});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&shown)close();});
-
-  // Desktop: show when the pointer is about to leave the page.
-  document.addEventListener('mouseout',e=>{
-    if(window.innerWidth<=700)return;
-    if(e.clientY<=5 && e.relatedTarget===null)show();
-  });
-
-  // Mobile: use a short engagement threshold rather than relying on mouse exit.
-  if(window.innerWidth<=700){
-    setTimeout(()=>{ if(document.visibilityState==='visible') show(); },45000);
-  }
-})();
-</script>
+</body>
+</html>
