@@ -48,3 +48,5 @@
 @media(max-width:760px){.learning-grid{grid-template-columns:1fr}.dash-wrap{margin-top:22px}.dash-welcome{border-radius:16px}}
 @media(max-width:560px){.academy-hero h1{letter-spacing:-2px}.academy-card{min-height:0}.academy-path article{padding:22px}}
 @media(prefers-reduced-motion:reduce){.academy-card,.academy-actions a,.learning-card{transition:none}.academy-card:hover,.academy-actions a:hover,.learning-card:hover{transform:none}}
+
+.dash-courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:18px}.dash-course{padding:18px;border:1px solid #e0e9f1;border-radius:13px;background:#f9fbfd}.dash-course b{display:block;color:#173b59;font-size:14px}.dash-course span{display:block;margin-top:7px;color:#71859a;font-size:12px;line-height:1.5}.dash-course a{display:inline-block;margin-top:13px;color:#087fc8;text-decoration:none;font-size:12px;font-weight:850}@media(max-width:760px){.dash-courses{grid-template-columns:1fr}}
