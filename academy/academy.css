@@ -118,7 +118,7 @@
 
 /* Live course library controls */
 .portal-course-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:-5px 0 17px}
-.portal-course-toolbar button{padding:8px 13px;border:1px solid #dce7ef;border-radius:999px;background:#fff;color:#647b90;font:700 10px inherit;cursor:pointer}
+.portal-course-toolbar button{padding:8px 13px;border:1px solid #dce7ef;border-radius:999px;background:#fff;color:#647b90;font:inherit;font-size:10px;font-weight:700;cursor:pointer}
 .portal-course-toolbar button:hover,.portal-course-toolbar button.is-active{border-color:#087fc8;background:#eaf6fd;color:#087fc8}
 .portal-catalog-loading,.portal-catalog-empty{grid-column:1/-1;padding:28px;border:1px dashed #cbdce9;border-radius:14px;background:#fff;color:#71869a;text-align:center;font-size:12px}
 .portal-course-card .portal-course-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
