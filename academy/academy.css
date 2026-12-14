@@ -1,43 +1,50 @@
-/* Dynexal Academy — independent learning division, same parent brand */
-.academy-page{background:#f5f8fc;color:#13263d;min-height:100vh}
-.academy-hero{position:relative;overflow:hidden;padding:76px 0 82px;background:radial-gradient(circle at 80% 25%,rgba(20,163,255,.22),transparent 34%),linear-gradient(130deg,#041225,#092541 68%,#0b3153);color:#fff}
-.academy-hero .container{position:relative;z-index:1}
-.academy-kicker{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid rgba(121,194,255,.35);border-radius:999px;background:rgba(7,35,62,.7);color:#a8dcff;font-size:11px;font-weight:850;letter-spacing:1.4px}
-.academy-hero h1{max-width:900px;margin:22px 0 18px;font-size:clamp(42px,6vw,76px);line-height:1.02;letter-spacing:-3px}
-.academy-hero h1 span{color:#13a8ff}
-.academy-hero p{max-width:760px;margin:0;color:#c4d5e7;font-size:18px;line-height:1.7}
-.academy-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.academy-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 19px;border-radius:10px;font-weight:800}
-.academy-actions .primary{background:#0b9cf0;color:#fff;box-shadow:0 12px 30px rgba(0,145,245,.2)}
-.academy-actions .secondary{border:1px solid rgba(185,216,244,.45);color:#fff;background:rgba(255,255,255,.04)}
-.academy-container{width:min(1160px,92%);margin:0 auto}
-.academy-section{padding:68px 0}
-.academy-section.alt{background:#fff;border-block:1px solid #e5edf5}
-.academy-section-heading{max-width:760px;margin-bottom:30px}
-.academy-section-heading .eyebrow{color:#087fca;font-size:11px;font-weight:900;letter-spacing:1.5px}
-.academy-section-heading h2{margin:8px 0 10px;color:#122941;font-size:clamp(28px,4vw,42px);line-height:1.12;letter-spacing:-1.2px}
-.academy-section-heading p{margin:0;color:#64758a;font-size:16px;line-height:1.7}
-.academy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.academy-card{display:flex;flex-direction:column;min-width:0;min-height:260px;padding:25px;border:1px solid #dce6f0;border-radius:18px;background:#fff;box-shadow:0 12px 32px rgba(17,43,70,.055);transition:transform .2s ease,box-shadow .2s ease}
-.academy-card:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(17,43,70,.1)}
-.academy-card .icon{display:grid;place-items:center;width:48px;height:48px;margin-bottom:20px;border-radius:13px;background:#e9f5ff;color:#087fca;font-size:17px;font-weight:900}
-.academy-card .tag{color:#0a83ce;font-size:10px;font-weight:900;letter-spacing:1.2px}
-.academy-card h3{margin:8px 0 9px;color:#142b43;font-size:21px;line-height:1.25}
-.academy-card p{margin:0 0 20px;color:#66788d;font-size:14px;line-height:1.65}
-.academy-card a{margin-top:auto;color:#087fca;font-size:14px;font-weight:850}
-.academy-card.dark{border-color:#1a4669;background:linear-gradient(145deg,#07192d,#0d3152);box-shadow:0 16px 35px rgba(4,23,42,.12)}
-.academy-card.dark h3{color:#fff}.academy-card.dark p{color:#b8cce0}.academy-card.dark .icon{background:#123b5d;color:#68caff}
-.academy-note{display:flex;align-items:flex-start;gap:13px;margin-top:24px;padding:17px 19px;border:1px solid #dce8f2;border-radius:13px;background:#f8fbff;color:#61758b;font-size:13px;line-height:1.6}
-.academy-note strong{color:#24415d}
-.academy-path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.academy-path article{padding:22px;border-radius:15px;background:#f6f9fc;border:1px solid #e0e9f2}
-.academy-path b{display:block;color:#0a83ce;font-size:11px;letter-spacing:1px}
-.academy-path h3{margin:8px 0;color:#17324c;font-size:18px}
-.academy-path p{margin:0;color:#687b90;font-size:13px;line-height:1.6}
-.academy-bottom-cta{padding:40px;border-radius:22px;background:linear-gradient(130deg,#07172a,#0d3457);color:#fff}
-.academy-bottom-cta h2{margin:0 0 10px;font-size:clamp(25px,4vw,36px);letter-spacing:-1px}
-.academy-bottom-cta p{max-width:680px;margin:0;color:#b9cce0;line-height:1.7}
-.academy-bottom-cta a{display:inline-flex;margin-top:20px;padding:12px 18px;border-radius:9px;background:#0b9cf0;color:#fff;font-weight:850}
-@media(max-width:900px){.academy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.academy-path{grid-template-columns:1fr}.academy-hero{padding:60px 0 68px}}
-@media(max-width:560px){.academy-hero{padding:48px 0 55px}.academy-hero h1{font-size:clamp(36px,10vw,48px);letter-spacing:-1.8px}.academy-hero p{font-size:15px}.academy-actions{display:grid;grid-template-columns:1fr}.academy-actions a{width:100%}.academy-section{padding:48px 0}.academy-grid{grid-template-columns:1fr}.academy-card{min-height:0;padding:21px}.academy-bottom-cta{padding:25px 21px}}
-@media(prefers-reduced-motion:reduce){.academy-card{transition:none}.academy-card:hover{transform:none}}
+/* Dynexal Academy — refreshed experience, December 2026 */
+:root{--academy-ink:#10243b;--academy-muted:#62758a;--academy-blue:#087fca;--academy-cyan:#24b7f2;--academy-line:#dce7f1;--academy-surface:#f4f8fc}
+.academy-page{background:var(--academy-surface);color:var(--academy-ink)}
+.academy-hero{isolation:isolate;padding:clamp(64px,8vw,112px) 0 90px;background:radial-gradient(ellipse at 82% 20%,rgba(26,164,238,.26),transparent 34%),radial-gradient(ellipse at 8% 100%,rgba(28,104,171,.24),transparent 38%),linear-gradient(125deg,#061329 0%,#092846 55%,#0a3558 100%)}
+.academy-hero:after{content:"";position:absolute;z-index:-1;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(90deg,transparent,#000 45%,#000)}
+.academy-hero .academy-container{position:relative;z-index:1}
+.academy-hero h1{max-width:850px;font-size:clamp(46px,7vw,82px);line-height:.99;letter-spacing:-3.6px;margin:25px 0 20px}
+.academy-hero h1 span{background:linear-gradient(90deg,#2cb8ff,#8be1ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.academy-hero p{max-width:700px;font-size:clamp(16px,1.6vw,19px);line-height:1.75}
+.academy-kicker{backdrop-filter:blur(8px)}
+.academy-actions{gap:13px}
+.academy-actions a{min-height:50px;padding:13px 21px;transition:transform .18s ease,background .18s ease}
+.academy-actions a:hover{transform:translateY(-2px)}
+.academy-actions .primary{background:linear-gradient(100deg,#0788d8,#12a9ef);box-shadow:0 12px 30px rgba(0,145,245,.25)}
+.academy-section{padding:clamp(52px,6vw,78px) 0}
+.academy-section-heading{margin-bottom:34px}
+.academy-section-heading h2{font-size:clamp(30px,4vw,44px);letter-spacing:-1.5px}
+.academy-grid{gap:20px}
+.academy-card{position:relative;overflow:hidden;min-height:275px;padding:27px;border-radius:19px;box-shadow:0 8px 24px rgba(16,43,70,.045);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.academy-card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#0787d2,#3bc5ed);opacity:0;transition:opacity .2s}
+.academy-card:hover{transform:translateY(-5px);border-color:#b8d7ec;box-shadow:0 20px 42px rgba(16,43,70,.1)}
+.academy-card:hover:before{opacity:1}
+.academy-card .icon{width:50px;height:50px;border-radius:15px;background:linear-gradient(145deg,#eaf6ff,#d9efff);box-shadow:inset 0 0 0 1px #cde7f8}
+.academy-card h3{font-size:21px;letter-spacing:-.4px}
+.academy-card.dark{background:radial-gradient(circle at 100% 0,rgba(24,150,220,.2),transparent 42%),linear-gradient(145deg,#07192d,#0d3152)}
+.academy-path{gap:20px}
+.academy-path article{position:relative;padding:26px;border-radius:17px;background:#fff;box-shadow:0 8px 24px rgba(16,43,70,.045)}
+.academy-path article:before{content:"";display:block;width:34px;height:3px;margin-bottom:19px;border-radius:5px;background:linear-gradient(90deg,#0787d2,#3bc5ed)}
+.academy-note{background:#f5faff}
+.academy-bottom-cta{position:relative;overflow:hidden;padding:clamp(28px,5vw,48px);background:radial-gradient(circle at 90% 0,rgba(25,158,226,.23),transparent 34%),linear-gradient(120deg,#06172b,#0b3457);box-shadow:0 18px 42px rgba(4,23,42,.13)}
+.academy-bottom-cta a{background:linear-gradient(100deg,#0788d8,#12a9ef)}
+/* Student dashboard */
+.academy-dashboard{min-height:100vh;background:#f3f7fb;color:#142d45}
+.dash-top{position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 5px 18px rgba(4,20,37,.12)}
+.dash-wrap{width:min(1180px,92%);margin:34px auto 70px}
+.dash-welcome{position:relative;overflow:hidden;padding:clamp(24px,4vw,36px);background:radial-gradient(circle at 88% 12%,rgba(32,172,234,.24),transparent 32%),linear-gradient(120deg,#07182c,#0d385d);box-shadow:0 18px 40px rgba(6,29,51,.13)}
+.dash-welcome h1{letter-spacing:-1px}
+.dash-panel{border-color:#e1eaf2;border-radius:18px;box-shadow:0 10px 30px rgba(18,46,74,.045)}
+.dash-stat strong{font-size:27px}
+.learning-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.learning-card{border-radius:16px;box-shadow:0 7px 20px rgba(18,46,74,.035);transition:transform .2s,border-color .2s,box-shadow .2s}
+.learning-card:hover{transform:translateY(-3px);border-color:#bfd9eb;box-shadow:0 14px 28px rgba(18,46,74,.08)}
+.learning-card h3{letter-spacing:-.35px}
+.learning-progress{height:8px}
+.learning-enrol{background:linear-gradient(100deg,#087fc8,#12a5e8)}
+#learning-status{min-height:20px;color:#0b8060;font-size:12px;margin-top:12px}
+.dash-empty{padding:30px;border:1px dashed #c9d9e7;border-radius:14px;background:#f8fbfe;color:#6b7e91;text-align:center}
+@media(max-width:760px){.learning-grid{grid-template-columns:1fr}.dash-wrap{margin-top:22px}.dash-welcome{border-radius:16px}}
+@media(max-width:560px){.academy-hero h1{letter-spacing:-2px}.academy-card{min-height:0}.academy-path article{padding:22px}}
+@media(prefers-reduced-motion:reduce){.academy-card,.academy-actions a,.learning-card{transition:none}.academy-card:hover,.academy-actions a:hover,.learning-card:hover{transform:none}}
