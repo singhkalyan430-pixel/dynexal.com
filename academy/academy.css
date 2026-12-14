@@ -100,3 +100,17 @@
 @media(max-width:1100px){.portal-course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portal-welcome-visual{margin-right:0;transform:scale(.85)}.portal-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.portal-sidebar{transform:translateX(-102%);box-shadow:18px 0 45px #06172c35}.portal-sidebar.is-open{transform:translateX(0)}.portal-main{margin-left:0}.portal-menu-toggle{display:grid;place-items:center}.portal-topbar{height:66px;padding:0 17px}.portal-content{padding:18px 16px 20px}.portal-top-link{display:none}.portal-welcome{min-height:0;padding:28px 22px}.portal-welcome-visual{position:absolute;right:-75px;bottom:-70px;opacity:.28;transform:scale(.9)}.portal-welcome-copy{max-width:100%}.portal-welcome h1{font-size:39px}.portal-welcome-copy>p{max-width:490px}.portal-course-grid,.portal-path-grid{grid-template-columns:1fr 1fr}.portal-stats{margin-bottom:35px}.portal-cta{align-items:flex-start;flex-direction:column}}
 @media(max-width:500px){.portal-profile{padding-right:5px}.portal-profile>span:last-child{display:none}.portal-welcome h1{font-size:34px;letter-spacing:-1.7px}.portal-welcome{padding:25px 19px}.portal-hero-actions{gap:8px}.portal-btn-primary,.portal-btn-ghost{padding:0 12px;font-size:10px}.portal-stats{gap:8px}.portal-stats>div{padding:10px;grid-template-columns:31px 1fr}.portal-stat-icon{width:30px;height:30px}.portal-stats b{font-size:9px}.portal-stats small{font-size:8px}.portal-section-head{align-items:flex-start;flex-direction:column}.portal-course-grid,.portal-path-grid{grid-template-columns:1fr}.portal-course-card{min-height:0}.portal-course-card p{min-height:0}.portal-cta{padding:22px}.portal-footer{gap:12px}.portal-footer span{flex-basis:100%}}
+
+
+/* Dynexal Academy / Learning Hub brand system */
+.portal-brand{gap:11px;padding-bottom:29px}
+.portal-brand-mark{position:relative;width:42px;height:42px;border-radius:13px;font-size:0;background:linear-gradient(145deg,#16b6ef,#145b9e);box-shadow:0 8px 22px #078bca55}
+.portal-brand-mark:before{content:"D";font-size:22px;font-weight:950;letter-spacing:-2px;color:#fff}
+.portal-brand b{font-size:12px;letter-spacing:1.05px;white-space:nowrap}
+.portal-brand small{font-size:8px;letter-spacing:2.5px;color:#65d0fa}
+.portal-top-left>div{gap:4px}
+.portal-top-left b{font-size:16px;letter-spacing:-.25px}
+.portal-breadcrumb{color:#0789c9;letter-spacing:1.65px}
+.portal-footer{align-items:center}
+.portal-profile:hover,.portal-top-link:hover,.portal-footer a:hover{color:#0789c9}
+@media(max-width:760px){.portal-brand{padding-bottom:25px}}
