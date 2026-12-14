@@ -2,7 +2,7 @@ import { test, expect } from 'playwright/test';
 
 const BASE = process.env.SMOKE_BASE_URL || 'https://dynexal.com';
 // Assert the production site is using the current cache-busted global navigation runtime.
-const TOP_LEVEL_NAV = ['Home', 'Services', 'Solutions', 'Projects', 'Insights', 'Academy', 'About', 'Contact'];
+const TOP_LEVEL_NAV = ['Home', 'Services', 'Solutions', 'Projects', 'Insights', 'Learning Hub', 'About', 'Contact'];
 
 async function sitemapUrls(request) {
   const response = await request.get(`${BASE}/sitemap.xml`);
@@ -57,9 +57,12 @@ test('desktop global navigation labels and dropdown destinations are correct', a
   const nav = page.locator('.site-header .nav');
   await expect(nav).toBeVisible();
   await expect(nav.locator(':scope > a, :scope > div > a')).toHaveText(TOP_LEVEL_NAV);
-  await expect(nav.locator('.has-dropdown')).toHaveCount(5);
+  await expect(nav.locator('.has-dropdown')).toHaveCount(4);
+  const learningHub = nav.locator(':scope > a[href="/academy/"]');
+  await expect(learningHub).toHaveText('Learning Hub');
+  await expect(learningHub.locator('xpath=.. .dropdown-menu')).toHaveCount(0);
 
-  for (const label of ['Services', 'Solutions', 'Projects', 'Insights', 'Academy']) {
+  for (const label of ['Services', 'Solutions', 'Projects', 'Insights']) {
     const group = nav.locator('.has-dropdown').filter({ hasText: label });
     const trigger = group.locator(':scope > a');
     await trigger.hover();
