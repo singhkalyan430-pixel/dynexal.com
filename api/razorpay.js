@@ -232,14 +232,8 @@ export default async function handler(req, res) {
     const action = String(body?.action || "create").trim();
 
     if (action === "create") {
-      const order = await createOrder();
-      return res.status(200).json({
-        keyId,
-        orderId: order.id,
-        amount: order.amount,
-        currency: order.currency,
-        name: PRODUCT_NAME,
-        mode: "live"
+      return res.status(410).json({
+        error: "Dynexal Interview Master sales are temporarily paused. Free interview preparation remains available."
       });
     }
 
