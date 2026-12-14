@@ -9,9 +9,43 @@
 <style>
 .module-page{max-width:1240px;margin:auto}.module-hero{padding:38px 0 30px}.module-hero h1{font-size:clamp(34px,5vw,56px);line-height:1.08;letter-spacing:-1.8px;margin:12px 0}.module-hero h1 em{color:#087fca;font-style:normal}.module-hero p{max-width:850px;color:#62758a;font-size:17px;line-height:1.75}.module-search{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}.module-search input{flex:1;min-width:230px;padding:14px 16px;border:1px solid #d5e0ea;border-radius:12px;font:inherit}.module-search input:focus{outline:3px solid #087fca22;border-color:#087fca}.module-count{color:#62758a;font-size:13px;margin:0 0 18px}.module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:22px 0 40px}.module-jump{display:block;text-decoration:none;background:#fff;border:1px solid #dce7f1;border-radius:14px;padding:17px;color:#10243b;transition:.18s}.module-jump:hover{border-color:#087fca;transform:translateY(-2px)}.module-jump b{display:block;margin-bottom:5px}.module-jump small{color:#62758a;line-height:1.5}.module-section{scroll-margin-top:25px;background:#fff;border:1px solid #dce7f1;border-radius:18px;padding:clamp(18px,3vw,30px);margin:18px 0;box-shadow:0 8px 24px #102b4608}.module-heading{display:flex;align-items:flex-start;gap:15px}.module-number{flex:0 0 42px;height:42px;border-radius:12px;background:#eaf6ff;color:#087fca;display:grid;place-items:center;font-weight:900}.module-heading h2{font-size:25px;margin:0 0 6px}.module-heading p{margin:0;color:#62758a;line-height:1.65}.module-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}.topic{border:1px solid #e3ebf2;border-radius:12px;padding:16px;background:#fbfdff}.topic h3{font-size:16px;margin:0 0 8px;color:#10243b}.topic p{font-size:14px;line-height:1.65;color:#52667b;margin:0 0 10px}.example{background:#eef7fc;border-left:3px solid #0787d2;padding:11px 13px;border-radius:0 9px 9px 0;font-size:13px;line-height:1.6;color:#29445c}.example b{color:#087fca}.module-note{margin-top:16px;padding:14px 16px;border-radius:11px;background:#f3f6fa;color:#52667b;font-size:13px;line-height:1.65}.module-note strong{color:#10243b}.module-empty{display:none;padding:22px;color:#62758a;background:#fff;border-radius:12px}.module-section[hidden],.module-jump[hidden]{display:none!important}.module-footer-cta{padding:28px;border-radius:18px;background:linear-gradient(120deg,#07192d,#0d3152);color:white;margin:30px 0}.module-footer-cta p{color:#c6d8e8;line-height:1.7}.module-footer-cta a{color:#8be1ff;font-weight:800}
 @media(max-width:900px){.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.module-grid,.module-topics{grid-template-columns:1fr}.module-heading h2{font-size:21px}.module-hero{padding-top:22px}}
+
+/* Expandable Business Central module navigation */
+.portal-nav-group{min-width:0}
+.portal-nav-toggle{width:100%;display:flex;align-items:center;gap:13px;padding:12px 13px;border:1px solid #1e5278;border-radius:10px;background:linear-gradient(90deg,#123c60,#102c48);color:#fff;text-align:left;font:inherit;font-size:12px;font-weight:800;cursor:pointer;box-shadow:inset 3px 0 #27b8f1}
+.portal-nav-icon{width:19px;flex:0 0 19px;text-align:center;color:#47c6fa;font-size:17px}
+.portal-nav-toggle-label{flex:1}
+.portal-nav-chevron{color:#8fb5d2;font-size:17px;transition:transform .2s ease}
+.portal-nav-toggle[aria-expanded="true"] .portal-nav-chevron{transform:rotate(180deg)}
+.portal-submenu{display:grid;gap:3px;margin:6px 0 5px 14px;padding:5px 0 5px 12px;border-left:1px solid #285271;max-height:42vh;overflow-y:auto;overscroll-behavior:contain}
+.portal-submenu[hidden]{display:none}
+.portal-submenu a{display:block;padding:8px 9px;border:1px solid transparent;border-radius:7px;color:#9fb8cd;text-decoration:none;font-size:10px;font-weight:650;line-height:1.35}
+.portal-submenu a:hover,.portal-submenu a:focus-visible{background:#123653;border-color:#245477;color:#fff;outline:none}
+@media(max-width:760px){.portal-submenu{max-height:34vh}.portal-nav-toggle{font-size:12px}}
 </style></head>
 <body class="academy-portal academy-course-page"><div class="portal-shell">
-<aside class="portal-sidebar"><a class="portal-brand" href="../index.html"><span class="portal-brand-mark">D</span><span><b>DYNEXAL ACADEMY</b><small>LEARNING HUB</small></span></a><div class="portal-nav-label">LEARNING SPACE</div><nav class="portal-nav"><a href="./index.html"><span>⌂</span> Learning Hub</a><a class="active" href="./modules.html"><span>▦</span> All BC Modules</a><a href="./index.html#courses"><span>⌁</span> Course Library</a><a href="./dashboard.html"><span>◷</span> My Learning</a><div class="portal-nav-label">CAREER DEVELOPMENT</div><a href="../interview-prep.html"><span>✧</span> Interview Prep</a><a href="../skill-test.html"><span>✓</span> Skill Assessment</a><a href="../tutorials.html"><span>▤</span> Tutorials & Resources</a></nav><div class="portal-sidebar-bottom"><div class="portal-help-card"><span class="portal-help-icon">?</span><b>Need a learning guide?</b><p>Explore practical tutorials and guided learning resources.</p><a href="../contact.html">Get in touch →</a></div><a class="portal-back" href="./index.html">← Back to Learning Hub</a></div></aside>
+<aside class="portal-sidebar"><a class="portal-brand" href="../index.html"><span class="portal-brand-mark">D</span><span><b>DYNEXAL ACADEMY</b><small>LEARNING HUB</small></span></a><div class="portal-nav-label">LEARNING SPACE</div><nav class="portal-nav"><a href="./index.html"><span>⌂</span> Learning Hub</a><div class="portal-nav-group portal-nav-group-active">
+<button class="portal-nav-toggle" type="button" id="bc-modules-toggle" aria-expanded="false" aria-controls="bc-modules-submenu"><span class="portal-nav-icon">▦</span><span class="portal-nav-toggle-label">All BC Modules</span><span class="portal-nav-chevron">⌄</span></button>
+<div class="portal-submenu" id="bc-modules-submenu" hidden>
+<a href="#finance">01 · Finance Management</a>
+<a href="#sales">02 · Sales & Receivables</a>
+<a href="#purchasing">03 · Purchasing & Payables</a>
+<a href="#inventory">04 · Inventory Management</a>
+<a href="#warehouse">05 · Warehouse Management</a>
+<a href="#manufacturing">06 · Manufacturing</a>
+<a href="#planning">07 · Planning & Replenishment</a>
+<a href="#projects">08 · Jobs / Project Management</a>
+<a href="#service">09 · Service Management</a>
+<a href="#assets">10 · Fixed Assets</a>
+<a href="#cash">11 · Cash & Bank Management</a>
+<a href="#resources">12 · Resources</a>
+<a href="#crm">13 · Contacts & Relationship Management</a>
+<a href="#approvals">14 · Workflows & Approvals</a>
+<a href="#reporting">15 · Reporting & Analysis</a>
+<a href="#security">16 · Users, Roles & Security</a>
+<a href="#admin">17 · Setup & Administration</a>
+<a href="#development">18 · AL Development & Extensibility</a>
+</div></div><a href="./index.html#courses"><span>⌁</span> Course Library</a><a href="./dashboard.html"><span>◷</span> My Learning</a><div class="portal-nav-label">CAREER DEVELOPMENT</div><a href="../interview-prep.html"><span>✧</span> Interview Prep</a><a href="../skill-test.html"><span>✓</span> Skill Assessment</a><a href="../tutorials.html"><span>▤</span> Tutorials & Resources</a></nav><div class="portal-sidebar-bottom"><div class="portal-help-card"><span class="portal-help-icon">?</span><b>Need a learning guide?</b><p>Explore practical tutorials and guided learning resources.</p><a href="../contact.html">Get in touch →</a></div><a class="portal-back" href="./index.html">← Back to Learning Hub</a></div></aside>
 <div class="portal-main"><header class="portal-topbar"><div class="portal-top-left"><a class="portal-top-link" href="./index.html">← Learning Hub</a><div><span class="portal-breadcrumb">BUSINESS CENTRAL KNOWLEDGE BASE</span><b>All Modules & Topics</b></div></div><div class="portal-top-right"><a class="portal-profile" href="./login.html"><span class="portal-avatar">S</span><span><b>Student Portal</b><small>Optional sign in</small></span></a></div></header>
 <main class="portal-content module-page"><nav class="academy-public-breadcrumb" aria-label="Breadcrumb"><a href="./index.html">Learning Hub</a><span>›</span><span>All Business Central Modules</span></nav>
 <section class="module-hero"><span class="portal-eyebrow"><i></i> COMPLETE BUSINESS CENTRAL LEARNING MAP</span><h1>Explore every major <em>Business Central module.</em></h1><p>Learn how a business works from finance and sales to purchasing, inventory, warehousing, manufacturing and service. Each topic explains the concept in simple language, shows where it is used in a real company and gives you a practical example. Developer notes connect the functional process with AL where relevant.</p><div class="portal-hero-actions"><a class="portal-btn-primary" href="#module-directory">Browse modules <span>→</span></a><a class="portal-btn-ghost" href="./index.html#courses">Explore guided courses</a></div></section>
@@ -172,5 +206,22 @@
 <section class="module-footer-cta"><h2>Learn one business process at a time.</h2><p>Start with the module closest to your role. Follow its topics in order, try the examples in a sandbox and connect the process to the underlying Business Central records. Module availability and exact screens can vary by version, localization, licensing and enabled features.</p><a href="./index.html#courses">Explore guided learning courses →</a></section>
 <footer class="portal-footer"><span>© 2026 Dynexal Academy · Learning Hub by Dynexal Technologies</span><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></footer></main></div></div>
 <script>
+
+const modulesToggle=document.getElementById('bc-modules-toggle');
+const modulesSubmenu=document.getElementById('bc-modules-submenu');
+if(modulesToggle&&modulesSubmenu){
+  modulesToggle.addEventListener('click',()=>{
+    const expanded=modulesToggle.getAttribute('aria-expanded')==='true';
+    modulesToggle.setAttribute('aria-expanded',String(!expanded));
+    modulesSubmenu.hidden=expanded;
+  });
+  modulesSubmenu.querySelectorAll('a').forEach(link=>{
+    link.addEventListener('click',()=>{
+      modulesToggle.setAttribute('aria-expanded','false');
+      modulesSubmenu.hidden=true;
+    });
+  });
+}
+
 (function(){const input=document.getElementById('module-search'),sections=[...document.querySelectorAll('.module-section')],jumps=[...document.querySelectorAll('.module-jump')],count=document.getElementById('module-count'),empty=document.getElementById('module-empty');function filter(){const q=(input.value||'').trim().toLowerCase();let shown=0;sections.forEach((s,i)=>{const hit=!q||(s.innerText+' '+(s.dataset.search||'')).toLowerCase().includes(q);s.hidden=!hit;if(hit)shown++;jumps[i].hidden=!hit;});count.textContent=q?shown+' matching modules · search also checks topic descriptions and examples':'18 learning areas · select a module to explore its topics';empty.style.display=shown?'none':'block';}input.addEventListener('input',filter);})();
 </script></body></html>
