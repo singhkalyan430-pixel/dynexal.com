@@ -38,7 +38,8 @@
 </section>
 <section class="portal-stats" aria-label="Academy highlights"><div><span class="portal-stat-icon">▤</span><b>Structured learning</b><small>Topic-based resources</small></div><div><span class="portal-stat-icon">⌘</span><b>Developer focused</b><small>Business Central & AL</small></div><div><span class="portal-stat-icon">↗</span><b>Career preparation</b><small>Build job-ready skills</small></div><div><span class="portal-stat-icon">◎</span><b>Learn at your pace</b><small>Explore anytime</small></div></section>
 <section class="portal-section" id="courses"><div class="portal-section-head"><div><span class="portal-eyebrow dark">EXPLORE THE LIBRARY</span><h2>Learning <em>that moves you forward.</em></h2><p>Choose a topic and start building practical knowledge.</p></div><a href="../tutorials.html" class="portal-view-all">View all resources →</a></div>
-<div class="portal-course-grid">
+<div class="portal-course-toolbar" id="course-level-filters" aria-label="Filter courses by level"><button type="button" class="is-active" data-course-level="all">All levels</button><button type="button" data-course-level="Beginner">Beginner</button><button type="button" data-course-level="Intermediate">Intermediate</button><button type="button" data-course-level="Advanced">Advanced</button></div>
+<div class="portal-course-grid" id="academy-course-grid" aria-live="polite"><div class="portal-catalog-loading">Loading published learning tracks…</div>
 <article class="portal-course-card"><div class="portal-course-icon blue">AL</div><span class="portal-course-tag">CORE DEVELOPMENT</span><h3>Business Central & AL</h3><p>Tables, pages, codeunits, reports, extensions, events and AL development patterns.</p><a href="../tutorials.html">Explore tutorials <b>→</b></a></article>
 <article class="portal-course-card"><div class="portal-course-icon violet">API</div><span class="portal-course-tag">CONNECTED SYSTEMS</span><h3>APIs & Integrations</h3><p>API pages, authentication, JSON, webhooks and integration architecture.</p><a href="../api-integration.html">Explore integrations <b>→</b></a></article>
 <article class="portal-course-card"><div class="portal-course-icon amber">RD</div><span class="portal-course-tag">REPORTING & DATA</span><h3>Reports & RDLC</h3><p>Report datasets, layouts, grouping, expressions and troubleshooting.</p><a href="../rdlc-reporting.html">Explore reporting <b>→</b></a></article>
@@ -50,6 +51,8 @@
 <section class="portal-cta"><div><span class="portal-eyebrow">YOUR NEXT STEP STARTS HERE</span><h2>Make progress on your learning journey.</h2><p>Sign in to your student space to access your learning dashboard and supported course progress features.</p></div><a href="./login.html" class="portal-btn-primary">Go to student portal →</a></section>
 <footer class="portal-footer"><span>© 2026 Dynexal Academy · Learning Hub by Dynexal Technologies</span><a href="../privacy-policy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></footer>
 </main></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script>
+<script src="./catalog.js?v=20261214-library1"></script>
 <script>
 (function(){
 const sidebar=document.getElementById('academy-sidebar');
