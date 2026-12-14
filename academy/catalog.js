@@ -17,7 +17,7 @@
     if(!visible.length){root.innerHTML='<div class="portal-catalog-empty">No published courses are available in this level yet.</div>';return;}
     root.innerHTML=visible.map((course,index)=>{
       const lessonCount=Number(course.lesson_count||0);
-      return '<article class="portal-course-card"><div class="portal-course-icon '+themes[index%themes.length]+'">'+esc(icons[index%icons.length])+'</div><span class="portal-course-tag">'+esc(course.category||'LEARNING TRACK')+'</span><h3>'+esc(course.title)+'</h3><p>'+esc(course.description)+'</p><div class="portal-course-meta"><span class="portal-course-level">'+esc(course.level)+'</span><span>'+lessonCount+' lessons</span><span>'+Number(course.estimated_minutes||0)+' min</span></div><a class="portal-course-start" href="./login.html">View course & enrol <b>→</b></a></article>';
+      return '<article class="portal-course-card"><div class="portal-course-icon '+themes[index%themes.length]+'">'+esc(icons[index%icons.length])+'</div><span class="portal-course-tag">'+esc(course.category||'LEARNING TRACK')+'</span><h3>'+esc(course.title)+'</h3><p>'+esc(course.description)+'</p><div class="portal-course-meta"><span class="portal-course-level">'+esc(course.level)+'</span><span>'+lessonCount+' lessons</span><span>'+Number(course.estimated_minutes||0)+' min</span></div><a class="portal-course-start" href="./courses/'+encodeURIComponent(course.slug)+'.html">Explore course <b>→</b></a></article>';
     }).join('');
   }
   async function load(){
