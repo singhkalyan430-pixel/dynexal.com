@@ -161,3 +161,17 @@
 .academy-public-signin{display:block;margin-top:14px;color:#087fc8;text-align:center;text-decoration:none;font-size:10px;font-weight:800}
 @media(max-width:900px){.academy-public-layout{grid-template-columns:1fr}.academy-public-aside-card{position:static}}
 @media(max-width:560px){.academy-public-section{padding:21px}.academy-public-lesson{gap:9px;padding:12px}.academy-public-duration{display:none}.academy-course-page .portal-top-left>div{display:none}}
+
+
+/* Shared expandable Business Central module navigation */
+.portal-nav-group{min-width:0}
+.portal-nav-toggle{width:100%;display:flex;align-items:center;gap:13px;padding:12px 13px;border:1px solid #1e5278;border-radius:10px;background:linear-gradient(90deg,#123c60,#102c48);color:#fff;text-align:left;font:inherit;font-size:12px;font-weight:800;cursor:pointer;box-shadow:inset 3px 0 #27b8f1}
+.portal-nav-icon{width:19px;flex:0 0 19px;text-align:center;color:#47c6fa;font-size:17px}
+.portal-nav-toggle-label{flex:1}
+.portal-nav-chevron{color:#8fb5d2;font-size:17px;transition:transform .2s ease}
+.portal-nav-toggle[aria-expanded="true"] .portal-nav-chevron{transform:rotate(180deg)}
+.portal-submenu{display:grid;gap:3px;margin:6px 0 5px 14px;padding:5px 0 5px 12px;border-left:1px solid #285271;max-height:42vh;overflow-y:auto;overscroll-behavior:contain}
+.portal-submenu[hidden]{display:none}
+.portal-submenu a{display:block;padding:8px 9px;border:1px solid transparent;border-radius:7px;color:#9fb8cd;text-decoration:none;font-size:10px;font-weight:650;line-height:1.35}
+.portal-submenu a:hover,.portal-submenu a:focus-visible{background:#123653;border-color:#245477;color:#fff;outline:none}
+@media(max-width:760px){.portal-submenu{max-height:34vh}.portal-nav-toggle{font-size:12px}}
