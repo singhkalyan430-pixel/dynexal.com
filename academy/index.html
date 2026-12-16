@@ -67,6 +67,5 @@ document.addEventListener('click',event=>{if(sidebar&&toggle&&!sidebar.contains(
     a.setAttribute('href', '/' + href.replace(/^\.\//, ''));
   });
 })();
-document.querySelectorAll('.portal-nav-toggle[aria-controls="bc-modules-submenu"]').forEach(toggle=>{const submenu=document.getElementById(toggle.getAttribute('aria-controls'));if(!submenu)return;toggle.addEventListener('click',()=>{const expanded=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!expanded));submenu.hidden=expanded;});submenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{toggle.setAttribute('aria-expanded','false');submenu.hidden=true;}));});
 </script>
 </body></html>

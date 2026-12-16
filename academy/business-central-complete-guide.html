@@ -77,4 +77,13 @@ body{background:#f4f7fb;color:#142d45;font-family:Inter,ui-sans-serif,system-ui,
 <a href="./modules.html#development">← Module overview</a></div></section>
 <section class="deep-foot"><h2>Finance Management course</h2><p>Finance has its own detailed course covering General Ledger, journals, posting groups, dimensions, VAT/GST concepts, bank reconciliation, period close and AL data model.</p><a href="./modules/finance-management.html">Open Finance Management course →</a><p><a href="./modules.html">Return to all 18 module overviews →</a></p></section>
 <footer style="margin-top:28px;color:#71869a;font-size:12px">© 2026 Dynexal Academy · Learning Hub by Dynexal Technologies · <a href="../privacy-policy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../contact.html">Contact</a></footer>
-</main><script>(function(){const i=document.getElementById('deep-search'),s=[...document.querySelectorAll('.deep-module')],j=[...document.querySelectorAll('.deep-jump')],c=document.getElementById('deep-count'),e=document.getElementById('deep-empty');i.addEventListener('input',()=>{const q=i.value.trim().toLowerCase();let n=0;s.forEach((x,k)=>{const ok=!q||(x.innerText+' '+x.dataset.search).toLowerCase().includes(q);x.hidden=!ok;j[k].hidden=!ok;if(ok)n++});c.textContent=q?n+' matching modules':'17 modules · 70 topic explanations · business workflows and practice tasks';e.style.display=n?'none':'block'});})();</script></body></html>
+</main><script>(function(){const i=document.getElementById('deep-search'),s=[...document.querySelectorAll('.deep-module')],j=[...document.querySelectorAll('.deep-jump')],c=document.getElementById('deep-count'),e=document.getElementById('deep-empty');i.addEventListener('input',()=>{const q=i.value.trim().toLowerCase();let n=0;s.forEach((x,k)=>{const ok=!q||(x.innerText+' '+x.dataset.search).toLowerCase().includes(q);x.hidden=!ok;j[k].hidden=!ok;if(ok)n++});c.textContent=q?n+' matching modules':'17 modules · 70 topic explanations · business workflows and practice tasks';e.style.display=n?'none':'block'});})();</script><script id="dynexal-nav-href-fix">
+(function(){
+  document.querySelectorAll('.dropdown-menu a').forEach(function(a){
+    var href = a.getAttribute('href');
+    if (!href || href[0] == '/' || href[0] == '#' || /^[a-z][a-z0-9+.-]*:/i.test(href)) return;
+    a.setAttribute('href', '/' + href.replace(/^\.\//, ''));
+  });
+})();
+</script>
+</body></html>

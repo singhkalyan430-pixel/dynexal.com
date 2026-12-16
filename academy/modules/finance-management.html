@@ -101,4 +101,13 @@ end;</pre>
 document.querySelectorAll('.portal-nav-toggle[aria-controls="bc-modules-submenu"]').forEach(toggle=>{const submenu=document.getElementById(toggle.getAttribute('aria-controls'));if(!submenu)return;toggle.addEventListener('click',()=>{const expanded=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!expanded));submenu.hidden=expanded;});submenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{toggle.setAttribute('aria-expanded','false');submenu.hidden=true;}));});
 
 (function(){const toggle=document.getElementById('portal-menu-toggle'),sidebar=document.getElementById('academy-sidebar')||document.querySelector('.portal-sidebar');if(!toggle||!sidebar)return;const close=()=>{sidebar.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');};toggle.addEventListener('click',()=>{const open=!sidebar.classList.contains('is-open');sidebar.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));});sidebar.querySelectorAll('a').forEach(link=>link.addEventListener('click',close));document.addEventListener('keydown',event=>{if(event.key==='Escape')close();});document.addEventListener('click',event=>{if(!sidebar.contains(event.target)&&!toggle.contains(event.target))close();});})();
-</script></body></html>
+</script><script id="dynexal-nav-href-fix">
+(function(){
+  document.querySelectorAll('.dropdown-menu a').forEach(function(a){
+    var href = a.getAttribute('href');
+    if (!href || href[0] == '/' || href[0] == '#' || /^[a-z][a-z0-9+.-]*:/i.test(href)) return;
+    a.setAttribute('href', '/' + href.replace(/^\.\//, ''));
+  });
+})();
+</script>
+</body></html>

@@ -226,4 +226,13 @@ if(modulesToggle&&modulesSubmenu){
 (function(){const input=document.getElementById('module-search'),sections=[...document.querySelectorAll('.module-section')],jumps=[...document.querySelectorAll('.module-jump')],count=document.getElementById('module-count'),empty=document.getElementById('module-empty');function filter(){const q=(input.value||'').trim().toLowerCase();let shown=0;sections.forEach((s,i)=>{const hit=!q||(s.innerText+' '+(s.dataset.search||'')).toLowerCase().includes(q);s.hidden=!hit;if(hit)shown++;jumps[i].hidden=!hit;});count.textContent=q?shown+' matching modules · search also checks topic descriptions and examples':'18 learning areas · select a module to explore its topics';empty.style.display=shown?'none':'block';}input.addEventListener('input',filter);})();
 
 (function(){const toggle=document.getElementById('portal-menu-toggle'),sidebar=document.getElementById('academy-sidebar')||document.querySelector('.portal-sidebar');if(!toggle||!sidebar)return;const close=()=>{sidebar.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');};toggle.addEventListener('click',()=>{const open=!sidebar.classList.contains('is-open');sidebar.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));});sidebar.querySelectorAll('a').forEach(link=>link.addEventListener('click',close));document.addEventListener('keydown',event=>{if(event.key==='Escape')close();});document.addEventListener('click',event=>{if(!sidebar.contains(event.target)&&!toggle.contains(event.target))close();});})();
-</script></body></html>
+</script><script id="dynexal-nav-href-fix">
+(function(){
+  document.querySelectorAll('.dropdown-menu a').forEach(function(a){
+    var href = a.getAttribute('href');
+    if (!href || href[0] == '/' || href[0] == '#' || /^[a-z][a-z0-9+.-]*:/i.test(href)) return;
+    a.setAttribute('href', '/' + href.replace(/^\.\//, ''));
+  });
+})();
+</script>
+</body></html>
