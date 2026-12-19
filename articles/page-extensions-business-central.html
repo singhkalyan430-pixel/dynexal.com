@@ -4,19 +4,19 @@
   <!-- Google AdSense site code -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8410579032864445" crossorigin="anonymous"></script>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Learn page extensions in Microsoft Dynamics 365 Business Central with practical AL examples for adding fields, actions, ToolTips, and UI customizations.">
+<meta name="description" content="Learn Business Central page extensions with AL examples for adding table fields, page actions, layout anchors, ToolTips and safe testing practices.">
 <meta name="author" content="Dynexal">
 <link rel="icon" type="image/svg+xml" href="../assets/dynexal-mark.svg">
-<link rel="canonical" href="https://dynexal.com/articles/page-extensions-business-central.html">
+<link rel="canonical" href="https://www.dynexal.com/articles/page-extensions-business-central.html">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://dynexal.com/articles/page-extensions-business-central.html">
+<meta property="og:url" content="https://www.dynexal.com/articles/page-extensions-business-central.html">
 <meta property="og:title" content="Page Extensions in Business Central — Complete Practical Guide | Dynexal">
-<meta property="og:description" content="A practical AL guide to Business Central page extensions, including fields, actions, layout anchors, e-commerce examples, and common mistakes.">
+<meta property="og:description" content="Learn Business Central page extensions with AL examples for adding table fields, page actions, layout anchors, ToolTips and safe testing practices.">
 <meta property="og:site_name" content="Dynexal">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Page Extensions in Business Central — Complete Practical Guide | Dynexal">
 <meta name="twitter:description" content="Learn how to extend Business Central pages with AL using practical fields, actions, layout, and integration examples.">
-<title>Page Extensions in Business Central — Complete Practical Guide | Dynexal</title>
+<title>Page Extensions in Business Central: Practical AL Guide | Dynexal</title>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -25,8 +25,8 @@
   "description": "A practical AL guide to Business Central page extensions, including fields, actions, layout anchors, e-commerce examples, and common mistakes.",
   "author": {"@type": "Organization", "name": "Dynexal"},
   "publisher": {"@type": "Organization", "name": "Dynexal"},
-  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://dynexal.com/articles/page-extensions-business-central.html"},
-  "url": "https://dynexal.com/articles/page-extensions-business-central.html",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.dynexal.com/articles/page-extensions-business-central.html"},
+  "url": "https://www.dynexal.com/articles/page-extensions-business-central.html",
   "inLanguage": "en"
 }
 </script>
@@ -45,100 +45,110 @@
 <a href="../about.html">About</a>
 </nav><nav class="header-social" aria-label="Follow Dynexal Technologies"><span class="header-social-label">Follow us for updates</span><a href="https://www.linkedin.com/search/results/companies/?keywords=Dynexal%20Technologies" target="_blank" rel="noopener noreferrer" aria-label="Find Dynexal Technologies on LinkedIn"><span aria-hidden="true">in</span></a><a href="https://www.facebook.com/share/1FVCP2i81Y/" target="_blank" rel="noopener noreferrer" aria-label="Dynexal Technologies on Facebook"><span aria-hidden="true">f</span></a></nav><button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button></div></header>
 <main class="article">
-<a class="back" href="../tutorials.html">← Back to Tutorials</a><span class="section-label">AL DEVELOPMENT</span>
-<h1>Page Extensions in Business Central — Complete Practical Guide</h1><p class="meta">Dynexal • Intermediate Guide • 10 min read</p>
-<p class="intro">Page extensions are one of the most useful AL development tools. They let you add fields, actions and other UI changes to an existing Business Central page without modifying the base application.</p>
-<div class="hero-note"><strong>In this guide:</strong> pageextension syntax, adding fields, adding actions, choosing the right anchor, practical examples and common mistakes.</div>
-
-<h2>What is a page extension?</h2>
-<p>A <code>pageextension</code> object extends an existing page. For example, if the standard Customer Card already provides most of the functionality you need, you can add your own field or action through an extension.</p>
-
-<h2>Basic page extension syntax</h2>
-<pre><code>pageextension 50100 MyCustomerCardExt extends "Customer Card"
+<a class="back" href="../tutorials.html">← Back to Tutorials</a><span class="section-label">AL DEVELOPMENT • INTERMEDIATE</span>
+<h1>Page Extensions in Business Central: Practical AL Guide</h1><p class="meta">Dynexal • Intermediate Guide • Updated 19 December 2026</p>
+<p class="intro">A page extension customizes an existing Business Central page without changing the Microsoft base application. This guide shows how to add a field that exists on the source table, add an action, choose layout anchors, and test the result safely.</p>
+<div class="hero-note"><strong>Practical scenario:</strong> an integration stores an external order reference on a Sales Header record. We will add the field through a table extension and then display it on the Sales Order page through a page extension.</div>
+<h2>1. What a page extension does</h2>
+<p>A <code>pageextension</code> object extends an existing page. It can add controls to the layout, modify supported properties of existing controls, and add actions. It does not create a new database field by itself: if a page control binds to a custom table field, that field must first exist on the page's source table, typically through a table extension.</p>
+<h2>2. Add the field to the source table first</h2>
+<p>For a Sales Order page, the source table is <code>Sales Header</code>. Add the external reference using a table extension. Use an object ID and field ID from your allocated range.</p>
+<pre><code>tableextension 50100 "Dynexal Sales Header Ext" extends "Sales Header"
+{
+    fields
+    {
+        field(50100; "Dynexal External Order ID"; Code[50])
+        {
+            Caption = 'External Order ID';
+            DataClassification = CustomerContent;
+        }
+    }
+}</code></pre>
+<p>The field is now part of the extended table schema. If the external reference needs validation, uniqueness, or synchronization logic, implement those rules deliberately rather than assuming that adding the field completes the integration.</p>
+<h2>3. Display the field on the Sales Order page</h2>
+<p>Now create a page extension. The example places the field at the end of the General group on the standard Sales Order page. The anchor must exist on the target page in the version you compile against; inspect the page definition or symbols if the compiler cannot resolve it.</p>
+<pre><code>pageextension 50101 "Dynexal Sales Order Ext" extends "Sales Order"
 {
     layout
     {
         addlast(General)
         {
-            field("My Field"; Rec."No.")
+            field("Dynexal External Order ID"; Rec."Dynexal External Order ID")
             {
                 ApplicationArea = All;
+                ToolTip = 'Specifies the order reference received from the external system.';
             }
         }
     }
 }</code></pre>
-<p>The object ID must be unique in your extension. The page name after <code>extends</code> identifies the existing page you want to customize.</p>
+<div class="tip"><strong>Important:</strong> a field added to a table is not automatically visible to users. The page extension connects the field to the page layout. Also check whether the same field should appear on related pages, such as the Sales Order Archive or a posted document page.</div>
+<h2>4. Understand layout modification keywords</h2>
+<table><thead><tr><th>Keyword</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>addfirst(Anchor)</code></td><td>Adds controls at the beginning of an existing container.</td></tr>
+<tr><td><code>addlast(Anchor)</code></td><td>Adds controls at the end of an existing container.</td></tr>
+<tr><td><code>addbefore(Anchor)</code></td><td>Adds controls before an existing control.</td></tr>
+<tr><td><code>addafter(Anchor)</code></td><td>Adds controls after an existing control.</td></tr>
+<tr><td><code>modify(Control)</code></td><td>Changes supported properties of an existing control.</td></tr>
+</tbody></table>
+<p>Choose the anchor based on the user's workflow and the structure of the target page. Avoid relying on an anchor without compiling against the target version, because page layouts can evolve between Business Central releases.</p>
+<h2>5. Add an action to a page</h2>
+<p>Actions provide commands from the page's action area. This example adds a lightweight notification action to the Sales Order page. It demonstrates the trigger syntax; production business logic should normally be moved into a reusable codeunit.</p>
+<pre><code>pageextension 50102 "Dynexal Sales Action Ext" extends "Sales Order"
+{
+    actions
+    {
+        addlast(Processing)
+        {
+            action(ShowExternalReference)
+            {
+                ApplicationArea = All;
+                Caption = 'Show External Reference';
+                ToolTip = 'Displays the external order reference.';
 
-<h2>Adding a field</h2>
-<p>You can place a field into an existing page area by using layout modification keywords such as <code>addfirst</code>, <code>addlast</code>, <code>addbefore</code> and <code>addafter</code>.</p>
+                trigger OnAction()
+                begin
+                    Message(
+                        'External order reference: %1',
+                        Rec."Dynexal External Order ID");
+                end;
+            }
+        }
+    }
+}</code></pre>
+<p>For actions that call an external service, validate the record state, handle errors, avoid long-running UI operations, and consider whether the work belongs in a background process.</p>
+<h2>6. Modify an existing control carefully</h2>
+<p>The <code>modify</code> keyword can adjust supported properties on an existing control. Use it sparingly and only when the change is necessary for the user's workflow. Do not hide standard fields or change captions in a way that makes the standard meaning unclear.</p>
 <pre><code>layout
 {
-    addlast(General)
+    modify("External Document No.")
     {
-        field("Customer No. Copy"; Rec."No.")
-        {
-            ApplicationArea = All;
-            ToolTip = 'Shows the customer number.';
-        }
+        ToolTip = 'Reference supplied by the external business system.';
     }
 }</code></pre>
-<div class="tip"><strong>Tip:</strong> Prefer a clear ToolTip and place the field near related information. Good page extensions improve the user experience instead of simply adding more fields.</div>
-
-<h2>Adding an action</h2>
-<p>Actions let users run functionality directly from a page. A common pattern is to add an action and call a codeunit or page.</p>
-<pre><code>actions
-{
-    addlast(Processing)
-    {
-        action("My Action")
-        {
-            ApplicationArea = All;
-            Caption = 'My Action';
-            ToolTip = 'Runs a custom Business Central action.';
-
-            trigger OnAction()
-            begin
-                Message('Dynexal action executed.');
-            end;
-        }
-    }
-}</code></pre>
-
-<h2>Using a page extension in a real project</h2>
-<p>Imagine an e-commerce integration where you want to show an external order ID on the Sales Order page. The clean approach is to add the field through a table extension and then expose it through a page extension.</p>
-<pre><code>pageextension 50101 EcomSalesOrderExt extends "Sales Order"
-{
-    layout
-    {
-        addlast(General)
-        {
-            field("External Order ID"; Rec."External Order ID")
-            {
-                ApplicationArea = All;
-                ToolTip = 'Shows the order ID from the external e-commerce system.';
-            }
-        }
-    }
-}</code></pre>
-<p>This separates the data model from the user interface: the table extension owns the field, while the page extension controls where users see it.</p>
-
-<h2>Common mistakes</h2>
+<p>The anchor control name must match a control exposed by the target page. If the name or property is not available in the target version, the compiler will report it.</p>
+<h2>7. Page extension design checklist</h2>
 <ul>
-<li>Using an anchor name that does not exist on the target page.</li>
-<li>Forgetting <code>ApplicationArea</code> when it is required by the page setup.</li>
-<li>Trying to add a field that does not exist on the page's source table.</li>
-<li>Using the wrong page name in the <code>extends</code> declaration.</li>
-<li>Putting too much business logic directly inside <code>OnAction()</code> instead of moving reusable logic to a codeunit.</li>
-<li>Not testing the extension after a Business Central application update.</li>
+<li>Keep the page focused; place fields near related standard information.</li>
+<li>Use clear captions and ToolTips that explain business meaning.</li>
+<li>Check ApplicationArea and access permissions.</li>
+<li>Confirm that table fields exist before binding page controls to them.</li>
+<li>Keep reusable business logic in codeunits instead of duplicating it across page triggers.</li>
+<li>Check all related pages and document lifecycle stages where the field may be needed.</li>
+<li>Review the extension after Business Central updates and compile against the target symbols.</li>
 </ul>
-
-<h2>Page extension vs. modifying the standard page</h2>
-<p>In modern Business Central development, extensions are the normal way to customize the application. Keeping your custom logic and UI changes in your own extension makes the solution easier to maintain and upgrade.</p>
-
-<h2>What should you learn next?</h2>
-<ol><li>Table extensions and fields.</li><li>Page extensions and actions.</li><li>Codeunits and events.</li><li>Reports and RDLC layouts.</li><li>APIs and external integrations.</li><li>Testing, debugging and deployment.</li></ol>
-<p>For the fundamentals, review <a href="al-tables-business-central.html">AL Tables in Business Central</a> and <a href="creating-list-and-card-pages-al.html">Creating List and Card Pages in AL</a>.</p>
-
+<h2>8. Common mistakes</h2>
+<ol>
+<li>Trying to display a field that has not been added to the page's source table.</li>
+<li>Using a layout anchor that does not exist in the target page version.</li>
+<li>Reusing object or field IDs already assigned elsewhere.</li>
+<li>Adding the same business logic to multiple page actions.</li>
+<li>Forgetting permissions, data classification and upgrade testing.</li>
+<li>Assuming that a field shown on one page automatically appears on related pages.</li>
+</ol>
+<h2>9. Test the extension</h2>
+<p>Compile the extension, publish it to a development sandbox, open a Sales Order, enter a sample external reference and confirm it is saved and displayed as expected. Test users with different permission sets, and verify that integrations or reports that read the field behave correctly. Do not test first in a live production company.</p>
+<h2>What to learn next</h2>
+<p>Review <a href="al-tables-business-central.html">AL Tables in Business Central</a> for data modeling, <a href="creating-list-and-card-pages-al.html">List and Card Pages</a> for page design, and <a href="codeunits-business-central.html">Codeunits</a> for reusable business logic.</p>
 <div class="article-footer"><a class="back" href="../tutorials.html">← Explore all Dynexal tutorials</a></div>
 </main>
 <footer class="footer"><div class="container footer-wrap"><a class="logo" href="/index.html"><span class="logo-copy"><strong>Dynexal Technologies</strong><small>Learn | Build | Integrate | Grow</small></span></a><span><a href="/about.html">About</a> · <a href="/services.html">Services</a> · <a href="/portfolio.html">Portfolio</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/cookie-policy.html">Cookie Policy</a></span><nav class="footer-social" aria-label="Official social media"><a href="https://www.linkedin.com/search/results/companies/?keywords=Dynexal%20Technologies" target="_blank" rel="noopener noreferrer" aria-label="Find Dynexal Technologies on LinkedIn"><span aria-hidden="true">in</span> LinkedIn</a><a href="https://www.facebook.com/share/1FVCP2i81Y/" target="_blank" rel="noopener noreferrer" aria-label="Dynexal Technologies on Facebook"><span aria-hidden="true">f</span> Facebook</a></nav>
