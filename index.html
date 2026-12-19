@@ -581,7 +581,7 @@ html[data-theme="dark"] .interview-promo p{color:#aebdd0}
 .review-results-heading h3{margin:0 0 5px;color:#f4f8ff;font-size:24px}
 .review-results-heading p{margin:0;color:#8faac5;font-size:13px;line-height:1.4}
 .testimonial-grid{position:relative;overflow:hidden;max-width:1080px;margin:0 auto;padding:4px 0 10px}
-.testimonial-track{display:flex;gap:16px;width:max-content;will-change:transform;animation:dynexalReviewRun 32s linear infinite}
+.testimonial-track{display:flex;gap:12px;width:max-content;will-change:transform;animation:dynexalReviewRun 42s linear infinite}
 .testimonial-grid:hover .testimonial-track,.testimonial-grid:focus-within .testimonial-track{animation-play-state:paused}
 .testimonial-card{flex:0 0 330px;padding:18px;border:1px solid #254b6d;border-radius:14px;background:linear-gradient(145deg,rgba(13,37,62,.95),rgba(7,24,43,.96));box-shadow:0 12px 30px rgba(0,0,0,.14);box-sizing:border-box}
 .testimonial-rating{display:flex;align-items:center;gap:9px;margin-bottom:10px}.testimonial-stars{color:#ffc857;font-size:17px;letter-spacing:1.5px}.testimonial-rating strong{color:#dce9f6;font-size:12px;font-weight:800}
@@ -681,6 +681,15 @@ html[data-theme="dark"] .interview-promo p{color:#aebdd0}
   .testimonial-comment{font-size:12px;line-height:1.4}
 }
 
+/* Compact moving review cards with an explicit Read more action. */
+.testimonial-card{flex:0 0 260px!important;width:260px!important;min-height:0!important;height:auto!important;max-height:none!important;padding:12px 13px!important;gap:0!important}
+.testimonial-comment{display:block!important;margin:0 0 5px!important;font-size:11px!important;line-height:1.4!important;max-height:none!important;overflow:visible!important;overflow-wrap:anywhere!important}
+.testimonial-read-more{display:inline-flex!important;align-self:flex-start!important;align-items:center!important;margin:0 0 8px!important;padding:0!important;border:0!important;background:transparent!important;color:#62c7ff!important;font:700 11px/1.3 Arial,sans-serif!important;cursor:pointer!important}
+.testimonial-name{margin-top:auto!important;font-size:11px!important}
+.testimonial-date{font-size:9px!important}
+@media(max-width:850px){.testimonial-card{flex-basis:245px!important;width:245px!important}}
+@media(max-width:560px){.testimonial-card{flex-basis:calc(100vw - 72px)!important;width:calc(100vw - 72px)!important;padding:11px!important}.testimonial-track{gap:10px!important;animation-duration:36s!important}}
+
 @keyframes dynexalReviewRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:850px){.testimonial-card{flex-basis:280px}.testimonial-track{animation-duration:28s}}
 @media(max-width:560px){.dynexal-testimonials{padding:38px 0 44px}.public-review-box{padding:15px 16px}.testimonial-card{flex-basis:calc(100vw - 56px);padding:16px}.testimonial-track{gap:12px;animation-duration:24s}.review-submit{width:100%}}
@@ -774,7 +783,9 @@ html[data-theme="dark"] .interview-promo p{color:#aebdd0}
         const date=r.created_at?new Date(r.created_at).toLocaleDateString(undefined,{month:'short',year:'numeric'}):'';
         const full=String(r.comment||'');
         const stars='★'.repeat(rating)+'<span style="color:#50677f">'+('★'.repeat(5-rating))+'</span>';
-        return '<article class="testimonial-card"><div class="testimonial-rating"><span class="testimonial-stars" aria-label="'+rating+' out of 5 stars">'+stars+'</span><strong>'+rating+'/5</strong></div><p class="testimonial-comment">'+esc(full)+'</p><div class="testimonial-name">'+esc(r.reviewer_name)+'</div><span class="testimonial-date">Community review · '+date+'</span></article>';
+        const short=full.length>125?full.slice(0,125).trimEnd()+'…':full;
+         const readMore=full.length>125?'<button class="testimonial-read-more" type="button" data-full="'+esc(full)+'" data-short="'+esc(short)+'" aria-expanded="false">Read more</button>':'';
+         return '<article class="testimonial-card"><div class="testimonial-rating"><span class="testimonial-stars" aria-label="'+rating+' out of 5 stars">'+stars+'</span><strong>'+rating+'/5</strong></div><p class="testimonial-comment">“'+esc(short)+'”</p>'+readMore+'<div class="testimonial-name">'+esc(r.reviewer_name)+'</div><span class="testimonial-date">Community review · '+date+'</span></article>';
       }).join('');
       list.innerHTML='<div class="testimonial-track">'+cardHtml+cardHtml+'</div>';
       list.querySelectorAll('.testimonial-read-more').forEach(button=>{
