@@ -100,7 +100,7 @@ if not sitemap.exists() or sitemap.stat().st_size == 0:
     errors.append("SEO: sitemap.xml is missing or empty")
 else:
     sitemap_text = sitemap.read_text(encoding="utf-8", errors="replace")
-    sitemap_urls = set(re.findall(r"<loc>(https://dynexal\.com/[^<]*)</loc>", sitemap_text))
+    sitemap_urls = set(re.findall(r"<loc>(https://www\.dynexal\.com/[^<]*)</loc>", sitemap_text))
     expected = set()
     for page in html_files:
         parser = Collector()
