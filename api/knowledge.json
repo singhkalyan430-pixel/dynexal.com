@@ -1,7 +1,7 @@
 [
   {
     "title": "AI in Business Central: Complete Beginner Guide | Dynexal",
-    "url": "https://dynexal.com/articles/ai-business-central-complete-guide.html",
+    "url": "https://www.dynexal.com/articles/ai-business-central-complete-guide.html",
     "description": "Learn AI in Microsoft Dynamics 365 Business Central, including Copilot, generative AI, AL extensions, Azure OpenAI, AI agents and responsible AI practices.",
     "keywords": [
       "business",
@@ -91,7 +91,7 @@
   },
   {
     "title": "AI Is Changing Business Central Development | Dynexal Research",
-    "url": "https://dynexal.com/articles/ai-changing-business-central-development-2026.html",
+    "url": "https://www.dynexal.com/articles/ai-changing-business-central-development-2026.html",
     "description": "Research on how AI, coding agents, AI agents and MCP are changing Microsoft Dynamics 365 Business Central development in 2026, and what AL developers should learn next.",
     "keywords": [
       "changing",
@@ -168,7 +168,7 @@
   },
   {
     "title": "Business Central AL Error Handling: Error, TryFunction & Logging | Dynexal",
-    "url": "https://dynexal.com/articles/al-error-handling-business-central.html",
+    "url": "https://www.dynexal.com/articles/al-error-handling-business-central.html",
     "description": "Learn error handling in Microsoft Dynamics 365 Business Central AL with practical examples of Error, ErrorInfo, TryFunction, Codeunit.Run, GetLastErrorText, logging and debugging.",
     "keywords": [
       "business",
@@ -290,7 +290,7 @@
   },
   {
     "title": "AL Event Subscribers in Business Central: Complete Guide | Dynexal",
-    "url": "https://dynexal.com/articles/al-event-subscribers-business-central.html",
+    "url": "https://www.dynexal.com/articles/al-event-subscribers-business-central.html",
     "description": "Learn AL Event Subscribers in Microsoft Dynamics 365 Business Central with practical examples covering EventSubscriber, table events, integration events, debugging and best practices.",
     "keywords": [
       "event",
@@ -474,7 +474,7 @@
   },
   {
     "title": "Automated Testing in Business Central AL: Test Codeunits & Best Practices | Dynexal",
-    "url": "https://dynexal.com/articles/business-central-al-automated-testing-test-codeunits.html",
+    "url": "https://www.dynexal.com/articles/business-central-al-automated-testing-test-codeunits.html",
     "description": "Learn Business Central AL automated testing with test codeunits, test methods, test libraries, assertions, isolation and practical testing patterns.",
     "keywords": [
       "automated",
@@ -539,7 +539,7 @@
   },
   {
     "title": "Business Central AL Background Processing: Job Queue & Task Scheduler | Dynexal",
-    "url": "https://dynexal.com/articles/business-central-al-background-processing-job-queue-task-scheduler.html",
+    "url": "https://www.dynexal.com/articles/business-central-al-background-processing-job-queue-task-scheduler.html",
     "description": "Business Central AL background processing guide covering Job Queue, Task Scheduler, StartSession and Page Background Tasks, with design patterns, errors, permissions and performance tips.",
     "keywords": [
       "business",
@@ -646,7 +646,7 @@
   },
   {
     "title": "Business Central AL Design Patterns: Strategy, Factory & SingleInstance | Dynexal",
-    "url": "https://dynexal.com/articles/business-central-al-design-patterns-strategy-factory-singleinstance.html",
+    "url": "https://www.dynexal.com/articles/business-central-al-design-patterns-strategy-factory-singleinstance.html",
     "description": "Business Central AL design patterns explained with practical Strategy, Factory, SingleInstance and event-driven examples for maintainable and scalable extensions.",
     "keywords": [
       "business",
@@ -751,7 +751,7 @@
   },
   {
     "title": "Business Central AL Error Handling: ErrorInfo, TryFunction & Production Patterns | Dynexal",
-    "url": "https://dynexal.com/articles/business-central-al-error-handling-errorinfo-tryfunction.html",
+    "url": "https://www.dynexal.com/articles/business-central-al-error-handling-errorinfo-tryfunction.html",
     "description": "Business Central AL error handling guide covering ErrorInfo, TryFunction, actionable errors, collected errors, safe messages, debugging and production patterns.",
     "keywords": [
       "business",
@@ -863,7 +863,7 @@
   },
   {
     "title": "Business Central AL IsolatedStorage: Secure Secrets & API Tokens | Dynexal",
-    "url": "https://dynexal.com/articles/business-central-al-isolatedstorage-secure-secrets.html",
+    "url": "https://www.dynexal.com/articles/business-central-al-isolatedstorage-secure-secrets.html",
     "description": "Business Central AL IsolatedStorage guide covering secure secret storage, data scopes, encryption, permissions, API tokens, integrations and practical security patterns.",
     "keywords": [
       "business",
@@ -974,7 +974,7 @@
   },
   {
     "title": "Business Central AL Telemetry & Application Insights: Developer Guide | Dynexal",
-    "url": "https://dynexal.com/articles/business-central-al-telemetry-application-insights.html",
+    "url": "https://www.dynexal.com/articles/business-central-al-telemetry-application-insights.html",
     "description": "Business Central AL telemetry guide: configure Azure Application Insights, enable environment and extension telemetry, log custom AL events, query KQL, and troubleshoot performance safely.",
     "keywords": [
       "business",
@@ -1095,7 +1095,7 @@
   },
   {
     "title": "Business Central AL Transactions: COMMIT, Locks & Deadlocks | Dynexal",
-    "url": "https://dynexal.com/articles/business-central-al-transactions-commit-locks-deadlocks.html",
+    "url": "https://www.dynexal.com/articles/business-central-al-transactions-commit-locks-deadlocks.html",
     "description": "Business Central AL transaction management guide covering COMMIT, write transactions, database locks, deadlocks, concurrency, error handling and practical performance patterns.",
     "keywords": [
       "business",
@@ -1206,7 +1206,7 @@
   },
   {
     "title": "Business Central AL Upgrade Codeunits & Data Upgrade Strategy | Dynexal",
-    "url": "https://dynexal.com/articles/business-central-al-upgrade-codeunits-data-upgrade.html",
+    "url": "https://www.dynexal.com/articles/business-central-al-upgrade-codeunits-data-upgrade.html",
     "description": "A practical Business Central AL guide to upgrade codeunits, upgrade triggers, upgrade tags, schema changes, data migration, testing and safe release planning.",
     "keywords": [
       "business",
@@ -1321,7 +1321,7 @@
   },
   {
     "title": "Mastering Business Central API Authentication with Microsoft Entra ID | Dynexal",
-    "url": "https://dynexal.com/articles/business-central-api-authentication-entra-id.html",
+    "url": "https://www.dynexal.com/articles/business-central-api-authentication-entra-id.html",
     "description": "Learn how to configure secure Service-to-Service (S2S) OAuth 2.0 authentication for Dynamics 365 Business Central APIs using Microsoft Entra ID and AL.",
     "keywords": [
       "mastering",
@@ -1424,7 +1424,7 @@
   },
   {
     "title": "Advanced Business Central API Error Handling in AL: A Production-Ready Guide | Dynexal",
-    "url": "https://dynexal.com/articles/business-central-api-error-handling-al.html",
+    "url": "https://www.dynexal.com/articles/business-central-api-error-handling-al.html",
     "description": "Master AL API error handling in Business Central. Learn to manage HttpClient errors, parse REST API errors, handle timeouts, and implement resilient retry patterns.",
     "keywords": [
       "advanced",
@@ -1529,7 +1529,7 @@
   },
   {
     "title": "Business Central API Error Handling: 400, 401, 403, 404, 409 & 429 Explained | Dynexal",
-    "url": "https://dynexal.com/articles/business-central-api-error-handling.html",
+    "url": "https://www.dynexal.com/articles/business-central-api-error-handling.html",
     "description": "Learn how to troubleshoot and handle Business Central API errors including HTTP 400, 401, 403, 404, 409, 429, 500, 503 and 504 with practical AL and integration patterns.",
     "keywords": [
       "business",
@@ -1629,7 +1629,7 @@
   },
   {
     "title": "Business Central API Filters & OData: Complete Practical Guide | Dynexal",
-    "url": "https://dynexal.com/articles/business-central-api-filters-odata.html",
+    "url": "https://www.dynexal.com/articles/business-central-api-filters-odata.html",
     "description": "Learn Business Central API filters and OData query options with practical examples for $filter, $select, $expand, $orderby, $top, pagination, troubleshooting and performance.",
     "keywords": [
       "business",
@@ -1755,7 +1755,7 @@
   },
   {
     "title": "Business Central API Integration: Complete AL Developer Guide | Dynexal",
-    "url": "https://dynexal.com/articles/business-central-api-integration.html",
+    "url": "https://www.dynexal.com/articles/business-central-api-integration.html",
     "description": "Learn Microsoft Dynamics 365 Business Central API integration with AL, API pages, API queries, authentication, CRUD operations, Postman testing and best practices.",
     "keywords": [
       "business",
@@ -1848,7 +1848,7 @@
   },
   {
     "title": "Business Central API Pagination & Performance: Complete Guide | Dynexal",
-    "url": "https://dynexal.com/articles/business-central-api-pagination-performance.html",
+    "url": "https://www.dynexal.com/articles/business-central-api-pagination-performance.html",
     "description": "Learn Business Central API pagination and performance with practical examples for nextLink, $top, filters, $select, server-driven paging, retries, throttling and efficient integrations.",
     "keywords": [
       "business",
@@ -1968,7 +1968,7 @@
   },
   {
     "title": "Business Central API Query: Complete Beginner Guide | Dynexal",
-    "url": "https://dynexal.com/articles/business-central-api-query.html",
+    "url": "https://www.dynexal.com/articles/business-central-api-query.html",
     "description": "Learn Business Central API Query objects in AL with practical examples for read-only APIs, joins, aggregation, filters, API endpoints, testing and troubleshooting.",
     "keywords": [
       "business",
@@ -2096,7 +2096,7 @@
   },
   {
     "title": "Business Central API Rate Limits & Throttling: Complete Guide | Dynexal",
-    "url": "https://dynexal.com/articles/business-central-api-rate-limits-throttling.html",
+    "url": "https://www.dynexal.com/articles/business-central-api-rate-limits-throttling.html",
     "description": "Learn Business Central API rate limits and throttling with practical guidance for HTTP 429, 503, 504, retry-after, exponential backoff, batching, queues and efficient integrations.",
     "keywords": [
       "business",
@@ -2215,7 +2215,7 @@
   },
   {
     "title": "Business Central Custom API Page: Complete AL Guide | Dynexal",
-    "url": "https://dynexal.com/articles/business-central-custom-api-page.html",
+    "url": "https://www.dynexal.com/articles/business-central-custom-api-page.html",
     "description": "Learn how to create a custom API page in Microsoft Dynamics 365 Business Central with AL, API properties, endpoints, CRUD operations, authentication and testing.",
     "keywords": [
       "business",
@@ -2342,7 +2342,7 @@
   },
   {
     "title": "Business Central Events & Subscribers in AL: Advanced Practical Guide | Dynexal",
-    "url": "https://dynexal.com/articles/business-central-events-subscribers-advanced-al.html",
+    "url": "https://www.dynexal.com/articles/business-central-events-subscribers-advanced-al.html",
     "description": "Learn advanced Business Central AL event subscriber patterns, publisher concepts, filtering, transaction behavior, debugging and maintainable event-driven extensions.",
     "keywords": [
       "business",
@@ -2405,7 +2405,7 @@
   },
   {
     "title": "Business Central Extension Architecture: A Practical AL Developer Guide | Dynexal",
-    "url": "https://dynexal.com/articles/business-central-extension-architecture-al.html",
+    "url": "https://www.dynexal.com/articles/business-central-extension-architecture-al.html",
     "description": "Business Central extension architecture guide for AL developers. Learn how to structure tables, pages, codeunits, interfaces, events, integrations, permissions and tests for maintainable Business Central extensions.",
     "keywords": [
       "business",
@@ -2517,7 +2517,7 @@
   },
   {
     "title": "Business Central AL Performance Optimization: Practical Developer Guide | Dynexal",
-    "url": "https://dynexal.com/articles/business-central-performance-optimization-al.html",
+    "url": "https://www.dynexal.com/articles/business-central-performance-optimization-al.html",
     "description": "Learn practical Business Central AL performance optimization covering database reads, FindSet, filters, loops, FlowFields, queries, API calls and efficient coding patterns.",
     "keywords": [
       "business",
@@ -2597,7 +2597,7 @@
   },
   {
     "title": "Business Central Permission Sets & Security in AL: Practical Guide | Dynexal",
-    "url": "https://dynexal.com/articles/business-central-permission-sets-security-al.html",
+    "url": "https://www.dynexal.com/articles/business-central-permission-sets-security-al.html",
     "description": "Understand Business Central permission sets, object permissions, permission set extensions, users, security roles and AL security best practices.",
     "keywords": [
       "business",
@@ -2657,7 +2657,7 @@
   },
   {
     "title": "Business Central Queries in AL: Complete Practical Guide | Dynexal",
-    "url": "https://dynexal.com/articles/business-central-queries-al-complete-guide.html",
+    "url": "https://www.dynexal.com/articles/business-central-queries-al-complete-guide.html",
     "description": "Learn how to create and use Query objects in Business Central AL with dataitems, columns, filters, joins, aggregation and practical examples.",
     "keywords": [
       "business",
@@ -2718,7 +2718,7 @@
   },
   {
     "title": "Business Central RDLC Report Blank: Causes & Fixes | Dynexal",
-    "url": "https://dynexal.com/articles/business-central-rdlc-report-blank-fixes.html",
+    "url": "https://www.dynexal.com/articles/business-central-rdlc-report-blank-fixes.html",
     "description": "Fix blank Business Central RDLC reports by checking datasets, layouts, fields, filters, grouping, expressions, Report Builder and rendering.",
     "keywords": [
       "business",
@@ -2831,7 +2831,7 @@
   },
   {
     "title": "Business Central Update 27.12 Released: What Developers Should Check | Dynexal",
-    "url": "https://dynexal.com/articles/business-central-update-27-12-october-2026.html",
+    "url": "https://www.dynexal.com/articles/business-central-update-27-12-october-2026.html",
     "description": "Microsoft has released Business Central 2025 release wave 2 Update 27.12 for on-premises. Here are the build numbers, what developers should check, and why the update matters.",
     "keywords": [
       "business",
@@ -3148,7 +3148,7 @@
   },
   {
     "title": "Dependency Injection in Business Central AL: Practical Guide | Dynexal",
-    "url": "https://dynexal.com/articles/dependency-injection-business-central-al.html",
+    "url": "https://www.dynexal.com/articles/dependency-injection-business-central-al.html",
     "description": "Learn dependency injection patterns in Microsoft Dynamics 365 Business Central AL using interfaces, replaceable implementations, factories and test-friendly architecture.",
     "keywords": [
       "dependency",
@@ -3235,7 +3235,7 @@
   },
   {
     "title": "Enums in Business Central AL: Complete Beginner Guide | Dynexal",
-    "url": "https://dynexal.com/articles/enums-business-central-al.html",
+    "url": "https://www.dynexal.com/articles/enums-business-central-al.html",
     "description": "Learn Enums in Microsoft Dynamics 365 Business Central AL with practical examples covering enum values, enum fields, enumextension, comparisons, APIs, and best practices.",
     "keywords": [
       "enums",
@@ -3355,7 +3355,7 @@
   },
   {
     "title": "FlowFields & CalcFields in Business Central AL: Complete Practical Guide | Dynexal",
-    "url": "https://dynexal.com/articles/flowfields-calcfields-business-central-al.html",
+    "url": "https://www.dynexal.com/articles/flowfields-calcfields-business-central-al.html",
     "description": "Learn how FlowFields and CalcFields work in Microsoft Dynamics 365 Business Central, with practical AL examples, performance tips, filters and common mistakes.",
     "keywords": [
       "flowfields",
@@ -3495,7 +3495,7 @@
   },
   {
     "title": "HttpClient in Business Central AL: REST API Integration Guide | Dynexal",
-    "url": "https://dynexal.com/articles/httpclient-business-central-al.html",
+    "url": "https://www.dynexal.com/articles/httpclient-business-central-al.html",
     "description": "Learn how to use HttpClient in Microsoft Dynamics 365 Business Central AL for REST API integration with GET, POST, PUT, PATCH, DELETE, headers, JSON, authentication, error handling and practical examples.",
     "keywords": [
       "httpclient",
@@ -3611,7 +3611,7 @@
   },
   {
     "title": "Interfaces in Business Central AL: Complete Beginner Guide | Dynexal",
-    "url": "https://dynexal.com/articles/interfaces-business-central-al.html",
+    "url": "https://www.dynexal.com/articles/interfaces-business-central-al.html",
     "description": "Learn interfaces in Microsoft Dynamics 365 Business Central AL with practical examples, multiple implementations, polymorphism, interface variables, is and as operators, and best practices.",
     "keywords": [
       "interfaces",
@@ -3708,7 +3708,7 @@
   },
   {
     "title": "JSON Handling in Business Central AL: Complete Guide | Dynexal",
-    "url": "https://dynexal.com/articles/json-handling-business-central-al.html",
+    "url": "https://www.dynexal.com/articles/json-handling-business-central-al.html",
     "description": "Learn JSON handling in Microsoft Dynamics 365 Business Central AL with practical JsonObject, JsonArray, JsonToken and JsonValue examples for APIs and integrations.",
     "keywords": [
       "json",
@@ -3910,7 +3910,7 @@
   },
   {
     "title": "OAuth 2.0 Authentication in Business Central AL | Dynexal",
-    "url": "https://dynexal.com/articles/oauth-2-authentication-business-central-al.html",
+    "url": "https://www.dynexal.com/articles/oauth-2-authentication-business-central-al.html",
     "description": "Learn OAuth 2.0 authentication in Microsoft Dynamics 365 Business Central AL with Microsoft Entra ID, app registration, client credentials, tokens, scopes and secure API integration.",
     "keywords": [
       "oauth",
@@ -4072,7 +4072,7 @@
   },
   {
     "title": "Business Central RDLC Grouping & Expressions: Complete Guide | Dynexal",
-    "url": "https://dynexal.com/articles/rdlc-grouping-expressions-business-central.html",
+    "url": "https://www.dynexal.com/articles/rdlc-grouping-expressions-business-central.html",
     "description": "Learn RDLC grouping and expressions in Microsoft Dynamics 365 Business Central with practical Report Builder examples for groups, totals, IIF, formatting, scope, page breaks and troubleshooting.",
     "keywords": [
       "business",
@@ -4193,7 +4193,7 @@
   },
   {
     "title": "RDLC Reports in Business Central: Complete Beginner Guide | Dynexal",
-    "url": "https://dynexal.com/articles/rdlc-reports-business-central.html",
+    "url": "https://www.dynexal.com/articles/rdlc-reports-business-central.html",
     "description": "Learn how to build RDLC reports in Microsoft Dynamics 365 Business Central with AL datasets, dataitems, columns, Report Builder, layouts, filters, troubleshooting and best practices.",
     "keywords": [
       "rdlc",
@@ -4307,7 +4307,7 @@
   },
   {
     "title": "Report Extensions in Business Central AL: Complete Practical Guide | Dynexal",
-    "url": "https://dynexal.com/articles/reportextension-business-central-al.html",
+    "url": "https://www.dynexal.com/articles/reportextension-business-central-al.html",
     "description": "Learn how to extend standard Business Central reports with AL reportextension objects, add columns, request-page changes, layouts and practical customization patterns.",
     "keywords": [
       "report",
@@ -4376,7 +4376,7 @@
   },
   {
     "title": "Shopify and Business Central Integration: Complete Guide | Dynexal",
-    "url": "https://dynexal.com/articles/shopify-business-central-integration.html",
+    "url": "https://www.dynexal.com/articles/shopify-business-central-integration.html",
     "description": "Learn Shopify and Microsoft Dynamics 365 Business Central integration with practical guidance for products, inventory, prices, customers, orders, fulfillment, synchronization and troubleshooting.",
     "keywords": [
       "shopify",
