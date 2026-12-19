@@ -8,7 +8,7 @@ async function sitemapUrls(request) {
   const response = await request.get(`${BASE}/sitemap.xml`);
   expect(response.status()).toBe(200);
   const xml = await response.text();
-  return [...xml.matchAll(/<loc>(https:\/\/dynexal\.com\/[^<]+)<\/loc>/g)].map(m => m[1]);
+  return [...xml.matchAll(/<loc>(https:\/\/www\.dynexal\.com\/[^<]+)<\/loc>/g)].map(m => m[1]);
 }
 
 test('all sitemap URLs return HTTP 200', async ({ request }) => {
