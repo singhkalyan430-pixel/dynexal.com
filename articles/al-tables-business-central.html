@@ -5,14 +5,14 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8410579032864445" crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Learn AL tables in Microsoft Dynamics 365 Business Central with practical examples covering fields, keys, data types, table extensions, and common beginner mistakes.">
+<meta name="description" content="Learn AL tables in Business Central with practical AL examples covering fields, enums, keys, table relations, table extensions, validation and performance design.">
 <meta name="author" content="Dynexal">
 <link rel="icon" type="image/svg+xml" href="../assets/dynexal-mark.svg">
-<link rel="canonical" href="https://dynexal.com/articles/al-tables-business-central.html">
+<link rel="canonical" href="https://www.dynexal.com/articles/al-tables-business-central.html">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://dynexal.com/articles/al-tables-business-central.html">
+<meta property="og:url" content="https://www.dynexal.com/articles/al-tables-business-central.html">
 <meta property="og:title" content="AL Tables in Business Central: Complete Beginner Guide | Dynexal">
-<meta property="og:description" content="A practical beginner guide to AL tables in Microsoft Dynamics 365 Business Central, including fields, keys, data types, table extensions, and examples.">
+<meta property="og:description" content="A practical developer guide to AL tables, fields, enums, keys, table relations, extensions and validation in Business Central.">
 <meta property="og:site_name" content="Dynexal">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="AL Tables in Business Central: Complete Beginner Guide | Dynexal">
@@ -26,8 +26,8 @@
   "description": "A practical beginner guide to AL tables in Microsoft Dynamics 365 Business Central, including fields, keys, data types, table extensions, and examples.",
   "author": {"@type": "Organization", "name": "Dynexal"},
   "publisher": {"@type": "Organization", "name": "Dynexal"},
-  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://dynexal.com/articles/al-tables-business-central.html"},
-  "url": "https://dynexal.com/articles/al-tables-business-central.html",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.dynexal.com/articles/al-tables-business-central.html"},
+  "url": "https://www.dynexal.com/articles/al-tables-business-central.html",
   "inLanguage": "en"
 }
 </script>
@@ -47,16 +47,48 @@
 <a href="../about.html">About</a>
 </nav><nav class="header-social" aria-label="Follow Dynexal Technologies"><span class="header-social-label">Follow us for updates</span><a href="https://www.linkedin.com/search/results/companies/?keywords=Dynexal%20Technologies" target="_blank" rel="noopener noreferrer" aria-label="Find Dynexal Technologies on LinkedIn"><span aria-hidden="true">in</span></a><a href="https://www.facebook.com/share/1FVCP2i81Y/" target="_blank" rel="noopener noreferrer" aria-label="Dynexal Technologies on Facebook"><span aria-hidden="true">f</span></a></nav><button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button></div></header>
 <main class="article">
-<a class="back" href="../tutorials.html">← Back to Tutorials</a><span class="section-label">AL DEVELOPMENT</span>
-<h1>AL Tables in Business Central: Complete Beginner Guide</h1><p class="meta">Dynexal • Beginner Guide • 10 min read</p>
-<p class="intro">Tables are one of the most important building blocks in Business Central. They define how business data is stored and are the foundation for pages, reports, APIs and many other AL objects.</p>
-<div class="note"><strong>In this guide:</strong> table structure, fields, keys, a practical table example, table extensions and common mistakes.</div>
-<h2>What is a table in Business Central?</h2>
-<p>A Business Central table defines a set of fields that represent business data. For example, a custom application might need to store support tickets, project requests or external order references. The table provides the data structure that other objects can work with.</p>
-<h2>Create a simple AL table</h2>
-<p>Here is a small example of a custom table for storing project information:</p>
-<pre><code>table 50100 "Dynexal Project"
+<a class="back" href="../tutorials.html">← Back to Tutorials</a><span class="section-label">AL DEVELOPMENT • BEGINNER</span>
+<h1>AL Tables in Business Central: Practical Developer Guide</h1><p class="meta">Dynexal • Beginner to Intermediate • Updated 19 December 2026</p>
+<p class="intro">An AL table defines the structure of application data in Microsoft Dynamics 365 Business Central. This guide walks through fields, data types, primary and secondary keys, table properties, extensions, validation, and the design decisions that make custom data maintainable.</p>
+<div class="note"><strong>Practical scenario:</strong> a company wants to track internal projects with a project number, name, customer, planned start date and status. We will model that data and explain how the table fits into a Business Central extension.</div>
+<h2>1. What an AL table does</h2>
+<p>A table stores records and defines the fields available on those records. Pages provide a user interface, reports read and present data, codeunits implement business logic, and API pages can expose selected data to external systems. These objects work together, but the table is the data foundation.</p>
+<p>Before creating a table, define the business entity, who owns each field, whether values are mandatory, how records are identified, and which processes will read or update the data. Avoid creating fields simply because they might be useful later.</p>
+<h2>2. Choose suitable AL data types</h2>
+<table><thead><tr><th>Data type</th><th>Typical use</th><th>Design note</th></tr></thead><tbody>
+<tr><td><code>Code[20]</code></td><td>Document numbers, identifiers, codes</td><td>Use for normalized identifiers; define a sensible maximum length.</td></tr>
+<tr><td><code>Text[100]</code></td><td>Names and descriptions</td><td>Choose a length that reflects the business requirement.</td></tr>
+<tr><td><code>Integer</code></td><td>Whole-number counts or sequence values</td><td>Do not use it for money or fractional quantities.</td></tr>
+<tr><td><code>Decimal</code></td><td>Amounts, rates and quantities</td><td>Consider rounding and currency/measurement context.</td></tr>
+<tr><td><code>Date</code> / <code>DateTime</code></td><td>Business dates or timestamps</td><td>Choose based on whether time-of-day matters.</td></tr>
+<tr><td><code>Boolean</code></td><td>Yes/no flags</td><td>Use only when two states accurately represent the requirement.</td></tr>
+<tr><td><code>Enum</code></td><td>A controlled set of business states</td><td>Prefer an enum over a legacy Option field in new designs.</td></tr>
+<tr><td><code>Guid</code></td><td>Globally unique identifiers</td><td>Useful for integration correlation and externally generated IDs.</td></tr>
+</tbody></table>
+<h2>3. Define a status enum</h2>
+<p>For a new extension, define the set of project states as an enum. This keeps the available values explicit and gives the status field a meaningful type.</p>
+<pre><code>enum 50100 "Dynexal Project Status"
 {
+    Extensible = true;
+
+    value(0; Open)
+    {
+        Caption = 'Open';
+    }
+    value(1; "In Progress")
+    {
+        Caption = 'In Progress';
+    }
+    value(2; Completed)
+    {
+        Caption = 'Completed';
+    }
+}</code></pre>
+<h2>4. Create the project table</h2>
+<p>The following example uses a project number as its primary key. The customer number is stored as a reference; a production solution should also define the appropriate relationship and validation behavior for its business process.</p>
+<pre><code>table 50101 "Dynexal Project"
+{
+    Caption = 'Dynexal Project';
     DataClassification = CustomerContent;
 
     fields
@@ -64,15 +96,25 @@
         field(1; "Project No."; Code[20])
         {
             Caption = 'Project No.';
+            NotBlank = true;
         }
         field(2; "Project Name"; Text[100])
         {
             Caption = 'Project Name';
+            NotBlank = true;
         }
-        field(3; "Status"; Option)
+        field(3; "Customer No."; Code[20])
+        {
+            Caption = 'Customer No.';
+            TableRelation = Customer."No.";
+        }
+        field(4; "Starting Date"; Date)
+        {
+            Caption = 'Starting Date';
+        }
+        field(5; Status; Enum "Dynexal Project Status")
         {
             Caption = 'Status';
-            OptionMembers = Open,"In Progress",Completed;
         }
     }
 
@@ -82,31 +124,56 @@
         {
             Clustered = true;
         }
+        key(CustomerStatus; "Customer No.", Status)
+        {
+        }
     }
 }</code></pre>
-<h2>Understanding the main sections</h2>
-<ul><li><strong>table</strong> defines the object ID and name.</li><li><strong>DataClassification</strong> describes the classification of the stored data.</li><li><strong>fields</strong> contains the columns that store information.</li><li><strong>keys</strong> defines how records are uniquely identified and indexed.</li></ul>
-<h2>Fields: choosing the right data type</h2>
-<p>AL provides data types such as <code>Code</code>, <code>Text</code>, <code>Integer</code>, <code>Decimal</code>, <code>Date</code>, <code>Boolean</code>, <code>Enum</code> and more. Choose the type based on the business meaning of the value rather than simply how it looks on screen.</p>
-<h2>Primary keys</h2>
-<p>A primary key identifies a record. In the example above, <code>Project No.</code> is used as the primary key. A good key should uniquely identify a record and fit the business process.</p>
-<h2>Table extensions</h2>
-<p>When you need to add fields to an existing standard Business Central table, use a table extension instead of modifying the base table.</p>
-<pre><code>tableextension 50101 CustomerExt extends Customer
+<div class="note"><strong>Important:</strong> object IDs and field IDs must be unique within their respective scopes and comply with the ID range assigned to your extension. The IDs above are illustrative; use the range configured in your own <code>app.json</code>.</div>
+<h2>5. Understand primary and secondary keys</h2>
+<p>The primary key uniquely identifies a record. In this example, <code>Project No.</code> is the primary key. A secondary key can support common filtering and sorting patterns, such as listing projects by customer and status.</p>
+<p>Do not add every possible key. Indexes have storage and write-maintenance costs. Add keys based on actual page sorting, filters, reports, or query patterns, and validate performance with realistic data volumes.</p>
+<h2>6. Extend a standard table safely</h2>
+<p>If the requirement is to add a field to an existing standard table, use a <code>tableextension</code>. Do not copy or modify the Microsoft base table. The extension below adds an external reference to Customer:</p>
+<pre><code>tableextension 50102 "Dynexal Customer Ext" extends Customer
 {
     fields
     {
-        field(50100; "Dynexal Reference"; Code[30])
+        field(50100; "Dynexal External Ref."; Code[30])
         {
-            Caption = 'Dynexal Reference';
+            Caption = 'Dynexal External Ref.';
             DataClassification = CustomerContent;
         }
     }
 }</code></pre>
-<h2>Common beginner mistakes</h2>
-<ol><li>Using a data type that does not match the business requirement.</li><li>Creating a key without considering how records will be searched.</li><li>Changing standard tables directly instead of using extensions.</li><li>Ignoring data classification for new fields.</li><li>Building a table without considering how pages, reports and integrations will consume the data.</li></ol>
-<h2>What should you learn next?</h2>
-<p>Once you understand tables, the natural next step is to build a <strong>List Page</strong> and <strong>Card Page</strong> over your table. Then learn <a href="creating-list-and-card-pages-al.html">List and Card Pages in AL</a>, <a href="page-extensions-business-central.html">page extensions</a>, actions, validation, codeunits and events.</p>
+<p>Use a field ID from your extension's allocated range. Consider whether the field needs validation, a lookup, an index, permission changes, or inclusion on a page/report/API.</p>
+<h2>7. Validation and business rules</h2>
+<p>Use field properties such as <code>NotBlank</code> and <code>TableRelation</code> where they accurately express the rule. Use field <code>OnValidate</code> triggers for field-level validation that belongs with that field, and table triggers such as <code>OnInsert</code> or <code>OnModify</code> only when the logic truly belongs at the table layer.</p>
+<p>For reusable business processes, prefer a codeunit procedure so that pages, APIs, job queues and other entry points can call the same logic. Do not rely only on page triggers for rules that must apply to API or background updates as well.</p>
+<h2>8. Data classification and privacy</h2>
+<p>Set <code>DataClassification</code> thoughtfully for each custom field. CustomerContent is a common classification for customer-related business data, but the correct classification depends on the information being stored. Avoid putting secrets, passwords or access tokens in ordinary business fields; use appropriate secure storage patterns and restrict access.</p>
+<h2>9. Common mistakes to avoid</h2>
+<ul>
+<li>Using Text for every field instead of choosing a domain-appropriate data type.</li>
+<li>Choosing a primary key that can change during the record's lifetime.</li>
+<li>Adding secondary keys without measuring query and write patterns.</li>
+<li>Duplicating standard data that should be referenced through a relation.</li>
+<li>Putting all business logic in page triggers, which may be bypassed by other entry points.</li>
+<li>Forgetting permissions, data classification, upgrade behavior and integration consumers.</li>
+<li>Changing standard objects instead of extending them through supported AL objects.</li>
+</ul>
+<h2>10. A practical test checklist</h2>
+<ol>
+<li>Compile the extension and resolve object/field ID conflicts.</li>
+<li>Create records through the intended page and confirm required-field behavior.</li>
+<li>Test invalid customer references and field validation.</li>
+<li>Check list filtering and sorting against realistic sample records.</li>
+<li>Verify permissions for users who should create, read, modify or delete projects.</li>
+<li>Test any API, report or codeunit that consumes the new table.</li>
+<li>Test extension installation and upgrade behavior in a non-production environment.</li>
+</ol>
+<h2>What to learn next</h2>
+<p>Build a List page and Card page over the table, then add actions and reusable codeunit logic. Continue with <a href="creating-list-and-card-pages-al.html">List and Card Pages in AL</a>, <a href="page-extensions-business-central.html">Page Extensions</a>, and <a href="codeunits-business-central.html">Codeunits in Business Central</a>.</p>
 <div class="article-footer"><a href="../tutorials.html">← Explore more Dynexal tutorials</a></div>
 </main><footer class="footer"><div class="container footer-wrap"><a class="logo" href="/index.html"><span class="logo-copy"><strong>Dynexal Technologies</strong><small>Learn | Build | Integrate | Grow</small></span></a><span><a href="/about.html">About</a> · <a href="/services.html">Services</a> · <a href="/portfolio.html">Portfolio</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/cookie-policy.html">Cookie Policy</a></span><nav class="footer-social" aria-label="Official social media"><a href="https://www.linkedin.com/search/results/companies/?keywords=Dynexal%20Technologies" target="_blank" rel="noopener noreferrer" aria-label="Find Dynexal Technologies on LinkedIn"><span aria-hidden="true">in</span> LinkedIn</a><a href="https://www.facebook.com/share/1FVCP2i81Y/" target="_blank" rel="noopener noreferrer" aria-label="Dynexal Technologies on Facebook"><span aria-hidden="true">f</span> Facebook</a></nav>
 <span>© 2026 Dynexal Technologies. All rights reserved. · Founded and operated by Zatin Singh · Noida, Uttar Pradesh, India · Online / Remote Services</span></div></footer><script src="../script.js?v=20261211-global-nav5"></script>
