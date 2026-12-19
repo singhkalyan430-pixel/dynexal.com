@@ -6,15 +6,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Getting Started with AL Development in Business Central | Dynexal</title>
-  <meta name="description" content="Learn how to get started with AL development in Microsoft Dynamics 365 Business Central, including extensions, tables, pages, reports, APIs and integrations.">
+  <meta name="description" content="Start AL development for Business Central: configure VS Code, understand app.json, build tables and pages, write codeunits, publish, debug and test your first extension.">
   <meta name="author" content="Dynexal">
   <link rel="icon" type="image/svg+xml" href="../assets/dynexal-mark.svg">
-  <link rel="canonical" href="https://dynexal.com/articles/getting-started-with-al.html">
+  <link rel="canonical" href="https://www.dynexal.com/articles/getting-started-with-al.html">
 
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://dynexal.com/articles/getting-started-with-al.html">
+  <meta property="og:url" content="https://www.dynexal.com/articles/getting-started-with-al.html">
   <meta property="og:title" content="Getting Started with AL Development in Business Central">
-  <meta property="og:description" content="A practical beginner guide to AL development in Microsoft Dynamics 365 Business Central, from extensions and objects to reports and integrations.">
+  <meta property="og:description" content="A practical beginner roadmap for Business Central AL development, from VS Code setup and app.json to tables, pages, codeunits, publishing and debugging.">
   <meta property="og:site_name" content="Dynexal">
 
   <meta name="twitter:card" content="summary">
@@ -26,7 +26,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Getting Started with AL Development in Business Central",
-    "description": "Learn how to get started with AL development in Microsoft Dynamics 365 Business Central, including extensions, tables, pages, reports, APIs and integrations.",
+     "description": "A practical beginner roadmap for AL development in Business Central, from environment setup to building, publishing and debugging an extension.",
     "author": {
       "@type": "Organization",
       "name": "Dynexal"
@@ -37,13 +37,13 @@
     },
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "https://dynexal.com/articles/getting-started-with-al.html"
+      "@id": "https://www.dynexal.com/articles/getting-started-with-al.html"
     },
-    "url": "https://dynexal.com/articles/getting-started-with-al.html",
+    "url": "https://www.dynexal.com/articles/getting-started-with-al.html",
     "isPartOf": {
       "@type": "WebSite",
       "name": "Dynexal",
-      "url": "https://dynexal.com/"
+      "url": "https://www.dynexal.com/"
     }
   }
   </script>
@@ -81,60 +81,133 @@
 </nav><nav class="header-social" aria-label="Follow Dynexal Technologies"><span class="header-social-label">Follow us for updates</span><a href="https://www.linkedin.com/search/results/companies/?keywords=Dynexal%20Technologies" target="_blank" rel="noopener noreferrer" aria-label="Find Dynexal Technologies on LinkedIn"><span aria-hidden="true">in</span></a><a href="https://www.facebook.com/share/1FVCP2i81Y/" target="_blank" rel="noopener noreferrer" aria-label="Dynexal Technologies on Facebook"><span aria-hidden="true">f</span></a></nav><button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button></div></header>
 
   <main class="article">
-    <a class="back" href="../index.html">← Back to Dynexal</a>
-    <span class="section-label">AL DEVELOPMENT</span>
-    <h1>Getting Started with AL Development in Business Central</h1>
-    <p class="meta">Dynexal • Beginner Guide • 8 min read</p>
-    <p class="intro">A practical starting point for developers who want to understand AL development and begin building extensions for Microsoft Dynamics 365 Business Central.</p>
-
-    <div class="hero-note"><strong>What you will learn:</strong> what AL is, why extensions matter, the basic structure of an AL project, and a practical learning path.</div>
-
-    <h2>What is AL?</h2>
-    <p>AL is the development language used to customize and extend Microsoft Dynamics 365 Business Central. Developers typically build extensions rather than changing the standard application directly, which helps keep customizations maintainable and upgrade-friendly.</p>
-
-    <h2>Why learn AL?</h2>
-    <p>AL lets you work with Business Central data and user experiences through objects such as tables, pages, reports, codeunits and extensions. It is especially useful when you need to adapt Business Central to a company's business process.</p>
-
-    <h2>Your first AL extension</h2>
-    <p>A typical extension project contains an <code>app.json</code> manifest and AL source files. A simple page extension can look like this:</p>
-    <pre><code>pageextension 50100 MyCustomerExt extends "Customer Card"
+<a class="back" href="../index.html">← Back to Dynexal</a><span class="section-label">AL DEVELOPMENT • BEGINNER</span>
+<h1>Getting Started with AL Development in Business Central</h1>
+<p class="meta">Dynexal • Beginner to Intermediate • Updated 19 December 2026</p>
+<p class="intro">AL is the application language used to build extensions for Microsoft Dynamics 365 Business Central. This guide takes you from the development environment and project manifest to your first table, page, codeunit, debugging cycle and a practical learning roadmap.</p>
+<div class="hero-note"><strong>What you will build:</strong> a small extension that stores project records and displays them in a Business Central list. You will also learn how AL objects fit together and how to validate your extension safely.</div>
+<h2>1. Understand the extension model</h2>
+<p>Business Central is extended through apps rather than by directly editing the Microsoft base application. An extension can add tables, fields, pages, reports, codeunits, enums, permissions and integration endpoints. This separation makes custom functionality easier to version, install, test and upgrade.</p>
+<p>A useful way to think about the main AL objects is:</p>
+<ul><li><strong>Table:</strong> defines the data structure.</li><li><strong>Page:</strong> presents and edits data in the client.</li><li><strong>Codeunit:</strong> contains reusable business logic and procedures.</li><li><strong>Report:</strong> processes data and produces a printable or exportable output.</li><li><strong>Enum:</strong> defines a controlled set of values.</li><li><strong>Page/Table extension:</strong> adds supported customizations to existing objects.</li></ul>
+<h2>2. Prepare your development environment</h2>
+<p>For a standard VS Code workflow, install Visual Studio Code and the Microsoft AL Language extension. Connect to a Business Central sandbox or a correctly configured on-premises development instance. The target environment determines the platform/application version, authentication settings and available symbols.</p>
+<ol><li>Open VS Code and install the <strong>AL Language</strong> extension published by Microsoft.</li><li>Use the command palette and run <code>AL: Go!</code> to create a new AL project.</li><li>Select the target environment and configure the connection details.</li><li>Download symbols so the compiler can resolve standard Business Central objects.</li><li>Review the generated <code>app.json</code> and confirm the app identity, version, platform, application and runtime settings match the target.</li></ol>
+<div class="hero-note"><strong>Version note:</strong> AL syntax and available properties can vary by Business Central release and runtime. Always compile against the symbols for the environment you are targeting and check current Microsoft Learn documentation before using a newer API.</div>
+<h2>3. Understand app.json</h2>
+<p>The <code>app.json</code> file describes your extension package. A simplified example is shown below. The values are placeholders: use a unique app ID, your publisher name, an allocated object ID range, and version/runtime values compatible with your target environment.</p>
+<pre><code>{
+  "id": "00000000-0000-0000-0000-000000000001",
+  "name": "Dynexal Project Extension",
+  "publisher": "Dynexal",
+  "version": "1.0.0.0",
+  "platform": "27.0.0.0",
+  "application": "27.0.0.0",
+  "runtime": "17.0",
+  "idRanges": [
+    {
+      "from": 50100,
+      "to": 50149
+    }
+  ]
+}</code></pre>
+<p>Do not copy these IDs blindly into a real project. The app ID must be a valid GUID, and the platform, application and runtime values must match the supported target. For production, maintain the app identity and increase the version when publishing an updated package.</p>
+<h2>4. Create your first table</h2>
+<p>Tables store business data. Start with a small entity and only add fields required by the scenario. For example, this table stores a project number and project name:</p>
+<pre><code>table 50100 "Dynexal Project"
 {
+    Caption = 'Dynexal Project';
+    DataClassification = CustomerContent;
+
+    fields
+    {
+        field(1; "Project No."; Code[20])
+        {
+            Caption = 'Project No.';
+            NotBlank = true;
+        }
+        field(2; "Project Name"; Text[100])
+        {
+            Caption = 'Project Name';
+            NotBlank = true;
+        }
+    }
+
+    keys
+    {
+        key(PK; "Project No.")
+        {
+            Clustered = true;
+        }
+    }
+}</code></pre>
+<p>Use your own allocated object range. For a real application, consider how project numbers are assigned, whether the record needs a customer relation, who can edit it, and what happens when related records are deleted or changed.</p>
+<h2>5. Create a List page</h2>
+<p>A List page allows users to browse and manage multiple project records. The <code>SourceTable</code> property connects the page to the table:</p>
+<pre><code>page 50101 "Dynexal Project List"
+{
+    PageType = List;
+    SourceTable = "Dynexal Project";
+    ApplicationArea = All;
+    UsageCategory = Lists;
+    Caption = 'Dynexal Projects';
+
     layout
     {
-        addlast(General)
+        area(Content)
         {
-            field("My Field"; Rec."No.")
+            repeater(General)
             {
-                ApplicationArea = All;
+                field("Project No."; Rec."Project No.")
+                {
+                    ApplicationArea = All;
+                }
+                field("Project Name"; Rec."Project Name")
+                {
+                    ApplicationArea = All;
+                }
             }
         }
     }
 }</code></pre>
-
-    <h2>How to approach AL development</h2>
-    <ol>
-      <li>Understand tables and table extensions.</li>
-      <li>Learn list, card and document pages.</li>
-      <li>Practice page extensions and actions.</li>
-      <li>Learn codeunits, events and error handling.</li>
-      <li>Build RDLC or Word reports.</li>
-      <li>Explore APIs and external integrations.</li>
-      <li>Build complete projects and publish them as portfolio work.</li>
-    </ol>
-
-    <h2>Recommended Dynexal learning path</h2>
-    <div class="article-links">
-      <p><a href="al-tables-business-central.html">AL Tables in Business Central</a> — learn how Business Central data structures are created and extended.</p>
-      <p><a href="creating-list-and-card-pages-al.html">Creating List and Card Pages in AL</a> — build practical Business Central user interfaces.</p>
-      <p><a href="page-extensions-business-central.html">Page Extensions in Business Central</a> — customize standard pages without modifying the base application.</p>
-      <p><a href="../tutorials.html">Explore all Dynexal Tutorials</a> — continue learning with practical Business Central topics.</p>
-    </div>
-
-    <h2>What's next?</h2>
-    <p>Start with a small extension, test it in a development environment, and gradually move toward integrations and production-ready solutions. As you progress, practice building complete projects that demonstrate tables, pages, reports, APIs and Business Central integrations.</p>
-
-    <div class="article-footer"><a class="back" href="../index.html#tutorials">← Explore more Dynexal tutorials</a></div>
-  </main>
+<p>In a larger application, create a Card page for detailed editing and connect it to the List page using the appropriate page action pattern. Review page design, captions, application areas and accessibility before releasing the feature.</p>
+<h2>6. Add reusable logic with a codeunit</h2>
+<p>Codeunits hold procedures that can be reused by pages, reports, job queues and other application entry points. A simple example checks whether a project name has been entered:</p>
+<pre><code>codeunit 50102 "Dynexal Project Management"
+{
+    procedure CheckProjectName(ProjectName: Text[100])
+    begin
+        if ProjectName = '' then
+            Error('Project Name must not be blank.');
+    end;
+}</code></pre>
+<p>This example illustrates a reusable procedure. In a production app, decide where validation belongs and ensure that important rules are enforced regardless of whether a record is changed through a page, API, background process or another codeunit.</p>
+<h2>7. Compile, publish and debug</h2>
+<ol><li>Save the AL files and run <code>AL: Package</code> or build the project to compile the extension.</li><li>Resolve compiler errors and review warnings rather than ignoring them.</li><li>Publish to a development sandbox using <code>AL: Publish</code>.</li><li>Open the relevant page and test creating, changing and viewing records.</li><li>Set breakpoints in AL code and use the debugger to inspect execution and record values.</li><li>Review the server/client error details and telemetry when diagnosing issues.</li></ol>
+<p>Never experiment directly in a live production tenant. Use a development or sandbox environment, source control and a repeatable release process.</p>
+<h2>8. Learn the core AL concepts in a sensible order</h2>
+<table><thead><tr><th>Learning area</th><th>Topics to practise</th><th>Mini exercise</th></tr></thead><tbody>
+<tr><td>Data model</td><td>Tables, fields, keys, enums, relations</td><td>Create a project table with status and customer reference.</td></tr>
+<tr><td>User interface</td><td>List, Card, Document pages, page extensions, actions</td><td>Build a list and card page for projects.</td></tr>
+<tr><td>Business logic</td><td>Codeunits, triggers, events, interfaces, error handling</td><td>Validate status changes through a reusable procedure.</td></tr>
+<tr><td>Reporting</td><td>Report datasets, RDLC/Word layouts, report extensions</td><td>Create a project summary report.</td></tr>
+<tr><td>Integration</td><td>API pages, HttpClient, JSON, OAuth, webhooks</td><td>Exchange project data with a test external service.</td></tr>
+<tr><td>Quality</td><td>Permissions, test codeunits, performance, telemetry, upgrades</td><td>Write automated tests for the main business rules.</td></tr>
+</tbody></table>
+<h2>9. Common beginner mistakes</h2>
+<ul><li>Using object IDs outside the range assigned to the extension.</li><li>Building against symbols that do not match the target environment.</li><li>Changing standard objects directly instead of using extensions.</li><li>Putting reusable business logic only in page triggers.</li><li>Ignoring permissions, data classification and upgrade behavior.</li><li>Publishing without testing key user scenarios and error paths.</li><li>Copying code examples without checking the target runtime and business requirement.</li></ul>
+<h2>10. Your first portfolio project</h2>
+<p>Build a small Project Management extension with a project table, status enum, List and Card pages, a codeunit for validation, a report and a test codeunit. Add a README that explains the business problem, architecture, setup steps, screenshots, test cases and limitations. This gives interviewers evidence of how you design and deliver an AL solution rather than only listing object types.</p>
+<h2>Continue learning with Dynexal</h2>
+<div class="article-links">
+<p><a href="al-tables-business-central.html">AL Tables in Business Central</a> — understand fields, keys, relations and table extensions.</p>
+<p><a href="creating-list-and-card-pages-al.html">Creating List and Card Pages in AL</a> — build the user interface for your data.</p>
+<p><a href="page-extensions-business-central.html">Page Extensions in Business Central</a> — customize standard pages using extension objects.</p>
+<p><a href="codeunits-business-central.html">Codeunits in Business Central</a> — organize reusable business logic.</p>
+<p><a href="../tutorials.html">Explore all Dynexal Tutorials</a> — browse more practical learning resources.</p>
+</div>
+<div class="article-footer"><a class="back" href="../index.html#tutorials">← Explore more Dynexal tutorials</a></div>
+</main>
 <footer class="footer"><div class="container footer-wrap"><a class="logo" href="/index.html"><span class="logo-copy"><strong>Dynexal Technologies</strong><small>Learn | Build | Integrate | Grow</small></span></a><span><a href="/about.html">About</a> · <a href="/services.html">Services</a> · <a href="/portfolio.html">Portfolio</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/cookie-policy.html">Cookie Policy</a></span><nav class="footer-social" aria-label="Official social media"><a href="https://www.linkedin.com/search/results/companies/?keywords=Dynexal%20Technologies" target="_blank" rel="noopener noreferrer" aria-label="Find Dynexal Technologies on LinkedIn"><span aria-hidden="true">in</span> LinkedIn</a><a href="https://www.facebook.com/share/1FVCP2i81Y/" target="_blank" rel="noopener noreferrer" aria-label="Dynexal Technologies on Facebook"><span aria-hidden="true">f</span> Facebook</a></nav>
 <span>© 2026 Dynexal Technologies. All rights reserved. · Founded and operated by Zatin Singh · Noida, Uttar Pradesh, India · Online / Remote Services</span></div></footer>
   <script src="../script.js?v=20261211-global-nav5"></script>
