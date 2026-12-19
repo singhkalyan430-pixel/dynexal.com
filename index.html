@@ -794,7 +794,7 @@ html[data-theme="dark"] .interview-promo p{color:#aebdd0}
           const comment=card.querySelector('.testimonial-comment');
           const expanded=button.getAttribute('aria-expanded')==='true';
           const full=button.dataset.full||'';
-          const short=comment.dataset.short||'';
+          const short=button.dataset.short||'';
           comment.textContent='“'+(expanded?short:full)+'”';
           button.textContent=expanded?'Read more':'Read less';
           button.setAttribute('aria-expanded',String(!expanded));
