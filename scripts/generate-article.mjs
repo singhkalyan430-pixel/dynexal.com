@@ -107,7 +107,7 @@ const articlePath = path.join(root, 'articles', `${article.slug}.html`);
 if (fs.existsSync(articlePath)) throw new Error(`Article already exists: ${article.slug}.html`);
 
 const today = new Date().toISOString().slice(0, 10);
-const canonical = `https://dynexal.com/articles/${article.slug}.html`;
+const canonical = `https://www.dynexal.com/articles/${article.slug}.html`;
 const tags = Array.isArray(article.tags) ? article.tags.slice(0, 8) : [];
 const tagText = tags.length ? tags.join(' • ') : item.category;
 
@@ -157,8 +157,8 @@ const html = `<!DOCTYPE html>
   '@type': 'TechArticle',
   headline: article.title,
   description: article.description,
-  author: { '@type': 'Organization', name: 'Dynexal', url: 'https://dynexal.com/' },
-  publisher: { '@type': 'Organization', name: 'Dynexal', url: 'https://dynexal.com/' },
+  author: { '@type': 'Organization', name: 'Dynexal', url: 'https://www.dynexal.com/' },
+  publisher: { '@type': 'Organization', name: 'Dynexal', url: 'https://www.dynexal.com/' },
   datePublished: today,
   dateModified: today,
   mainEntityOfPage: canonical
