@@ -108,7 +108,9 @@ else:
         if parser.noindex:
             continue
         rel = page.relative_to(ROOT).as_posix()
-        expected.add(BASE + "/" if rel == "index.html" else BASE + "/" + rel)
+        canonical_match = re.search(r"""<link[^>]+rel=["\']canonical["\'][^>]+href=["\']([^"\']+)["\']""", page_text, re.I)
+        expected_url = canonical_match.group(1).strip() if canonical_match else (BASE + "/" if rel == "index.html" else BASE + "/" + rel)
+        expected.add(expected_url)
     missing = sorted(expected - sitemap_urls)
     if missing:
         errors.append("SEO: sitemap missing public HTML URL(s): " + ", ".join(missing[:10]))

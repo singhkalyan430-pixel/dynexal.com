@@ -8,9 +8,9 @@
   <meta name="description" content="Learn error handling in Microsoft Dynamics 365 Business Central AL with practical examples of Error, ErrorInfo, TryFunction, Codeunit.Run, GetLastErrorText, logging and debugging.">
   <meta name="author" content="Dynexal">
   <link rel="icon" type="image/svg+xml" href="../assets/dynexal-mark.svg">
-  <link rel="canonical" href="https://dynexal.com/articles/al-error-handling-business-central.html">
+  <link rel="canonical" href="https://www.dynexal.com/articles/al-error-handling-business-central.html">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://dynexal.com/articles/al-error-handling-business-central.html">
+  <meta property="og:url" content="https://www.dynexal.com/articles/al-error-handling-business-central.html">
   <meta property="og:title" content="Business Central AL Error Handling: Error, TryFunction & Logging | Dynexal">
   <meta property="og:description" content="A practical guide to AL error handling using Error, ErrorInfo, TryFunction, Codeunit.Run, GetLastErrorText, telemetry and debugging patterns.">
   <meta property="og:site_name" content="Dynexal">
@@ -26,8 +26,8 @@
     "description":"A practical guide to AL error handling using Error, ErrorInfo, TryFunction, Codeunit.Run, GetLastErrorText, telemetry and debugging patterns.",
     "author":{"@type":"Organization","name":"Dynexal"},
     "publisher":{"@type":"Organization","name":"Dynexal"},
-    "mainEntityOfPage":{"@type":"WebPage","@id":"https://dynexal.com/articles/al-error-handling-business-central.html"},
-    "url":"https://dynexal.com/articles/al-error-handling-business-central.html",
+    "mainEntityOfPage":{"@type":"WebPage","@id":"https://www.dynexal.com/articles/al-error-handling-business-central.html"},
+    "url":"https://www.dynexal.com/articles/al-error-handling-business-central.html",
     "inLanguage":"en"
   }
   </script>
@@ -174,7 +174,7 @@ begin
     exit(true);
 end;</code></pre>
 <div class="tip"><strong>Integration tip:</strong> do not expose secrets, access tokens or unnecessary customer data in error messages. Log only the diagnostic information that is appropriate for the environment.</div>
-<p>For a deeper look at HTTP requests, headers, content and responses, see <a href="https://dynexal.com/articles/httpclient-business-central-al.html">HttpClient in Business Central AL</a>.</p>
+<p>For a deeper look at HTTP requests, headers, content and responses, see <a href="https://www.dynexal.com/articles/httpclient-business-central-al.html">HttpClient in Business Central AL</a>.</p>
 
 <h2>9. Handling JSON/API errors</h2>
 <p>External APIs often return JSON error objects. Do not assume every response has the same schema. Check the HTTP status first and then safely parse the response body.</p>
@@ -184,7 +184,7 @@ end;</code></pre>
     Error('The API request failed with HTTP status %1.',
           Response.HttpStatusCode());
 end;</code></pre>
-<p>For practical JSON parsing patterns using <code>JsonObject</code>, <code>JsonArray</code>, <code>JsonToken</code> and <code>JsonValue</code>, see <a href="https://dynexal.com/articles/json-handling-business-central-al.html">JSON Handling in Business Central AL</a>.</p>
+<p>For practical JSON parsing patterns using <code>JsonObject</code>, <code>JsonArray</code>, <code>JsonToken</code> and <code>JsonValue</code>, see <a href="https://www.dynexal.com/articles/json-handling-business-central-al.html">JSON Handling in Business Central AL</a>.</p>
 
 <h2>10. Collecting errors instead of stopping at the first one</h2>
 <p>Some processes need to validate many records and report several problems together instead of stopping at the first error. Business Central provides error collection features for scenarios such as bulk validation. This can be more user-friendly than raising one error, fixing it, rerunning the process and discovering the next problem.</p>
@@ -301,12 +301,12 @@ end;</code></pre>
 <div class="article-links">
 <strong>Related Dynexal tutorials</strong>
 <ul>
-  <li><a href="https://dynexal.com/articles/codeunits-business-central.html">Codeunits in Business Central</a></li>
-  <li><a href="https://dynexal.com/articles/al-event-subscribers-business-central.html">AL Event Subscribers</a></li>
-  <li><a href="https://dynexal.com/articles/httpclient-business-central-al.html">HttpClient in Business Central AL</a></li>
-  <li><a href="https://dynexal.com/articles/json-handling-business-central-al.html">JSON Handling in Business Central AL</a></li>
-  <li><a href="https://dynexal.com/articles/oauth-2-authentication-business-central-al.html">OAuth 2.0 Authentication in Business Central AL</a></li>
-  <li><a href="https://dynexal.com/articles/business-central-api-integration.html">Business Central API Integration</a></li>
+  <li><a href="https://www.dynexal.com/articles/codeunits-business-central.html">Codeunits in Business Central</a></li>
+  <li><a href="https://www.dynexal.com/articles/al-event-subscribers-business-central.html">AL Event Subscribers</a></li>
+  <li><a href="https://www.dynexal.com/articles/httpclient-business-central-al.html">HttpClient in Business Central AL</a></li>
+  <li><a href="https://www.dynexal.com/articles/json-handling-business-central-al.html">JSON Handling in Business Central AL</a></li>
+  <li><a href="https://www.dynexal.com/articles/oauth-2-authentication-business-central-al.html">OAuth 2.0 Authentication in Business Central AL</a></li>
+  <li><a href="https://www.dynexal.com/articles/business-central-api-integration.html">Business Central API Integration</a></li>
 </ul>
 </div>
 
