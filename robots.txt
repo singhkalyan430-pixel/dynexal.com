@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dynexal.com/sitemap.xml
+Sitemap: https://www.dynexal.com/sitemap.xml

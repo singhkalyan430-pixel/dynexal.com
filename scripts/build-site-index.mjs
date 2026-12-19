@@ -67,9 +67,9 @@ function getLastModified(relativePath) {
 
 function publicUrl(file) {
   const relative = path.relative(root, file).replaceAll(path.sep, '/');
-  if (relative === 'index.html') return 'https://dynexal.com/';
-  if (relative.endsWith('/index.html')) return `https://dynexal.com/${relative.slice(0, -10)}`;
-  return `https://dynexal.com/${relative}`;
+  if (relative === 'index.html') return 'https://www.dynexal.com/';
+  if (relative.endsWith('/index.html')) return `https://www.dynexal.com/${relative.slice(0, -10)}`;
+  return `https://www.dynexal.com/${relative}`;
 }
 
 const htmlFiles = walk(root)
