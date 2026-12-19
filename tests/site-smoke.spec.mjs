@@ -1,6 +1,6 @@
 import { test, expect } from 'playwright/test';
 
-const BASE = process.env.SMOKE_BASE_URL || 'https://dynexal.com';
+const BASE = process.env.SMOKE_BASE_URL || 'https://www.dynexal.com';
 // Assert the production site is using the current cache-busted global navigation runtime.
 const TOP_LEVEL_NAV = ['Home', 'Services', 'Solutions', 'Projects', 'Insights', 'Learning Hub', 'About', 'Contact'];
 
@@ -8,7 +8,7 @@ async function sitemapUrls(request) {
   const response = await request.get(`${BASE}/sitemap.xml`);
   expect(response.status()).toBe(200);
   const xml = await response.text();
-  return [...xml.matchAll(/<loc>(https:\/\/dynexal\.com\/[^<]+)<\/loc>/g)].map(m => m[1]);
+  return [...xml.matchAll(/<loc>(https:\/\/www\.dynexal\.com\/[^<]+)<\/loc>/g)].map(m => m[1]);
 }
 
 test('all sitemap URLs return HTTP 200', async ({ request }) => {
@@ -27,7 +27,7 @@ test('robots.txt is accessible and points to sitemap', async ({ request }) => {
   expect(response.status()).toBe(200);
   const body = await response.text();
   expect(body).toContain('Allow: /');
-  expect(body).toContain('https://dynexal.com/sitemap.xml');
+  expect(body).toContain('https://www.dynexal.com/sitemap.xml');
 });
 
 test('homepage renders without same-origin request failures or page errors', async ({ page }) => {
@@ -44,7 +44,7 @@ test('homepage renders without same-origin request failures or page errors', asy
   await expect(page).toHaveTitle(/Dynexal Technologies/i);
   await expect(page.locator('h1').first()).toBeVisible();
   await expect(page.locator('.site-header .logo-copy strong')).toHaveText('Dynexal Technologies');
-  await expect(page.locator('script[src*="script.js"]').first()).toHaveAttribute('src', /20261211-global-nav2/);
+  await expect(page.locator('script[src*="script.js"]').first()).toHaveAttribute('src', /20261211-global-nav5/);
   await expect(page.locator('.site-header .logo-mark')).toHaveCount(1);
   await expect(page.locator('.site-header .nav')).toBeVisible();
   expect(failed, failed.join('\n')).toEqual([]);

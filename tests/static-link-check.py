@@ -4,7 +4,7 @@ from urllib.parse import urlparse, unquote, urljoin
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = "https://dynexal.com"
+BASE = "https://www.dynexal.com"
 
 class Collector(HTMLParser):
     def __init__(self):
@@ -76,7 +76,7 @@ for page in html_files:
         parsed = urlparse(raw)
         if parsed.scheme and parsed.scheme not in {"http", "https"}:
             continue
-        if parsed.netloc and parsed.netloc.lower() not in {"dynexal.com", "www.dynexal.com"}:
+        if parsed.netloc and parsed.netloc.lower() not in {"www.dynexal.com", "dynexal.com"}:
             continue
 
         page_url = BASE + "/" + page.relative_to(ROOT).as_posix()
@@ -100,7 +100,7 @@ if not sitemap.exists() or sitemap.stat().st_size == 0:
     errors.append("SEO: sitemap.xml is missing or empty")
 else:
     sitemap_text = sitemap.read_text(encoding="utf-8", errors="replace")
-    sitemap_urls = set(re.findall(r"<loc>(https://dynexal\.com/[^<]*)</loc>", sitemap_text))
+    sitemap_urls = set(re.findall(r"<loc>(https://www\.dynexal\.com/[^<]*)</loc>", sitemap_text))
     expected = set()
     for page in html_files:
         parser = Collector()

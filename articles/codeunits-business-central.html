@@ -8,9 +8,9 @@
   <meta name="description" content="Learn Business Central AL codeunits with practical examples covering procedures, business logic, OnRun, calling codeunits and maintainable patterns.">
   <meta name="author" content="Dynexal">
   <link rel="icon" type="image/svg+xml" href="../assets/dynexal-mark.svg">
-  <link rel="canonical" href="https://dynexal.com/articles/codeunits-business-central.html">
+  <link rel="canonical" href="https://www.dynexal.com/articles/codeunits-business-central.html">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://dynexal.com/articles/codeunits-business-central.html">
+  <meta property="og:url" content="https://www.dynexal.com/articles/codeunits-business-central.html">
   <meta property="og:title" content="Codeunits in Business Central AL: Complete Guide | Dynexal">
   <meta property="og:description" content="Learn Business Central AL codeunits with practical examples covering procedures, business logic, OnRun, calling codeunits and maintainable patterns.">
   <meta property="og:site_name" content="Dynexal">
@@ -26,8 +26,8 @@
     "description": "A practical guide to AL codeunits in Business Central, including procedures, OnRun, reusable business logic, calling codeunits and common mistakes.",
     "author": {"@type": "Organization", "name": "Dynexal"},
     "publisher": {"@type": "Organization", "name": "Dynexal"},
-    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://dynexal.com/articles/codeunits-business-central.html"},
-    "url": "https://dynexal.com/articles/codeunits-business-central.html",
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.dynexal.com/articles/codeunits-business-central.html"},
+    "url": "https://www.dynexal.com/articles/codeunits-business-central.html",
     "inLanguage": "en"
   }
   </script>
@@ -54,7 +54,7 @@
 <div class="hero-note"><strong>What you will learn:</strong> codeunit structure, procedures, the OnRun trigger, calling codeunits, reusable business logic, event subscribers and common beginner mistakes.</div>
 
 <h2>What is a codeunit?</h2>
-<p>A codeunit is an AL object used to contain reusable business logic. Instead of putting the same logic directly inside several pages or reports, you can move it into a codeunit and call it wherever the functionality is needed. Microsoft describes codeunits as containers for AL code that can be used by many application objects. citeturn0search0</p>
+<p>A codeunit is an AL object used to contain reusable business logic. Instead of putting the same logic directly inside several pages or reports, you can move it into a codeunit and call it wherever the functionality is needed. Microsoft describes codeunits as containers for AL code that can be used by many application objects.</p>
 
 <h2>Create a simple codeunit</h2>
 <p>A basic codeunit can expose a procedure that performs a small piece of reusable logic:</p>
@@ -65,7 +65,7 @@
         Message('Customer: %1', CustomerName);
     end;
 }</code></pre>
-<p>The object ID should be unique in your extension, while the codeunit name should clearly describe its responsibility. Microsoft also recommends meaningful object naming and readable file structure for AL code. citeturn0search2</p>
+<p>The object ID should be unique in your extension, while the codeunit name should clearly describe its responsibility. Microsoft also recommends meaningful object naming and readable file structure for AL code.</p>
 
 <h2>What is a procedure?</h2>
 <p>A procedure is a method that contains a reusable block of AL code. A procedure can receive parameters, perform validation or calculations, work with records, and return a value when required.</p>
@@ -76,7 +76,7 @@ end;</code></pre>
 <p>You can keep helper procedures <code>local</code> when they should only be used inside the same object. Public procedures can be called by other objects when the access rules of the extension allow it.</p>
 
 <h2>Using the OnRun trigger</h2>
-<p>A codeunit can have an <code>OnRun()</code> trigger. It runs when the codeunit itself is run. This is different from simply calling one of its procedures. citeturn0search9</p>
+<p>A codeunit can have an <code>OnRun()</code> trigger. It runs when the codeunit itself is run. This is different from simply calling one of its procedures.</p>
 <pre><code>codeunit 50111 "Dynexal Processing"
 {
     trigger OnRun()
@@ -99,7 +99,7 @@ end;</code></pre>
     OrderManagement: Codeunit "Dynexal Order Management";
 begin
     OrderManagement.ProcessOrder('SO-1001');</code></pre>
-<p>Business Central also supports running a codeunit directly with <code>Codeunit.Run</code>. The exact form depends on whether the codeunit is associated with a table and whether a record is passed. citeturn0search10</p>
+<p>Business Central also supports running a codeunit directly with <code>Codeunit.Run</code>. The exact form depends on whether the codeunit is associated with a table and whether a record is passed.</p>
 
 <h2>Codeunits and page actions</h2>
 <p>A common real-world pattern is to keep a page action small and delegate the actual business logic to a codeunit:</p>
