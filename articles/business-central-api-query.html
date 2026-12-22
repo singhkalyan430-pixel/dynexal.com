@@ -128,6 +128,18 @@ EntitySetName = 'customerSales';</code></pre><p>These properties provide the ent
     }
 }</code></pre>
 <p>Here, <code>DataItemLink</code> connects ledger entries to the current customer. <code>SqlJoinType = LeftOuterJoin</code> can keep the parent customer in the result even when there is no matching child record.</p>
+<h2>Understand join cardinality before aggregating</h2>
+<p>A join can change the number of rows in a query result. If one customer has many ledger entries, the customer dataitem is related to multiple child rows. When you add another child dataitem or join through a non-unique field, the result can multiply rows and inflate totals.</p>
+<p>Before publishing an aggregated API Query, test at least these cases:</p>
+<ul>
+<li>A customer with no matching ledger entries.</li>
+<li>A customer with exactly one matching entry.</li>
+<li>A customer with several matching entries.</li>
+<li>Entries with positive and negative amounts, including reversals where relevant.</li>
+<li>Two customers whose identifiers or names are similar but whose keys are different.</li>
+</ul>
+<div class="warning"><strong>Important:</strong> do not assume a total is correct because the endpoint returns HTTP 200. Reconcile the API result against a known Business Central customer ledger calculation for a small test dataset.</div>
+
 <h2>Aggregation with Method = Sum</h2>
 <p>Queries can perform calculations such as sums and averages. A common integration scenario is returning a total sales amount per customer.</p>
 <pre><code>column(totalSalesAmount; "Sales (LCY)")
