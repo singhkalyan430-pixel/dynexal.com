@@ -149,7 +149,7 @@ EntitySetName = 'customerSales';</code></pre><p>These properties provide the ent
 }</code></pre>
 <p>Aggregation can reduce the number of API calls required by an external system. Always test grouping and join behavior with your actual data before relying on totals in production.</p>
 <h2>Filtering API Query data</h2>
-<p>An API Query can expose a filter row on a dataitem. The filter row belongs inside the relevant <code>dataitem</code> block, alongside its columns. It references a source-table field but doesn't add that field as a returned data column.</p>
+<p>A Query object supports dataitem filters, column filters and filter rows. A filter row references a source-table field but does not add that field to the returned dataset. To define a filter row, include a <code>filter</code> control inside the relevant <code>dataitem</code> and set its <code>ColumnFilter</code> property.</p>
 <pre><code>dataitem(LedgerEntry; "Cust. Ledger Entry")
 {
     DataItemLink = "Customer No." = Customer."No.";
@@ -161,13 +161,13 @@ EntitySetName = 'customerSales';</code></pre><p>These properties provide the ent
         Method = Sum;
     }
 
-    filter(postingDateFilter; "Posting Date")
+    filter(globalDimension1Filter; "Global Dimension 1 Code")
     {
-        Caption = 'postingDateFilter', Locked = true;
+        ColumnFilter = 'SALES';
     }
 }</code></pre>
-<p>This is a structural example to place within the query's <code>elements</code> section. A filter row can be used for runtime filtering through the Query object's filter methods when the query is executed in AL. Don't assume that the filter name automatically maps to a particular URL expression; inspect the published API metadata and test the request against your Business Central version.</p>
-<p>For the differences between dataitem filters, column filters and filter rows, see <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-query-filters">Microsoft Learn: Filtering in Query objects</a>.</p>
+<p>Here, <code>SALES</code> is an example dimension value; replace it with a value that exists in the target company. The filter row's <code>ColumnFilter</code> is a query-object filter, not a guarantee that an external REST caller can pass a parameter with the same name. If you execute a Query object from AL, you can change a filter row at runtime with <code>SetFilter</code> or <code>SetRange</code> before opening the query. For an API Query endpoint, verify the published metadata and test the supported OData filter syntax rather than assuming the AL filter-row name becomes a URL parameter.</p>
+<p>Microsoft's documentation explains the differences between dataitem filters, column filters, filter rows and runtime Query methods: <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-query-filters">Filtering in Query objects</a>.</p>
 <h2>API endpoint structure</h2>
 <p>Partner-created Business Central APIs use a route based on the publisher, group and version. In simplified form:</p>
 <pre><code>{Base URL}/{Environment}/api/{publisher}/{group}/{version}/{endpoint}</code></pre>
