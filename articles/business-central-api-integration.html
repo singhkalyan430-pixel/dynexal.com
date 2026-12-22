@@ -136,7 +136,7 @@
 <li><strong>EntityName</strong> defines the singular entity name.</li>
 <li><strong>EntitySetName</strong> defines the collection name.</li>
 <li><strong>ODataKeyFields</strong> identifies the field used as the OData key; <code>SystemId</code> is commonly used for API pages.</li>
-<li><strong>DelayedInsert</strong> is commonly used on API pages so records are inserted when the request is ready to commit.</li>
+<li><strong>DelayedInsert</strong> must be set to <code>true</code> on API pages. Microsoft documents it as delaying insertion until the record is left; it is a page-lifecycle property, not a promise that the request waits until a separate business-process step is complete.</li>
 </ul>
 
 <h2>API Page vs API Query</h2>
