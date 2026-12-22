@@ -158,6 +158,12 @@
 Authorization: Bearer {access-token}</code></pre>
 <p>For troubleshooting, first remove optional query parameters and confirm that the basic endpoint works. Then add one option at a time.</p>
 
+<h2>Build and encode filter URLs safely</h2>
+<p>When a filter contains spaces, quotation marks, ampersands or other reserved characters, the final HTTP URL must be encoded correctly. In Postman, enter query parameters in the Params tab where possible instead of manually concatenating an unescaped URL. When building a URL in code, use the platform's URI/query-parameter encoder.</p>
+<p>Do not accept an arbitrary filter string from an untrusted browser and append it directly to a Business Central request. Allow-list the fields and operators your application supports, validate values against their expected data types, and encode each value. This reduces malformed requests and prevents callers from querying fields or combinations your application did not intend to expose.</p>
+<p>For example, a reporting screen might allow filtering by a known status and a date range, rather than allowing the user to submit any OData expression.</p>
+<div class="tip"><strong>Practical debugging:</strong> first send the endpoint without query options, then add one parameter at a time. If a request fails, inspect the exact encoded URL and compare the property names with the endpoint metadata.</div>
+
 <h2>Combining options</h2>
 <p>Query options can often be combined when supported by the endpoint.</p>
 <pre><code>GET .../customers?$select=id,number,displayName&amp;$filter=blocked eq false&amp;$orderby=displayName&amp;$top=25</code></pre>
