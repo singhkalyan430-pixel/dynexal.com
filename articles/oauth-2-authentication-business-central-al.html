@@ -23,7 +23,16 @@
 <div class="note"><strong>Developer takeaway:</strong> Think of OAuth as a secure way to obtain an access token. Your integration sends that token with the API request instead of sending a Business Central username and password.</div>
 <h2>OAuth 2.0 flow in simple terms</h2><ol><li>Register an application in Microsoft Entra ID.</li><li>Give the application the required Business Central permissions.</li><li>The application authenticates with Microsoft Entra ID.</li><li>Microsoft Entra ID issues an access token.</li><li>The client sends the token in an HTTP Authorization header.</li><li>Business Central validates the token and permissions before serving the API request.</li></ol>
 <h2>User authentication vs service-to-service authentication</h2><p>OAuth can be used for interactive scenarios where a user signs in and for unattended integrations. For background jobs, middleware, scheduled synchronization and other integrations that do not require a user interaction, S2S authentication uses the OAuth 2.0 client credentials flow.</p>
-<h2>Microsoft Entra ID app registration</h2><p>A typical S2S integration starts by registering an application in the Microsoft Entra tenant. The application has an identity represented by values such as a client ID and tenant ID. The application is then granted access in Business Central.</p><p>The Business Central setup requires registering the application in Microsoft Entra ID and granting the application access in Business Central.</p>
+<h2>Microsoft Entra ID app registration</h2><p>A typical S2S integration starts by registering an application in the Microsoft Entra tenant. The application has an identity represented by values such as a client ID and tenant ID. The application is then granted access in Business Central.</p><p>The Entra app registration alone does not grant access to Business Central data. Complete both the identity-platform setup and the Business Central authorization step:</p>
+<ol>
+<li>In Microsoft Entra admin center, open the app registration and copy its Application (client) ID and Directory (tenant) ID.</li>
+<li>Under <strong>API permissions</strong>, add <strong>Dynamics 365 Business Central</strong> application permission <code>API.ReadWrite.All</code> for API and web-service access. Add <code>Automation.ReadWrite.All</code> only when the integration also calls Business Central automation APIs. Grant tenant admin consent when required by your tenant's consent policy.</li>
+<li>In Business Central, search for <strong>Microsoft Entra Applications</strong>, create an entry using the same client ID, and set its state to <strong>Enabled</strong>.</li>
+<li>Assign the application only the permission sets needed for its workload. Applications cannot be assigned <code>SUPER</code>; use least privilege and test the exact read/write operations.</li>
+<li>Use the tenant-specific token endpoint and request the Business Central resource scope <code>https://api.businesscentral.dynamics.com/.default</code> for the client-credentials flow.</li>
+</ol>
+<div class="note"><strong>Important distinction:</strong> Entra API permissions and Business Central permission sets are separate controls. A valid token does not bypass Business Central authorization. For on-premises deployments, configure Microsoft Entra authentication with OpenID Connect and ensure the server's <code>ValidAudiences</code> includes <code>https://api.businesscentral.dynamics.com</code>.</div>
+<p>Microsoft's S2S setup guide documents the Entra permissions, the Business Central <strong>Microsoft Entra Applications</strong> page, consent and permission assignment.</p>
 <h2>Important OAuth terms</h2><ul><li><strong>Tenant ID:</strong> Identifies the Microsoft Entra tenant.</li><li><strong>Client ID:</strong> Identifies the registered application.</li><li><strong>Client secret:</strong> A credential used by a confidential client. Treat it as a secret and never hard-code it in source control.</li><li><strong>Access token:</strong> A short-lived credential presented to the protected API.</li><li><strong>Scope:</strong> Defines the target resource and permissions requested by the client.</li><li><strong>Authorization server:</strong> Microsoft Entra ID issues tokens for the integration.</li></ul>
 <h2>Client credentials flow</h2><p>For unattended Business Central integrations, the client credentials flow is a common pattern. The application authenticates with its own identity rather than impersonating a user. The Business Central resource scope is <code>https://api.businesscentral.dynamics.com/.default</code>.</p>
 <pre><code>POST https://login.microsoftonline.com/&lt;tenantId&gt;/oauth2/v2.0/token
@@ -56,18 +65,36 @@ Authorization: Bearer &lt;access_token&gt;</code></pre><p>Business Central API e
         }
     }
 }</code></pre><p>Authentication and authorization are separate from the API object's AL definition. The API endpoint must still be protected by appropriate Business Central permissions.</p>
-<h2>Calling OAuth-protected APIs from AL</h2><p>When Business Central itself acts as the client of an external OAuth-protected service, AL can use <code>HttpClient</code> to send HTTP requests. The access-token acquisition flow depends on the external provider. Business Central also includes OAuth 2.0 management functionality in the application for supported OAuth scenarios.</p><pre><code>HttpClient.DefaultRequestHeaders().Add(
-    'Authorization',
-    StrSubstNo('Bearer %1', AccessToken)
-);
+<h2>Calling OAuth-protected APIs from AL</h2>
+<p>This is a different direction from the earlier example: Business Central is now the OAuth client and calls an external provider's protected API. The provider determines the token endpoint, grant type, scopes and credential requirements. Do not assume the Business Central S2S scope shown above applies to another provider.</p>
+<p>For Business Central 2023 release wave 2 (version 23) and later, use <code>SecretText</code> for credentials and tokens where supported. The following example demonstrates only how to attach an already-acquired token securely; it does not implement the provider-specific token request.</p>
+<pre><code>var
+    Client: HttpClient;
+    Headers: HttpHeaders;
+    AccessToken: SecretText;
+    Endpoint: Text;
+    Response: HttpResponseMessage;
+begin
+    Headers := Client.DefaultRequestHeaders();
+    Headers.Add(
+        'Authorization',
+        SecretStrSubstNo('Bearer %1', AccessToken)
+    );
 
-if not HttpClient.Get(Endpoint, Response) then
-    Error('The HTTP request could not be sent.');</code></pre><p>For production integrations, keep secrets out of source code and use an appropriate secure configuration or secret-management approach.</p>
+    if not Client.Get(Endpoint, Response) then
+        Error('The HTTP request could not be sent.');
+
+    if not Response.IsSuccessStatusCode() then
+        Error('The external service returned HTTP %1.',
+            Response.HttpStatusCode());
+end;</code></pre>
+<p>For extensions that make outbound HTTP calls, enable <code>allowHttpClientRequests</code> in <code>app.json</code> and approve the extension's outbound requests in the environment when prompted. Check both the transport result and the HTTP status code; a successful <code>HttpClient.Get</code> call does not necessarily mean the remote API returned a 2xx response.</p>
+<p>Use a provider-supported OAuth library or a carefully implemented token flow to acquire and refresh the token. Keep client credentials in secure configuration, protect token-handling procedures with <code>[NonDebuggable]</code> where appropriate, and never write tokens or authorization headers to telemetry or logs.</p>
 <h2>OAuth vs Basic Authentication</h2><p>Business Central documentation recommends OAuth rather than web service access keys for modern authentication. Access keys using Basic Authentication are deprecated and aren't supported for Business Central online. OAuth provides short-lived access tokens and integrates with Microsoft Entra ID.</p>
 <div class="warning"><strong>Security warning:</strong> Never publish client secrets, access tokens or other credentials in GitHub repositories, screenshots, tutorials or frontend JavaScript. If a secret is exposed, rotate it immediately.</div>
 <h2>Common OAuth errors</h2><h3>401 Unauthorized</h3><p>Usually indicates that the access token is missing, invalid, expired or intended for a different resource.</p><h3>403 Forbidden</h3><p>The token may be valid, but the application or user does not have the required Business Central permissions.</p><h3>Invalid audience</h3><p>Check that the token was requested for the correct Business Central resource. Incorrect audiences can cause authentication failures, particularly in on-premises configurations.</p><h3>Invalid client</h3><p>Verify the tenant, client ID, client credential and Microsoft Entra app configuration.</p>
 <h2>OAuth 2.0 best practices</h2><ul><li>Use OAuth 2.0 instead of deprecated Basic Authentication for modern Business Central web-service integrations.</li><li>Use S2S/client credentials for unattended integrations where appropriate.</li><li>Never hard-code client secrets in AL source code.</li><li>Request only the permissions required by the integration.</li><li>Handle token expiration and acquire a new token when necessary.</li><li>Log useful error information without logging secrets or full access tokens.</li><li>Use HTTPS for all production API traffic.</li><li>Separate development, test and production application registrations or configurations where appropriate.</li></ul>
-<h2>Real-world integration architecture</h2><pre><code>External App / Middleware
+<p>Microsoft references: <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/administration/automation-apis-using-s2s-authentication">Using service-to-service (S2S) authentication</a>, <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-secret-text">Protecting sensitive values with SecretText</a>, and <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/methods-auto/httpheaders/httpheaders-add-string-secrettext-method">HttpHeaders.Add(Text, SecretText)</a>.</p><h2>Real-world integration architecture</h2><pre><code>External App / Middleware
         |
         | OAuth 2.0
         v
