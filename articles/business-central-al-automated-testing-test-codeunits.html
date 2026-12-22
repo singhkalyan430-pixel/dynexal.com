@@ -18,19 +18,35 @@
 <h2>1. Why automated testing matters</h2>
 <p>Manual testing is useful, but repeating the same scenarios after every change is expensive. Automated tests turn important business expectations into executable checks that can be run consistently.</p>
 <h2>2. Test codeunit structure</h2>
-<div class="code">codeunit 50100 "Customer Tests"
+<p>A test codeunit uses <code>Subtype = Test</code>. Each test method must have the <code>[Test]</code> attribute and be a global procedure. The following example tests a simple Customer insert. It uses the platform's automatic rollback model, so it must not call <code>Commit()</code>.</p>
+<div class="code">codeunit 50100 "Dynexal Customer Tests"
 {
     Subtype = Test;
 
     [Test]
-    procedure CustomerCreationWorks()
+    [TransactionModel(TransactionModel::AutoRollback)]
+    procedure CustomerCanBeInserted()
+    var
+        Customer: Record Customer;
     begin
         // Arrange
+        Customer.Init();
+        Customer."No." := 'DYN-TEST-001';
+        Customer.Name := 'Dynexal Test Customer';
+
         // Act
+        Customer.Insert(true);
+
         // Assert
+        if not Customer.Get('DYN-TEST-001') then
+            Error('Expected customer record was not created.');
+
+        if Customer.Name <> 'Dynexal Test Customer' then
+            Error('Customer name was not stored as expected.');
     end;
 }</div>
-<p>Test objects and available testing features depend on the Business Central version and test framework used by the project.</p>
+<p>This is a teaching example, not a complete test suite. In a real project, use a controlled number-series strategy or unique test data, and test the business procedure that owns the behavior rather than only proving that the platform can insert a record.</p>
+<p><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-test-codeunits-and-test-methods" target="_blank" rel="noopener">Microsoft Learn — Test codeunits and test methods</a></p>
 <h2>3. Arrange, Act, Assert</h2>
 <p>A simple test structure is:</p>
 <ol><li><strong>Arrange:</strong> create the required test data and setup.</li><li><strong>Act:</strong> execute the business logic.</li><li><strong>Assert:</strong> verify the expected result.</li></ol>
@@ -51,19 +67,33 @@
     'Expected integration log entry was not created.');</div>
 <p>The exact assertion library and helper methods should match the test framework available in your Business Central project.</p>
 <h2>6. Test data and isolation</h2>
-<p>Tests should avoid depending on unrelated production-like records already present in a database. Create controlled data where possible and use the framework's isolation and setup mechanisms appropriately.</p>
+<p>Tests should avoid depending on unrelated records already present in the database. Create controlled data and make each test independent of the order in which other tests run. Business Central provides transaction controls at two levels:</p>
+<ul>
+<li><code>TransactionModel::AutoRollback</code> runs the test in a transaction that is rolled back at the end. It is appropriate when the code under test does not call <code>Commit()</code>; a call to <code>Commit()</code> causes an error in this model.</li>
+<li><code>TransactionModel::AutoCommit</code> allows commits made by the code under test. Committed changes are not automatically undone by the test method itself; configure test-runner isolation or clean up data deliberately.</li>
+<li><code>TransactionModel::None</code> does not start a test transaction and is intended for scenarios that don't require the test method to write setup data.</li>
+</ul>
+<p>The test runner's <code>TestIsolation</code> property can roll back changes after each test method (<code>Function</code>) or test codeunit (<code>Codeunit</code>). The default is <code>Disabled</code>, so don't assume isolation is automatic in every runner configuration.</p>
+<p><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/attributes/devenv-transactionmodel-attribute" target="_blank" rel="noopener">Microsoft Learn — TransactionModel</a> · <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/properties/devenv-testisolation-property" target="_blank" rel="noopener">TestIsolation property</a></p>
 <div class="note"><strong>Good test:</strong> predictable input → one clear business action → explicit expected result.</div>
 <h2>7. Testing errors</h2>
 <p>Negative tests are especially valuable. If a procedure must reject an invalid value, the test should verify that the expected error or failure behavior occurs rather than only testing the successful path.</p>
 <h2>8. Integration testing</h2>
-<p>For external APIs, avoid making a test suite depend on a live third-party service for every run. Where practical, separate the integration boundary so business logic can be tested with controlled implementations or test doubles, while a smaller set of integration tests verifies the real connection.</p>
+<p>For external APIs, avoid making every test depend on a live third-party service. Separate business rules from the HTTP transport boundary so the business logic can be tested with controlled responses or test doubles. Keep a smaller set of environment-controlled integration tests for authentication, endpoint configuration, serialization and the real connection. Never place production credentials in test code or source control.</p>
+<h3>Testing pages and user interactions</h3>
+<p>Use a <code>TestPage</code> when you need to verify page fields, actions, filters, parts or navigation through AL without displaying a client UI. Use handler methods such as <code>ConfirmHandler</code>, <code>MessageHandler</code> or <code>ModalPageHandler</code> when the code under test requests user interaction. Register the required handler in the test method's <code>HandlerFunctions</code> attribute and verify the interaction's expected outcome.</p>
+<p>Test pages still execute on the Business Central Server. Select the transaction model to match the scenario, especially when page triggers write data.</p>
+<p><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-testing-pages" target="_blank" rel="noopener">Microsoft Learn — Test pages</a> · <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-test-codeunits-and-test-methods" target="_blank" rel="noopener">Test methods and handler methods</a></p>
 <h2>9. Common mistakes</h2>
 <ul><li>Testing only the happy path.</li><li>Using shared data that makes tests order-dependent.</li><li>Writing tests that assert implementation details instead of business behavior.</li><li>Creating tests that are too large to diagnose when they fail.</li><li>Depending on unstable external services for every unit-style test.</li></ul>
 <h2>10. Practical test checklist</h2>
 <ul><li>Test the normal scenario.</li><li>Test invalid input.</li><li>Test boundary values.</li><li>Test duplicate or missing records.</li><li>Verify expected errors.</li><li>Keep test data controlled.</li><li>Run tests after meaningful code changes.</li></ul>
 <h2>11. Interview questions</h2>
 <ol><li>What is a test codeunit?</li><li>What is the Arrange-Act-Assert pattern?</li><li>Why should automated tests avoid shared uncontrolled data?</li><li>How would you test an error scenario?</li><li>How would you test an integration without depending on a live external API every time?</li></ol>
-<h2>Conclusion</h2><p>Automated AL testing makes Business Central development safer and more repeatable. Start with important business rules, add negative and edge-case scenarios, and keep test data and integration boundaries under control.</p>
+<h2>How to run tests in a delivery pipeline</h2>
+<p>Keep test code in a dedicated test app or test project, separate from the production extension where appropriate. Run the tests against the same target Business Central version and dependencies used by the build. A practical CI sequence is: compile the production app, compile the test app, publish/install the required apps in a disposable test environment, run the selected test suite, and fail the pipeline when a test fails. For larger suites, Microsoft recommends container-based environments as a standard approach for repeatable test execution and CI/CD gates.</p>
+<p><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-testing-application" target="_blank" rel="noopener">Microsoft Learn — Testing the application overview</a></p>
+<h2>Conclusion</h2><p>Automated AL testing makes Business Central development safer and more repeatable. Start with important business rules, add negative and edge-case scenarios, understand transaction isolation, test page interactions with TestPage and handlers, and keep external integrations controlled. Treat the examples as a starting point and compile them against the target runtime and test-library dependencies before adopting them.</p>
 <section class="article-related" style="margin-top:40px"><h2>Related Dynexal Tutorials</h2><div class="related"><a href="../tutorials.html">Browse all Business Central tutorials →</a></div></section>
 </article></main><footer class="footer"><div class="container footer-wrap"><a class="logo" href="/index.html"><span class="logo-copy"><strong>Dynexal Technologies</strong><small>Learn | Build | Integrate | Grow</small></span></a><span><a href="/about.html">About</a> · <a href="/services.html">Services</a> · <a href="/portfolio.html">Portfolio</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a> · <a href="/cookie-policy.html">Cookie Policy</a></span><nav class="footer-social" aria-label="Official social media"><a href="https://www.linkedin.com/search/results/companies/?keywords=Dynexal%20Technologies" target="_blank" rel="noopener noreferrer" aria-label="Find Dynexal Technologies on LinkedIn"><span aria-hidden="true">in</span> LinkedIn</a><a href="https://www.facebook.com/share/1FVCP2i81Y/" target="_blank" rel="noopener noreferrer" aria-label="Dynexal Technologies on Facebook"><span aria-hidden="true">f</span> Facebook</a></nav>
 <span>© 2026 Dynexal Technologies. All rights reserved. · Founded and operated by Zatin Singh · Noida, Uttar Pradesh, India · Online / Remote Services</span></div></footer><script src="../script.js?v=20261219-global-nav6"></script><script id="dynexal-nav-href-fix">
