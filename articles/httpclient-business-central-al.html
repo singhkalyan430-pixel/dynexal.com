@@ -204,12 +204,23 @@ end;</code></pre>
 var
     Client: HttpClient;
     Request: HttpRequestMessage;
+    RequestContent: HttpContent;
+    ContentHeaders: HttpHeaders;
     Response: HttpResponseMessage;
     Headers: HttpHeaders;
+    JsonBody: Text;
 begin
+    JsonBody := '{"name":"Updated customer"}';
+    RequestContent.WriteFrom(JsonBody);
+    RequestContent.GetHeaders(ContentHeaders);
+    if ContentHeaders.Contains('Content-Type') then
+        ContentHeaders.Remove('Content-Type');
+    ContentHeaders.Add('Content-Type', 'application/json');
+
     Request.Method := 'PATCH';
     Request.SetRequestUri(
         'https://example.com/api/customers/1001');
+    Request.Content := RequestContent;
 
     Headers := Request.GetHeaders();
     Headers.Add('Accept', 'application/json');
@@ -222,7 +233,7 @@ begin
 
     Response.Content().ReadAs(ResponseText);
 end;</code></pre>
-<p>For PATCH requests, the request content would normally contain the fields being updated. The exact payload and headers depend on the external API.</p>
+<p>This example sends a JSON body with the PATCH request. Replace the URL and payload with the external API's contract; some APIs require an ETag or a specific concurrency header. Microsoft documents PATCH through <code>HttpClient.Send</code>, because there is no dedicated <code>HttpClient.Patch</code> method.</p>
 <p><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/methods-auto/httpclient/httpclient-send-method">Microsoft Learn: HttpClient.Send</a></p>
 
 <h2>PUT and DELETE requests</h2>
@@ -267,10 +278,15 @@ if not Client.Delete(ApiUrl, Response) then
 <h2>HttpClient timeout</h2>
 <p>The <code>HttpClient.Timeout</code> method gets or sets the duration before the request times out. Microsoft currently documents a default timeout of 100 seconds, subject to the Business Central Server's maximum timeout configuration.</p>
 <pre><code>Client.Timeout := 30000;</code></pre>
-<p>Use timeouts deliberately. Increasing the timeout does not fix a slow or unreliable integration; it only makes the calling session wait longer.</p>
+<p>The value is a <code>Duration</code> expressed in milliseconds, so <code>30000</code> means 30 seconds. The documented default is currently 100 seconds. The configured Business Central Server maximum timeout also applies (default five minutes); setting a value above that maximum causes an error. Choose a timeout based on the external service's expected response time rather than increasing it blindly.</p>
 <p><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/methods-auto/httpclient/httpclient-timeout-method">Microsoft Learn: HttpClient.Timeout</a></p>
 
-<h2>Performance considerations</h2>
+<h2>Server certificate validation</h2>
+<p>Business Central validates the TLS server certificate for outbound HttpClient requests by default. In Business Central 27.0, certificate validation is enforced; do not disable it to work around an endpoint certificate problem. Fix the endpoint's certificate chain, hostname or trust configuration instead. The <code>UseServerCertificateValidation</code> API is available from runtime 15.0, but disabling validation weakens transport security and is not a production fix.</p>
+<p><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/methods-auto/httpclient/httpclient-useservercertificatevalidation-method">Microsoft Learn: UseServerCertificateValidation</a></p>
+
+<p>Microsoft documents a maximum response buffer of 150 MiB for Business Central online. For on-premises, <code>NavHttpClientMaxResponseContentSize</code> controls the limit and defaults to 150 MiB. Avoid downloading large files into a response buffer when a streaming or file-transfer design is more appropriate. The request URI must be an absolute URI, and network, DNS, TLS certificate and timeout failures can cause the call to return <code>false</code>.</p>
+<p><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/methods-auto/httpclient/httpclient-get-method">Microsoft Learn: HttpClient.Get failure conditions</a></p><h2>Performance considerations</h2>
 <p>External HTTP calls can make an AL session wait until the request completes. If a user launches a page action that makes a slow external call, the UI can appear to hang while the server waits.</p>
 <p>For integrations that do not need an immediate user response, consider an asynchronous architecture such as a job queue or an integration layer. Batch work where appropriate instead of making hundreds of individual calls from an interactive action.</p>
 <p>Microsoft also provides outgoing web service request telemetry for HttpClient calls, which can help identify failures and performance problems.</p>
@@ -297,7 +313,7 @@ if not Client.Delete(ApiUrl, Response) then
 </ol>
 <p>For production systems, it is usually better to separate the integration logic into dedicated codeunits rather than placing a large HTTP implementation directly inside a table trigger.</p>
 
-<h2>HttpClient best practices</h2>
+<p>Additional Microsoft references: <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/methods-auto/httpclient/httpclient-send-method">HttpClient.Send</a>, <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/methods-auto/httpclient/httpclient-timeout-method">HttpClient.Timeout</a>, and <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/methods-auto/httpclient/httpclient-useservercertificatevalidation-method">server certificate validation</a>.</p><h2>HttpClient best practices</h2>
 <ul>
 <li>Keep external API calls inside focused integration codeunits.</li>
 <li>Use <code>HttpResponseMessage</code> status codes instead of assuming every request succeeded.</li>
