@@ -149,12 +149,25 @@ EntitySetName = 'customerSales';</code></pre><p>These properties provide the ent
 }</code></pre>
 <p>Aggregation can reduce the number of API calls required by an external system. Always test grouping and join behavior with your actual data before relying on totals in production.</p>
 <h2>Filtering API Query data</h2>
-<p>API Queries can expose filters as part of the query definition. For example:</p>
-<pre><code>filter(postingDateFilter; "Posting Date")
+<p>An API Query can expose a filter row on a dataitem. The filter row belongs inside the relevant <code>dataitem</code> block, alongside its columns. It references a source-table field but doesn't add that field as a returned data column.</p>
+<pre><code>dataitem(LedgerEntry; "Cust. Ledger Entry")
 {
-    Caption = 'postingDateFilter', Locked = true;
+    DataItemLink = "Customer No." = Customer."No.";
+    SqlJoinType = LeftOuterJoin;
+
+    column(totalSalesAmount; "Sales (LCY)")
+    {
+        Caption = 'totalSalesAmount', Locked = true;
+        Method = Sum;
+    }
+
+    filter(postingDateFilter; "Posting Date")
+    {
+        Caption = 'postingDateFilter', Locked = true;
+    }
 }</code></pre>
-<p>Filters are useful when an integration needs controlled filtering of a dataset. Test the deployed endpoint to confirm the exact request syntax supported by your Business Central version.</p>
+<p>This is a structural example to place within the query's <code>elements</code> section. A filter row can be used for runtime filtering through the Query object's filter methods when the query is executed in AL. Don't assume that the filter name automatically maps to a particular URL expression; inspect the published API metadata and test the request against your Business Central version.</p>
+<p>For the differences between dataitem filters, column filters and filter rows, see <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-query-filters">Microsoft Learn: Filtering in Query objects</a>.</p>
 <h2>API endpoint structure</h2>
 <p>Partner-created Business Central APIs use a route based on the publisher, group and version. In simplified form:</p>
 <pre><code>{Base URL}/{Environment}/api/{publisher}/{group}/{version}/{endpoint}</code></pre>
