@@ -72,6 +72,7 @@ Authorization: Bearer &lt;access_token&gt;</code></pre><p>Business Central API e
     Client: HttpClient;
     Headers: HttpHeaders;
     AccessToken: SecretText;
+    Endpoint: Text;
     Response: HttpResponseMessage;
 begin
     Headers := Client.DefaultRequestHeaders();
