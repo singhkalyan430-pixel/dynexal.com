@@ -119,8 +119,8 @@
 
 <h2>7. $expand — retrieve related data</h2>
 <p><code>$expand</code> can request related resources where the endpoint exposes supported navigation properties.</p>
-<pre><code>GET .../customers?$select=id,displayName&amp;$expand=contacts</code></pre>
-<p>The exact navigation properties available depend on the API metadata. If the property is not exposed by the endpoint, adding <code>$expand</code> will not magically create the relationship.</p>
+<pre><code>GET .../customers?$select=id,displayName&amp;$expand={navigationProperty}</code></pre>
+<p><code>{navigationProperty}</code> is a placeholder, not a literal Business Central field name. Replace it only with a navigation property actually exposed by the endpoint's metadata. Standard API entities don't necessarily expose every related table, and a custom API page must define the related API page part for the relationship to be available.</p>
 
 <h2>8. Pagination and large datasets</h2>
 <p>Large integrations should not assume that one API call returns the complete dataset. Business Central APIs can use server-driven paging, and clients need to follow the paging mechanism returned by the service.</p>
