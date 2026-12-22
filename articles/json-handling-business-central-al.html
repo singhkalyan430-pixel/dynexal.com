@@ -156,10 +156,15 @@ end;</code></pre>
 begin
     Query := '$.company.employees[?(@.id==''John'')].salary';
 
-    if CompanyJson.SelectToken(Query, SalaryToken) then
-        Message('%1', SalaryToken.AsValue().AsDecimal());
+    if not CompanyJson.SelectToken(Query, SalaryToken) then
+        Error('No single matching salary value was found.');
+
+    if not SalaryToken.IsValue() then
+        Error('The selected salary is not a primitive value.');
+
+    Message('%1', SalaryToken.AsValue().AsDecimal());
 end;</code></pre>
-<p>Use JPath when direct <code>Get</code> calls become difficult to maintain, especially with deeply nested responses.</p>
+<p><code>SelectToken</code> expects a JPath expression that resolves to exactly one token. If the expression matches zero or multiple tokens, it fails. When building JPath from external input, validate and safely escape the input before inserting it into the expression; do not concatenate untrusted text directly into a query.</p>
 <h2>Using JSON with HttpClient</h2>
 <p>JSON and HttpClient are frequently used together in Business Central integrations. The HTTP types provide the transport layer, while JSON types help you interpret the request and response bodies.</p>
 <pre><code>procedure CallExternalApi()
@@ -190,22 +195,28 @@ end;</code></pre>
 <p>A common integration problem is assuming that every field exists. APIs may omit optional properties or return null values. Use Boolean-returning methods where appropriate and check the token/value before converting it.</p>
 <pre><code>var
     Token: JsonToken;
+    PhoneValue: JsonValue;
 begin
-    if CustomerJson.Get('phone', Token) then begin
-        if not Token.IsValue() then
-            exit;
+    if not CustomerJson.Get('phone', Token) then
+        exit;
 
-        Message(Token.AsValue().AsText());
-    end;
+    if not Token.IsValue() then
+        exit;
+
+    PhoneValue := Token.AsValue();
+    if PhoneValue.IsNull() or PhoneValue.IsUndefined() then
+        exit;
+
+    Message(PhoneValue.AsText());
 end;</code></pre>
-<p>For simple text properties, you can also use the optional default behavior of methods such as <code>GetText</code> when that matches your integration requirements.</p>
+<p>The checks distinguish a missing property, a non-primitive JSON node, and an explicit JSON <code>null</code> or <code>undefined</code> value. Conversion methods such as <code>AsText</code> can fail for null or undefined values, so validate the token before converting it. For simple text properties, <code>GetText</code> can also return an empty string when its <code>DefaultIfNotFound</code> argument is true (runtime 15.0 and later).</p>
 <h2>Common JSON errors in Business Central</h2>
 <h3>Malformed JSON</h3><p>If <code>ReadFrom</code> cannot parse the payload, inspect the raw response. Common causes include missing quotes, invalid commas, truncated responses or HTML error pages returned instead of JSON.</p>
 <h3>Property not found</h3><p>Calling a getter for a property that does not exist can fail. Use the Boolean form of <code>Get</code> when a property is optional.</p>
 <h3>Wrong JSON type</h3><p>A property that you expect to be text might actually be a number, Boolean, object or null. Check the API contract before calling conversion methods such as <code>AsText</code> or <code>AsDecimal</code>.</p>
 <h3>Array index errors</h3><p>JsonArray is zero-based. Check <code>Count()</code> before accessing an index and do not assume that a response always contains at least one item.</p>
 <h3>Unexpected API response</h3><p>Always check the HTTP status code before parsing a response. A 401, 403, 404 or 500 response may contain a completely different JSON structure from the successful response.</p>
-<h2>JSON best practices for AL developers</h2>
+<p>Microsoft references: <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/methods-auto/jsonobject/jsonobject-selecttoken-method">JsonObject.SelectToken</a>, <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/methods-auto/jsonvalue/jsonvalue-isnull-method">JsonValue.IsNull</a>, and <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/methods-auto/jsonobject/jsonobject-gettext-method">JsonObject.GetText</a>.</p><h2>JSON best practices for AL developers</h2>
 <ul><li>Validate HTTP status codes before parsing response bodies.</li><li>Use JsonObject and JsonArray instead of manually concatenating large JSON strings.</li><li>Use Boolean-returning methods when a property may be missing or the payload may be invalid.</li><li>Keep external API contracts documented and version-aware.</li><li>Do not log access tokens, passwords, API keys or other secrets.</li><li>Keep JSON parsing separate from core business logic where practical.</li><li>Use reusable procedures or codeunits for repeated integration patterns.</li><li>Test empty arrays, missing properties, null values, malformed JSON and unexpected HTTP status codes.</li><li>Use JPath selectively for complex nested data rather than making every simple lookup complicated.</li><li>Keep sample payloads and automated tests for important integrations.</li></ul>
 <h2>Real-world Business Central JSON flow</h2>
 <pre><code>External API
