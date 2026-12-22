@@ -150,6 +150,17 @@
 </table>
 <div class="tip"><strong>Simple rule:</strong> if an external system needs to create or update Business Central records, start by evaluating an API page. If it only needs combined read-only data, an API query may be a better fit.</div>
 
+<h2>Plan an integration before writing AL</h2>
+<p>Start with the business process and the data contract, not with the endpoint. For example, an online store may need to create a sales order and later read its processing status. That is different from a reporting dashboard that only reads customer totals.</p>
+<ol>
+<li><strong>Define the direction:</strong> identify which system creates, updates or reads each piece of data.</li>
+<li><strong>Choose the contract:</strong> use a standard API when it exposes the required entity and fields; evaluate a custom API page for a custom writeable entity; use an API Query for a read-only joined dataset.</li>
+<li><strong>Define ownership:</strong> decide which system is authoritative for customer, item, price and order data.</li>
+<li><strong>Define failure behavior:</strong> decide how the caller handles validation errors, duplicate submissions, throttling and temporary outages.</li>
+<li><strong>Test in a sandbox:</strong> verify permissions, field validation and business posting behavior before production use.</li>
+</ol>
+<div class="tip"><strong>Example:</strong> for a website order, agree on an external order reference and a duplicate-submission strategy before exposing a create operation. A network timeout does not prove that Business Central failed to create the order; the caller should check the known reference before blindly submitting it again.</div>
+
 <h2>CRUD operations</h2>
 <p>CRUD means Create, Read, Update and Delete. API pages support these operations unless the corresponding permissions are restricted by the API object properties and application behavior.</p>
 <ul>
